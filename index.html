@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandarin swatch book</title>
+<meta name="description" content="A pocket Mandarin word book: swatch categories, tone colours, search, flashcards and new words from your teacher.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="中文">
+<meta name="theme-color" content="#0e7c86">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1a18,#f2f0ec);--mut:light-dark(#6b6862,#a8a49c);--line:light-dark(#ebe8e2,#2a2a2a);--card:light-dark(#f6f4f0,#1d1d1d);--acc:light-dark(#0e7c86,#55c6cf);--accbg:light-dark(#e2f4f5,#103d41);--t1:light-dark(#d9342b,#ff6f63);--t2:light-dark(#d47500,#ffae45);--t3:light-dark(#2e8a3a,#62cf6e);--t4:light-dark(#2a6bd1,#76a9ff);--t5:light-dark(#9a968f,#8d8a84);--warn:light-dark(#fff1d6,#3a2c0f);--warnink:light-dark(#7a4b00,#ffcf7a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.05;margin:8px 0 4px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;margin:28px 0 10px;font-weight:700}
+h3{font-size:15px;margin:22px 0 6px;color:var(--mut);font-weight:600}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062a2d)}
+.btn.wide{width:100%}
+.btn.ghost{background:none}
+.btn svg{width:20px;height:20px}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+textarea{min-height:180px;resize:vertical;line-height:1.6}
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:8px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+</style>
+<main id="v" aria-live="polite">
+<h1 class="zh">你好</h1>
+<p class="mut">Loading your words…</p>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mut);border-radius:12px}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--acc);font-weight:600}
+nav b{font-weight:inherit}
+nav button[hidden]{display:none}
+</style>
+<nav aria-label="Main">
+<div id="navrow">
+<button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><b>首页 Home</b></button>
+<button data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b>查 Search</b></button>
+<button data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><b>练 Practise</b></button>
+<button data-go="add" id="navadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><b>加 Add</b></button>
+</div>
+</nav>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.scrim[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:24px}}
+</style>
+<div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Word"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<style>
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.fake{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--mut);text-align:left;margin:14px 0 18px}
+.fake svg{width:20px;height:20px;flex:none}
+.news{display:flex;gap:12px;align-items:center;background:var(--accbg);border-radius:18px;padding:14px 16px;margin-bottom:18px;border:0;width:100%;text-align:left}
+.news strong{display:block}
+.news .dot{width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.wotd{display:block;width:100%;text-align:left;border:0;border-radius:22px;padding:18px 20px;margin-bottom:22px;background:var(--sw);color:var(--swi)}
+.wotd .big{font-size:52px;line-height:1.15;margin:6px 0 2px;display:block}
+.wotd .big span{color:var(--swi)!important}
+.wotd .lab{font-size:13px;font-weight:600;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:0;padding:0;border-radius:16px;overflow:hidden;text-align:left;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw .top{background:var(--sw);color:var(--swi);height:96px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative}
+.sw .top small{position:absolute;left:10px;top:8px;font-size:12px;font-weight:600;font-family:-apple-system,system-ui,sans-serif;opacity:.8}
+.sw .top,.sw .bot{display:block}.sw .top{display:flex}
+.sw .bot{padding:9px 12px 11px;font-size:14px;line-height:1.3}
+.sw .bot b{display:block;font-weight:600}
+.sw .bot span{color:var(--mut);font-size:13px}
+</style>
+
+<style>
+.band{background:var(--sw);color:var(--swi);border-radius:24px;padding:18px 20px;margin:6px 0 16px;display:flex;gap:16px;align-items:center}
+.band .big{font-size:64px;line-height:1}
+.band h1{margin:0;font-size:28px}
+.band p{margin:2px 0 0;font-weight:600;opacity:.85;font-size:14px}
+.back{background:none;border:0;color:var(--acc);font-weight:600;min-height:44px;padding:0;display:inline-flex;align-items:center;gap:4px}
+details.tips{background:var(--card);border-radius:16px;padding:4px 16px;margin-bottom:8px}
+details.tips summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details.tips li{margin-bottom:8px;font-size:15px}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.row .w{font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+.row .w.long{font-size:19px}
+.row .py{color:var(--mut);font-size:14px}
+.row .en{font-size:15px}
+.row .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;grid-row:span 3}
+.mk{width:10px;height:10px;border-radius:50%}
+.mk.k{background:var(--t3)}.mk.a{background:var(--t2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:10px 0 4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:0}
+</style>
+
+<style>
+.card{border-radius:26px;background:var(--card);padding:26px 20px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;margin:14px 0;border:0;width:100%}
+.card .q{font-size:clamp(44px,14vw,84px);line-height:1.15;overflow-wrap:anywhere}
+.card .q.en{font-size:30px;line-height:1.25;font-weight:600}
+.card .q.long{font-size:clamp(30px,8vw,46px)}
+.card .py{font-size:20px;color:var(--mut)}
+.card .an{font-size:20px}
+.card .ex{font-size:15px;color:var(--mut);max-width:34em}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.deck{border:2px solid transparent;border-radius:16px;padding:12px 14px;background:var(--card);text-align:left;min-height:64px}
+.deck b{display:block;font-weight:600}
+.deck span{color:var(--mut);font-size:13px}
+.deck[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:42px;font-weight:600;color:var(--mut);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+</style>
+
+<style>
+.prev{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.prev>.head,.prev>.flag,.prev>.full{grid-column:1/-1}
+.prev .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prev .head .zhv{font-size:26px}
+.prev label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.prev input,.prev select{padding:9px 12px;border-radius:10px}
+.prev.dup{background:var(--warn)}
+.flag{font-size:13px;color:var(--warnink);font-weight:600}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+.check input{width:22px;height:22px}
+.panel{background:var(--card);border-radius:18px;padding:16px;margin:16px 0}
+.ok{color:var(--t3)}
+</style>
+
+<script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" async id="pylib"></script>
+<script>
+{
+const META = JSON.parse(document.getElementById('meta').textContent);
+const CFG = Object.assign({ scriptUrl: '', title: 'Mandarin swatch book', books: { jojo: 'Jojo', class: 'class' } }, window.MS_CONFIG || {});
+const SW = {
+  '音': ['#FBD3C9', '#6B2414'], '你': ['#FFE08A', '#5C4300'], '我': ['#F9C6D8', '#6E1E3F'], '人': ['#BFE6CF', '#0F4D2E'],
+  '工': ['#C9D7F5', '#1D3570'], '数': ['#FFD0A8', '#6A3200'], '时': ['#B9E3EE', '#0B4A5B'], '食': ['#FFB8A8', '#6E1F12'],
+  '色': ['#E3CCF3', '#4B2370'], '地': ['#D6E9B5', '#3A5410'], '天': ['#A9D8F5', '#0D4468'], '问': ['#F5D6A3', '#5E3A06'],
+  '法': ['#C8EBE3', '#11504A'], '量': ['#E6E0D2', '#4A4232'], '文': ['#F2C9EE', '#61205A']
+};
+const CATS = META.cats;
+const CAT = Object.fromEntries(CATS.map(c => [c.c, c]));
+const qs = new URLSearchParams(location.search);
+const BOOK = (qs.get('book') || CFG.defaultBook || 'jojo').replace(/[^\w-]/g, '');
+const LS = 'msb:' + BOOK + ':';
+const $ = s => document.querySelector(s);
+const V = $('#v');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lsGet = (k, d) => { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
+const isCJK = c => c >= '一' && c <= '鿿';
+const swv = c => { const s = SW[c] || ['#e6e0d2', '#333']; return `--sw:${s[0]};--swi:${s[1]}`; };
+
+const TM = { 'ā': 1, 'á': 2, 'ǎ': 3, 'à': 4, 'ē': 1, 'é': 2, 'ě': 3, 'è': 4, 'ī': 1, 'í': 2, 'ǐ': 3, 'ì': 4, 'ō': 1, 'ó': 2, 'ǒ': 3, 'ò': 4, 'ū': 1, 'ú': 2, 'ǔ': 3, 'ù': 4, 'ǖ': 1, 'ǘ': 2, 'ǚ': 3, 'ǜ': 4 };
+const SYL = /^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|in|un|ün|ia|ie|iu|ua|uo|ui|üe|er|a|o|e|i|u|ü)(?:r(?![aeiouü]))?/;
+const base = c => ('ǖǘǚǜü'.includes(c) ? 'ü' : c.normalize('NFD')[0]);
+const plain = s => String(s || '').toLowerCase().split('').map(base).join('').replace(/ü/g, 'u').replace(/[^a-z]/g, '');
+
+function sylTones(py) {
+  const out = [];
+  for (const word of (String(py).toLowerCase().match(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü']+/g) || [])) {
+    const o = [...word.replace(/'/g, '')];
+    const b = o.map(base).join('');
+    let p = 0;
+    while (p < b.length) {
+      const m = SYL.exec(b.slice(p));
+      if (!m || !m[0]) return null;
+      let t = 5;
+      for (const c of o.slice(p, p + m[0].length)) if (TM[c]) t = TM[c];
+      out.push(t);
+      p += m[0].length;
+    }
+  }
+  return out;
+}
+function toneStr(zh, py) {
+  const chars = [...zh];
+  const cj = chars.filter(isCJK);
+  let s = sylTones(py);
+  if (s && s.length !== cj.length) {
+    const er = chars.filter((c, i) => c === '儿' && i > 0 && isCJK(chars[i - 1])).length;
+    if (s.length === cj.length - er) {
+      const it = s[Symbol.iterator]();
+      return chars.map((c, i) => !isCJK(c) ? '0' : (c === '儿' && i > 0 && isCJK(chars[i - 1])) ? '5' : String(it.next().value)).join('');
+    }
+    s = null;
+  }
+  if (!s && window.pinyinPro) {
+    try { s = cj.map(c => { const n = window.pinyinPro.pinyin(c, { toneType: 'num' }).slice(-1); return /[1-4]/.test(n) ? +n : 5; }); } catch (e) { s = null; }
+  }
+  if (!s) return chars.map(() => '0').join('');
+  const it = s[Symbol.iterator]();
+  return chars.map(c => (isCJK(c) ? String(it.next().value) : '0')).join('');
+}
+function zhHTML(w) {
+  const chars = [...w.zh];
+  let t = String(w.t || '');
+  if (t.length !== chars.length) t = w.t = toneStr(w.zh, w.py);
+  return chars.map((c, i) => (t[i] && t[i] !== '0' ? `<span class="t${t[i]}">${esc(c)}</span>` : esc(c))).join('');
+}
+function numToMarks(s) {
+  const M = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', 'ü': 'ǖǘǚǜ' };
+  return String(s).replace(/([a-zü:v]+)([1-5])/gi, (m, sy, n) => {
+    sy = sy.replace(/u:|v/gi, 'ü');
+    if (n === '5') return sy;
+    let i = sy.search(/[ae]/i);
+    if (i < 0) i = sy.search(/ou/i);
+    if (i < 0) for (let k = sy.length - 1; k >= 0; k--) if ('aeiouü'.includes(sy[k].toLowerCase())) { i = k; break; }
+    if (i < 0) return sy;
+    return sy.slice(0, i) + M[sy[i].toLowerCase()][n - 1] + sy.slice(i + 1);
+  });
+}
+function autoPinyin(zh) {
+  if (!window.pinyinPro) return '';
+  try {
+    const parts = window.pinyinPro.pinyin(zh, { type: 'array', nonZh: 'consecutive' });
+    let out = '', prev = false;
+    [...zh].forEach((c, i) => { const cj = isCJK(c); if (cj) out += (prev ? '' : (out && !/\s$/.test(out) ? ' ' : '')) + parts[i]; else out += c; prev = cj; });
+    return out.replace(/[，。？！]/g, m => ({ '，': ', ', '。': '. ', '？': '? ', '！': '! ' }[m])).trim();
+  } catch (e) { return ''; }
+}
+
+let WORDS = lsGet('words', []);
+let MARKS = lsGet('marks', {});
+let SEEN = lsGet('seen', null);
+let PASS = lsGet('pass', '');
+let LASTSYNC = lsGet('sync', 0);
+let state = { view: 'home', cat: null, q: '', prac: null, deck: 'all', dir: 'zh', size: 10, add: null, syncing: false, err: '' };
+
+const live = () => WORDS.filter(w => w.zh && w.del !== '1');
+const byId = id => WORDS.find(w => w.id === id);
+const isNew = w => w.added && SEEN && w.added > SEEN;
+const recent = w => w.added && (Date.now() - Date.parse(w.added)) < 14 * 864e5 && w.added > '2026-12-03';
+
+async function api(body) {
+  const r = await fetch(CFG.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ book: BOOK }, body)) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+async function sync() {
+  if (!CFG.scriptUrl || /PASTE/.test(CFG.scriptUrl)) { state.err = 'setup'; render(); return; }
+  state.syncing = true;
+  try {
+    const r = await fetch(CFG.scriptUrl + '?book=' + encodeURIComponent(BOOK));
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    WORDS = j.words || [];
+    lsSet('words', WORDS);
+    LASTSYNC = Date.now(); lsSet('sync', LASTSYNC);
+    if (SEEN == null) { SEEN = WORDS.reduce((m, w) => (w.added > m ? w.added : m), ''); lsSet('seen', SEEN); }
+    state.err = '';
+  } catch (e) {
+    state.err = WORDS.length ? 'offline' : 'nofetch';
+  }
+  state.syncing = false;
+  if (!(state.view === 'add' && state.add) && $('#scrim').hidden) render();
+}
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
+
+function speak(text) {
+  const s = String(text).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '');
+  try {
+    const u = new SpeechSynthesisUtterance(s);
+    u.lang = 'zh-CN'; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find(v => /^zh[-_](CN|Hans)/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { toast("Sound isn't available on this device"); }
+}
+const ICON = {
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  sync: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg>'
+};
+
+function row(w) {
+  const m = MARKS[w.id];
+  const long = [...w.zh].length > 7 ? ' long' : '';
+  return `<button class="row" data-word="${esc(w.id)}"><span class="w zh${long}">${zhHTML(w)}</span><span class="side"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>${m ? `<span class="mk ${m === 'k' ? 'k' : 'a'}" title="${m === 'k' ? 'You know this' : 'Still learning'}"></span>` : ''}</span><span class="py">${esc(w.py)}</span><span class="en">${esc(w.en)}</span></button>`;
+}
+const legend = `<div class="legend" aria-label="Tone colours"><span class="t1">1st tone</span><span class="t2">2nd</span><span class="t3">3rd</span><span class="t4">4th</span><span class="t5">light</span></div>`;
+
+function wotd(words) {
+  const pool = words.filter(w => w.kind !== 'pattern' && w.kind !== 'sentence' && [...w.zh].length <= 6);
+  if (!pool.length) return null;
+  const d = new Date(); const n = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate();
+  return pool[(n * 7919) % pool.length];
+}
+
+function viewHome() {
+  const ws = live();
+  const news = SEEN == null ? [] : ws.filter(isNew);
+  const fresh = ws.filter(recent);
+  const w = wotd(ws);
+  const counts = {};
+  ws.forEach(x => (counts[x.cat] = (counts[x.cat] || 0) + 1));
+  const known = ws.filter(x => MARKS[x.id] === 'k').length;
+  let note = '';
+  if (state.err === 'setup') note = `<div class="panel"><strong>Almost there</strong><p class="sm mut">Add your Google Sheet web app link to config.js to load your words.</p></div>`;
+  else if (state.err === 'nofetch') note = `<div class="panel"><strong>Couldn't load the words</strong><p class="sm mut">Check your internet connection (or VPN), then try again.</p><button class="btn" data-act="sync">${ICON.sync} Try again</button></div>`;
+  return `
+  <div class="hello"><div><h1><span class="zh">你好</span>${CFG.books[BOOK] && BOOK !== 'class' ? ' ' + esc(CFG.books[BOOK]) : ''}</h1><p class="mut sm">${ws.length} words and phrases${known ? ` · ${known} you know` : ''}</p></div>
+  <button class="btn ghost" data-act="sync" aria-label="Check for new words" title="Check for new words" style="padding:0 12px">${ICON.sync}</button></div>
+  <button class="fake" data-go="search">${ICON.search} Search 中文, pinyin or English</button>
+  ${note}
+  ${news.length ? `<button class="news" data-act="seenews"><span class="dot"></span><span><strong>${news.length} new word${news.length > 1 ? 's' : ''} from your teacher</strong><span class="sm">Tap to see and practise them</span></span></button>` : fresh.length ? `<button class="news" data-act="fresh"><span class="dot" style="opacity:.5"></span><span><strong>${fresh.length} word${fresh.length > 1 ? 's' : ''} added in the last 2 weeks</strong><span class="sm">Tap to practise them</span></span></button>` : ''}
+  ${w ? `<button class="wotd" data-word="${esc(w.id)}" style="${swv(w.cat)}"><span class="lab">Word of the day · ${esc(w.code)}</span><span class="big zh">${zhHTML(w)}</span><span>${esc(w.py)} · ${esc(w.en)}</span></button>` : ''}
+  <div class="grid">${CATS.map(c => `<button class="sw" data-cat="${c.c}"><span class="top zh" style="${swv(c.c)}"><small>${esc(c.py)}</small>${c.c}</span><span class="bot"><b>${esc(c.name)}</b><span>${counts[c.c] || 0} words</span></span></button>`).join('')}</div>
+  ${legend}
+  <p class="sm mut" style="margin-top:18px">${LASTSYNC ? 'Updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''}</p>`;
+}
+
+function viewCat() {
+  const c = CAT[state.cat];
+  const ws = live().filter(w => w.cat === c.c);
+  const subs = [];
+  ws.forEach(w => { const s = w.sub || 'New words'; let g = subs.find(x => x.s === s); if (!g) subs.push(g = { s, w: [] }); g.w.push(w); });
+  const tips = BOOK === 'jojo' ? (META.notes[c.c] || []) : [];
+  return `<button class="back" data-go="home">${ICON.back} All categories</button>
+  <div class="band" style="${swv(c.c)}"><span class="big zh">${c.c}</span><div><h1>${esc(c.name)}</h1><p>${esc(c.py)} · ${ws.length} words</p></div></div>
+  <div class="two" style="margin-bottom:12px"><button class="btn pri" data-act="praccat">Practise these</button><button class="btn" data-act="listen-cat">${ICON.sound} Listen</button></div>
+  ${tips.length ? `<details class="tips"><summary>Tips from class</summary><ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
+  ${legend}
+  ${subs.map(g => `<h3>${esc(g.s)}</h3><div class="list">${g.w.map(row).join('')}</div>`).join('')}`;
+}
+
+function score(w, q, qp) {
+  const zh = w.zh, en = String(w.en).toLowerCase(), pp = plain(w.py);
+  if (zh === q || String(w.code) === q || (qp && pp === qp) || en === q) return 0;
+  if (zh.startsWith(q) || (qp && pp.startsWith(qp)) || new RegExp('(^|[^a-z])' + q.replace(/[^\w]/g, '') + '\\b').test(en)) return 1;
+  if (zh.includes(q) || (qp && qp.length > 1 && pp.includes(qp)) || (q.length > 2 && en.includes(q))) return 2;
+  return 9;
+}
+function results() {
+  const q = state.q.trim().toLowerCase();
+  if (!q) return '';
+  const qp = /[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/.test(q) ? plain(q) : '';
+  const r = live().map(w => [score(w, q, qp), w]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || [...a[1].zh].length - [...b[1].zh].length).slice(0, 80);
+  return r.length ? `<p class="sm mut">${r.length === 80 ? 'Top 80' : r.length} match${r.length > 1 ? 'es' : ''}</p><div class="list">${r.map(x => row(x[1])).join('')}</div>` : `<p class="mut">No matches. Try fewer letters, or search in English.</p>`;
+}
+function viewSearch() {
+  return `<h1>查 Search</h1><p class="mut sm">Type characters, English or pinyin. Tone marks are optional: "shui" finds shuǐ.</p>
+  <input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search words">
+  ${legend}<div id="res">${results()}</div>`;
+}
+
+function deckList() {
+  const ws = live();
+  const d = [
+    { k: 'all', b: 'All words', w: ws },
+    { k: 'learn', b: 'Still learning', w: ws.filter(w => MARKS[w.id] === 'a') },
+    { k: 'fresh', b: 'New words', w: ws.filter(w => recent(w) || isNew(w)) },
+    { k: 'unseen', b: 'Not practised yet', w: ws.filter(w => !MARKS[w.id]) }
+  ];
+  CATS.forEach(c => d.push({ k: c.c, b: c.c + ' ' + c.name, w: ws.filter(w => w.cat === c.c) }));
+  return d;
+}
+function viewPractice() {
+  const p = state.prac;
+  if (!p) {
+    const decks = deckList();
+    return `<h1>练 Practise</h1><p class="mut sm">Pick a set, then tap the card to check yourself.</p>
+    <h3>Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-deck="${esc(d.k)}" aria-pressed="${state.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${d.w.length} words</span></button>`).join('')}</div>
+    <h3>Show me first</h3><div class="seg"><button data-dir="zh" aria-pressed="${state.dir === 'zh'}">中文 Chinese</button><button data-dir="en" aria-pressed="${state.dir === 'en'}">English</button><button data-dir="py" aria-pressed="${state.dir === 'py'}">Pinyin</button></div>
+    <h3>How many</h3><div class="seg">${[10, 20, 0].map(n => `<button data-size="${n}" aria-pressed="${state.size === n}">${n || 'All'}</button>`).join('')}</div>
+    <button class="btn pri wide" data-act="start" style="margin-top:10px">Start</button>`;
+  }
+  if (p.i >= p.list.length) {
+    return `<h1>Nice work</h1><div class="card"><div class="q en">${p.got} of ${p.list.length}</div><p class="mut">you knew straight away</p></div>
+    ${p.again.length ? `<button class="btn pri wide" data-act="redo">Practise the ${p.again.length} to review</button>` : ''}
+    <button class="btn wide" data-act="decks" style="margin-top:10px">Choose another set</button>`;
+  }
+  const w = p.list[p.i];
+  const long = [...w.zh].length > 6 ? ' long' : '';
+  const front = state.dir === 'en' ? `<div class="q en">${esc(w.en)}</div>` : state.dir === 'py' ? `<div class="q en">${esc(w.py)}</div>` : `<div class="q zh${long}">${zhHTML(w)}</div>`;
+  const ansZh = state.dir !== 'zh' ? `<div class="q zh${long}">${zhHTML(w)}</div>` : '';
+  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-act="decks">${ICON.back} Sets</button><span class="sm mut">${p.i + 1} / ${p.list.length}</span></div>
+  <div class="bar"><i style="width:${(p.i / p.list.length) * 100}%"></i></div>
+  <button class="card" data-act="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>${front}
+  ${p.shown ? `${ansZh}${state.dir !== 'py' ? `<div class="py">${esc(w.py)}</div>` : ''}${state.dir !== 'en' ? `<div class="an">${esc(w.en)}</div>` : ''}${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Tap to show the answer</span>`}</button>
+  ${p.shown ? `<div class="two"><button class="btn" data-act="again">Again</button><button class="btn pri" data-act="got">Got it</button></div><button class="btn ghost wide" data-act="say" style="margin-top:8px">${ICON.sound} Listen</button>` : `<div class="two"><button class="btn" data-act="say">${ICON.sound} Listen</button><button class="btn pri" data-act="flip">Show answer</button></div>`}`;
+}
+
+function parseLines(text, cat) {
+  const out = [];
+  for (let line of String(text).split(/\n/)) {
+    line = line.replace(/^\s*(?:[-*•·]|\d+[.)、])\s*/, '').trim();
+    if (!line || ![...line].some(isCJK)) continue;
+    const m = line.match(/^([^A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+)(.*)$/);
+    if (!m) continue;
+    let zh = m[1].replace(/[\s|=:：\-–—\t]+$/, '').trim();
+    let rest = m[2].trim().replace(/^[|=:：\-–—]+\s*/, '');
+    let py = '', en = '';
+    const parts = rest.split(/\s*(?:\t|\||=|\s[-–—]\s|：)\s*/).filter(Boolean);
+    const pyish = s => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|[a-z]+[1-5]/i.test(s);
+    if (parts.length > 1) { if (pyish(parts[0])) { py = parts[0]; en = parts.slice(1).join(' '); } else en = parts.join(' '); }
+    else if (parts.length === 1) {
+      const toks = parts[0].split(/\s+/); let k = 0;
+      while (k < toks.length && pyish(toks[k])) k++;
+      py = toks.slice(0, k).join(' '); en = toks.slice(k).join(' ');
+    }
+    py = numToMarks(py);
+    if (!py) py = autoPinyin(zh);
+    out.push({ zh, py, en: en.replace(/^[(（]|[)）]$/g, ''), cat, ex: '', inc: true });
+  }
+  return out;
+}
+function markDups(list) {
+  const ws = live();
+  list.forEach(x => { const d = ws.find(w => w.zh === x.zh); x.dup = d ? d.code : ''; if (d) x.inc = false; });
+  return list;
+}
+function viewAdd() {
+  if (!PASS) {
+    return `<h1>加 Add words</h1><p class="mut">Adding words is for the teacher. Enter the passcode to switch this device to teacher mode.</p>
+    <form id="unlock" class="panel"><label class="sm mut" for="pw">Teacher passcode</label><input type="password" id="pw" autocomplete="current-password" style="margin:6px 0 12px"><button class="btn pri wide">Unlock</button><p id="pwerr" class="sm" style="color:var(--t1);margin:8px 0 0"></p></form>`;
+  }
+  const a = state.add;
+  if (!a) {
+    const last = lsGet('lastcat', '食');
+    return `<h1>加 Add words</h1><p class="mut sm">Paste one word or phrase per line. Characters alone are fine: pinyin and English are filled in for you. Tone numbers work too (xiang1jiao1).</p>
+    <textarea id="paste" class="zh" placeholder="香蕉 xiāngjiāo banana&#10;西瓜 watermelon&#10;我想喝咖啡">${esc(lsGet('draft', ''))}</textarea>
+    <label class="sm mut" for="defcat" style="display:block;margin:12px 0 4px">Put them in</label>
+    <select id="defcat">${CATS.map(c => `<option value="${c.c}"${c.c === last ? ' selected' : ''}>${c.c} ${esc(c.name)}</option>`).join('')}</select>
+    <button class="btn pri wide" data-act="preview" style="margin-top:14px">Check words</button>
+    <div class="panel"><strong>Word book: ${esc(BOOK)}</strong><p class="sm mut" style="margin:4px 0 10px">New words show up for everyone using this book the next time they open the app.</p>
+    <button class="btn" data-act="lock">Leave teacher mode</button> <button class="btn" data-act="csv">Copy all as CSV</button></div>`;
+  }
+  return `<h1>Check ${a.list.filter(x => x.inc).length} new word${a.list.filter(x => x.inc).length === 1 ? '' : 's'}</h1><p class="mut sm">Fix anything that's off. Leave English blank and it's translated when you save.</p>
+  <div id="prevs">${a.list.map((x, i) => `<div class="prev${x.dup ? ' dup' : ''}" data-i="${i}">
+    <div class="head"><span class="zhv zh">${zhHTML({ zh: x.zh, py: x.py, t: '' })}</span><label class="check"><input type="checkbox" data-f="inc" ${x.inc ? 'checked' : ''}> Add</label></div>
+    ${x.dup ? `<span class="flag">Already in the book as ${esc(x.dup)}</span>` : ''}
+    <label>Characters<input type="text" class="zh" data-f="zh" value="${esc(x.zh)}"></label>
+    <label>Pinyin<input type="text" data-f="py" value="${esc(x.py)}" placeholder="auto"></label>
+    <label>English<input type="text" data-f="en" value="${esc(x.en)}" placeholder="auto"></label>
+    <label>Category<select data-f="cat">${CATS.map(c => `<option value="${c.c}"${c.c === x.cat ? ' selected' : ''}>${c.c} ${esc(c.name)}</option>`).join('')}</select></label>
+  </div>`).join('')}</div>
+  <button class="btn pri wide" data-act="save">Save words</button>
+  <button class="btn ghost wide" data-act="cancel" style="margin-top:8px">Back</button>`;
+}
+
+function render() {
+  const v = state.view;
+  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || (v === 'cat' && b.dataset.go === 'home') ? 'page' : 'false'));
+  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : viewHome();
+}
+function go(v, opts) {
+  Object.assign(state, { view: v }, opts || {});
+  render();
+  scrollTo(0, 0);
+  if (v === 'search') { const q = $('#q'); if (q) q.focus(); }
+}
+
+function openWord(id, edit) {
+  const w = byId(id); if (!w) return;
+  const m = MARKS[id];
+  const c = CAT[w.cat] || { name: '' };
+  const S = $('#sheet');
+  if (edit) {
+    S.innerHTML = `<div class="grab"></div><h2 style="margin-top:0">Edit ${esc(w.code)}</h2>
+    <form id="editf" class="prev" style="border:0;padding:0">
+    <label>Characters<input type="text" class="zh" name="zh" value="${esc(w.zh)}"></label>
+    <label>Pinyin<input type="text" name="py" value="${esc(w.py)}"></label>
+    <label>English<input type="text" name="en" value="${esc(w.en)}"></label>
+    <label>Example<input type="text" class="zh" name="ex" value="${esc(w.ex)}"></label>
+    <label>Example in English<input type="text" name="exen" value="${esc(w.exen)}"></label>
+    <label>Category<select name="cat">${CATS.map(x => `<option value="${x.c}"${x.c === w.cat ? ' selected' : ''}>${x.c} ${esc(x.name)}</option>`).join('')}</select></label>
+    <button class="btn pri wide">Save changes</button></form>
+    <div class="two" style="margin-top:10px"><button class="btn" data-act="wordview" data-id="${esc(id)}">Cancel</button><button class="btn" data-act="del" data-id="${esc(id)}" style="color:var(--t1)">Delete word</button></div>`;
+  } else {
+    S.innerHTML = `<div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="chip" data-act="copy" data-code="${esc(w.code)}" style="${swv(w.cat)};background:var(--sw);color:var(--swi);border:0;min-height:32px" title="Copy code">${esc(w.code)} · ${esc(c.name)}</button><button class="btn ghost" data-act="close" aria-label="Close" style="min-height:40px;padding:0 10px">Close</button></div>
+    <div class="zh" style="font-size:${[...w.zh].length > 6 ? 40 : 72}px;line-height:1.15;margin:18px 0 6px;overflow-wrap:anywhere">${zhHTML(w)}</div>
+    <div style="font-size:22px;color:var(--mut)">${esc(w.py)}</div>
+    <div style="font-size:20px;margin:6px 0 12px">${esc(w.en)}</div>
+    ${w.ex ? `<div class="panel" style="margin:8px 0"><div class="zh" style="font-size:19px">${esc(w.ex)}</div>${w.exen ? `<div class="mut sm">${esc(w.exen)}</div>` : ''}</div>` : ''}
+    ${w.note && w.note !== w.en ? `<p class="sm mut">${esc(w.note)}</p>` : ''}
+    <button class="btn wide" data-act="say" data-text="${esc(w.zh)}" style="margin:8px 0 10px">${ICON.sound} Listen</button>
+    <div class="seg"><button data-mark="a" aria-pressed="${m === 'a'}">Still learning</button><button data-mark="k" aria-pressed="${m === 'k'}">I know this</button></div>
+    ${PASS ? `<button class="btn ghost wide" data-act="edit" data-id="${esc(id)}">Edit word</button>` : ''}`;
+  }
+  S.dataset.id = id;
+  $('#scrim').hidden = false;
+}
+function closeSheet() { $('#scrim').hidden = true; render(); }
+
+function startPractice(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  state.prac = { list: state.size ? a.slice(0, state.size) : a, i: 0, shown: false, got: 0, again: [] };
+  go('practice');
+}
+function mark(id, v) { MARKS[id] = v; lsSet('marks', MARKS); }
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,[data-word]');
+  if (e.target === $('#scrim')) { closeSheet(); return; }
+  if (!t) return;
+  const d = t.dataset;
+  if (d.go) { if (d.go === 'practice') state.prac = null; return go(d.go, d.go === 'add' ? {} : {}); }
+  if (d.cat) return go('cat', { cat: d.cat });
+  if (d.word) return openWord(d.word);
+  if (d.deck) { state.deck = d.deck; return render(); }
+  if (d.dir) { state.dir = d.dir; return render(); }
+  if (d.size != null && t.closest('.seg')) { state.size = +d.size; return render(); }
+  if (d.mark) { const id = $('#sheet').dataset.id; mark(id, MARKS[id] === d.mark ? '' : d.mark); return openWord(id); }
+  const p = state.prac;
+  switch (d.act) {
+    case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
+    case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
+    case 'fresh': state.size = 0; state.deck = 'fresh'; startPractice(live().filter(recent)); break;
+    case 'praccat': state.deck = state.cat; state.size = 10; startPractice(live().filter(w => w.cat === state.cat)); break;
+    case 'listen-cat': speak(live().filter(w => w.cat === state.cat && [...w.zh].length < 8).slice(0, 12).map(w => w.zh).join('。')); break;
+    case 'start': { const dk = deckList().find(x => x.k === state.deck); if (!dk || !dk.w.length) { toast('No words in that set yet'); break; } startPractice(dk.w); break; }
+    case 'decks': state.prac = null; render(); break;
+    case 'flip': if (p && !p.shown) { p.shown = true; render(); } break;
+    case 'got': mark(p.list[p.i].id, 'k'); p.got++; p.i++; p.shown = false; render(); break;
+    case 'again': mark(p.list[p.i].id, 'a'); p.again.push(p.list[p.i]); p.i++; p.shown = false; render(); break;
+    case 'redo': state.size = 0; startPractice(p.again); break;
+    case 'say': speak(d.text || (p && p.list[p.i] ? p.list[p.i].zh : '')); break;
+    case 'close': closeSheet(); break;
+    case 'copy': try { await navigator.clipboard.writeText(d.code); toast('Copied ' + d.code); } catch (err) { toast(d.code); } break;
+    case 'edit': openWord(d.id, true); break;
+    case 'wordview': openWord(d.id); break;
+    case 'del': {
+      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = 'Tap again to delete'; break; }
+      try { await api({ action: 'delete', pass: PASS, word: { id: d.id } }); const w = byId(d.id); if (w) w.del = '1'; lsSet('words', WORDS); toast('Deleted'); closeSheet(); } catch (err) { toast(err.message || "Couldn't delete. Try again."); }
+      break;
+    }
+    case 'lock': PASS = ''; lsSet('pass', ''); render(); break;
+    case 'csv': {
+      const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+      const csv = ['code,chinese,pinyin,english,example,category'].concat(live().map(w => [w.code, w.zh, w.py, w.en, w.ex, (CAT[w.cat] || {}).name].map(q).join(','))).join('\n');
+      try { await navigator.clipboard.writeText(csv); toast('Copied ' + live().length + ' words'); } catch (err) { toast("Couldn't copy on this device"); }
+      break;
+    }
+    case 'preview': {
+      const txt = $('#paste').value; const cat = $('#defcat').value; lsSet('lastcat', cat);
+      const list = markDups(parseLines(txt, cat));
+      if (!list.length) { toast('Paste at least one line with Chinese characters'); break; }
+      state.add = { list }; render(); scrollTo(0, 0); break;
+    }
+    case 'cancel': state.add = null; render(); break;
+    case 'save': {
+      const list = state.add.list.filter(x => x.inc && x.zh);
+      if (!list.length) { toast('Tick at least one word to add'); break; }
+      t.disabled = true; t.textContent = 'Saving…';
+      try {
+        const words = list.map(x => { const py = numToMarks(x.py || autoPinyin(x.zh)); return { zh: x.zh, py, en: x.en, ex: x.ex, cat: x.cat, sub: 'New words', t: toneStr(x.zh, py) }; });
+        const r = await api({ action: 'add', pass: PASS, words });
+        (r.added || []).forEach(w => WORDS.push(w));
+        lsSet('words', WORDS); lsSet('draft', '');
+        state.add = null;
+        toast(`Saved ${(r.added || []).length} word${(r.added || []).length === 1 ? '' : 's'}`);
+        go('home');
+      } catch (err) { t.disabled = false; t.textContent = 'Save words'; toast(err.message === 'Wrong passcode' ? 'Wrong passcode' : "Couldn't save. Check your connection and try again."); }
+      break;
+    }
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'q') { state.q = el.value; $('#res').innerHTML = results(); return; }
+  if (el.id === 'paste') { lsSet('draft', el.value); return; }
+  const box = el.closest('.prev[data-i]');
+  if (box && state.add) {
+    const x = state.add.list[+box.dataset.i];
+    x[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.f === 'zh' || el.dataset.f === 'py') box.querySelector('.zhv').innerHTML = zhHTML({ zh: x.zh, py: numToMarks(x.py), t: '' });
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target; const box = el.closest('.prev[data-i]');
+  if (box && state.add) state.add.list[+box.dataset.i][el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (e.target.id === 'unlock') {
+    const pw = $('#pw').value.trim(); if (!pw) { $('#pwerr').textContent = 'Enter the passcode'; return; }
+    try { await api({ action: 'check', pass: pw }); PASS = pw; lsSet('pass', pw); render(); toast('Teacher mode on'); }
+    catch (err) { $('#pwerr').textContent = err.message === 'Wrong passcode' ? "That passcode didn't work" : "Couldn't check the passcode. Check your connection."; }
+  }
+  if (e.target.id === 'editf') {
+    const f = new FormData(e.target); const id = $('#sheet').dataset.id; const w = byId(id);
+    const nw = Object.assign({}, w, Object.fromEntries(f)); nw.py = numToMarks(nw.py); nw.t = toneStr(nw.zh, nw.py);
+    try { await api({ action: 'update', pass: PASS, word: nw }); Object.assign(w, nw); lsSet('words', WORDS); toast('Saved'); openWord(id); }
+    catch (err) { toast(err.message || "Couldn't save. Try again."); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#scrim').hidden) return closeSheet();
+  if (state.view !== 'practice' || !state.prac || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const p = state.prac; if (p.i >= p.list.length) return;
+  if ((e.key === ' ' || e.key === 'Enter') && !p.shown) { e.preventDefault(); p.shown = true; render(); }
+  else if (p.shown && (e.key === '1' || e.key === 'ArrowLeft')) { mark(p.list[p.i].id, 'a'); p.again.push(p.list[p.i]); p.i++; p.shown = false; render(); }
+  else if (p.shown && (e.key === '2' || e.key === 'ArrowRight')) { mark(p.list[p.i].id, 'k'); p.got++; p.i++; p.shown = false; render(); }
+});
+
+document.title = CFG.title;
+render();
+sync();
+}
+</script>
+</body>
+</html>
