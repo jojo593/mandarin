@@ -179,6 +179,29 @@ details.tips li{margin-bottom:8px;font-size:15px}
 .trc{border-radius:20px;background:var(--card);padding:16px 18px;margin:14px 0}
 .tsave{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 </style>
+<style>
+.tests{display:grid;gap:12px;margin:14px 0}
+.ttile{display:flex;gap:16px;align-items:center;text-align:left;border:0;border-radius:22px;padding:16px 18px;background:var(--card);min-height:88px}
+.ttile .tchar{font-size:40px;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#fff;flex:none;box-shadow:0 0 0 1px var(--line)}
+.ttile .ttext{display:grid;gap:2px}
+.ttile b{font-size:19px}
+.ttile span span,.ttile .ttext>span{color:var(--mut);font-size:14px}
+.ttile small{font-size:13px;color:var(--acc);font-weight:600}
+.ttile.hero{background:#C8EBE3;color:#11504A;min-height:120px}
+.ttile.hero .ttext>span{color:#11504A;opacity:.85}
+.ttile.hero small{color:#11504A}
+.topts summary{gap:8px}
+.slot{min-height:64px;width:100%;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bag{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.tile{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:48px;min-width:48px;padding:6px 14px;font-size:24px;box-shadow:0 2px 0 var(--line)}
+.tile.on{background:var(--accbg);border-color:var(--acc)}
+.tile:disabled{opacity:.25;box-shadow:none}
+.card.sent{gap:14px}
+.sayrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.sayrow svg{width:20px;height:20px}
+.btn.recording{background:var(--t1);color:#fff;border-color:var(--t1)}
+.btn:disabled{opacity:.45}
+</style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" async id="pylib"></script>
@@ -770,7 +793,7 @@ function testDecks() {
   CATS.forEach(c => { const cw = ws.filter(w => w.cat === c.c); if (cw.length) d.push({ k: c.c, b: c.c + ' ' + c.name, s: cw.length + ' words', w: cw }); });
   return d;
 }
-const T = { mode: 'listen', deck: 'newest', size: 25, run: null };
+const T = { mode: 'listen', deck: 'newest', size: 10, run: null };
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startTest(list) {
   const qs = list.map((w, i) => ({ w, type: T.mode === 'mix' ? (i % 2 ? 'speak' : 'listen') : T.mode }));
@@ -830,14 +853,21 @@ function startMic() {
 const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function viewTest() {
   const r = T.run;
+  if (r && r.kind === 'sent') return viewSent();
   if (!r) {
     const decks = testDecks();
-    return `<h1>考 Test</h1><p class="mut sm">Test yourself on a set of words. Wrong answers go into "Still learning" so you can practise them.</p>
-    <h3>Type of test</h3><div class="seg"><button data-tmode="listen" aria-pressed="${T.mode === 'listen'}">听 Listen</button><button data-tmode="speak" aria-pressed="${T.mode === 'speak'}">说 Speak</button><button data-tmode="mix" aria-pressed="${T.mode === 'mix'}">Mix</button></div>
-    <p class="sm mut" style="margin:-4px 0 12px">${T.mode === 'listen' ? 'Hear the Chinese, type the English.' : T.mode === 'speak' ? 'See the English, say the Chinese into the mic.' : 'Half listening, half speaking.'}</p>
-    <h3>Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
-    <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
-    <button class="btn pri wide" data-tact="start" style="margin-top:10px">Start test</button>`;
+    const dk = decks.find(d => d.k === T.deck) || decks[0];
+    const nSent = sentencePool(live()).length;
+    return `<h1>考 Test</h1><p class="mut sm">Pick a test to start. Anything you miss goes into "Still learning".</p>
+    <div class="tests">
+      <button class="ttile hero" data-tstart="sent"><span class="tchar zh">句</span><span class="ttext"><b>Sentences</b><span>Put the words in order to make the sentence, then say it aloud</span><small>${nSent} sentences</small></span></button>
+      <button class="ttile" data-tstart="listen"><span class="tchar zh">听</span><span class="ttext"><b>Listening</b><span>Hear a word, type the English</span></span></button>
+      <button class="ttile" data-tstart="speak"><span class="tchar zh">说</span><span class="ttext"><b>Speaking</b><span>See the English, say it in Chinese</span></span></button>
+    </div>
+    <details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
+      <h3 style="margin-top:4px">Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
+      <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
+    </details>`;
   }
   if (r.i >= r.qs.length) {
     const pct = Math.round((r.right / r.qs.length) * 100);
@@ -873,12 +903,20 @@ function viewTest() {
   <div class="two" style="margin-top:6px"><button class="btn ghost" data-tact="typeit">${T.typeIt ? 'Use the mic' : 'Type it instead'}</button><button class="btn ghost" data-tact="dunno">Show answer</button></div>`}`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-tmode],[data-tdeck],[data-tsize],[data-tact]');
+  const b = e.target.closest('[data-tmode],[data-tdeck],[data-tsize],[data-tact],[data-tstart]');
   if (!b) return;
   const d = b.dataset;
   if (d.tmode) { T.mode = d.tmode; return render(); }
-  if (d.tdeck) { T.deck = d.tdeck; return render(); }
-  if (d.tsize) { T.size = +d.tsize; return render(); }
+  if (d.tstart) {
+    const dk = testDecks().find(x => x.k === T.deck) || testDecks()[0];
+    if (d.tstart === 'sent') { startSentences(T.deck === 'newest' ? live() : dk.w); return; }
+    T.mode = d.tstart;
+    if (!dk.w.length) { toast('No words in that set yet'); return; }
+    startTest((dk.keepOrder ? dk.w : shuffle(dk.w)).slice(0, T.size));
+    return;
+  }
+  if (d.tdeck) { T.deck = d.tdeck; render(); const o = $('.topts'); if (o) o.open = true; return; }
+  if (d.tsize) { T.size = +d.tsize; render(); const o = $('.topts'); if (o) o.open = true; return; }
   switch (d.tact) {
     case 'start': {
       const dk = testDecks().find(x => x.k === T.deck);
@@ -905,6 +943,156 @@ document.addEventListener('submit', e => {
   if (!v) { toast('Type an answer first, or tap the other button'); return; }
   T.typed = v;
   finishQ(q.type === 'listen' ? gradeEn(v, q.w.en) : gradeZh([v], q.w));
+});
+
+// ---- Sentence builder ----
+const splitSent = s => (String(s).match(/[^。？！]+[。？！]?/g) || []).map(x => x.trim()).filter(Boolean);
+const onlyZh = s => !/[A-Za-z0-9]/.test(String(s));
+function sentTiles(zh, py) {
+  const chars = [...zh].filter(isCJK);
+  if (chars.length < 2) return null;
+  let groups = null;
+  if (py) {
+    const words = String(py).toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü'\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const counts = words.map(wd => (sylTones(wd) || []).length);
+    if (counts.every(n => n > 0) && counts.reduce((a, b) => a + b, 0) === chars.length) {
+      let k = 0; groups = counts.map(n => chars.slice(k, (k += n)).join(''));
+    }
+  }
+  if (!groups && window.pinyinPro && window.pinyinPro.segment) {
+    try {
+      const seg = window.pinyinPro.segment(chars.join(''));
+      const o = (seg || []).map(x => (typeof x === 'string' ? x : x.origin)).filter(Boolean);
+      if (o.join('') === chars.join('')) groups = o;
+    } catch (e) {}
+  }
+  if (!groups) { groups = []; for (let i = 0; i < chars.length; i += chars.length > 8 ? 2 : 1) groups.push(chars.slice(i, i + (chars.length > 8 ? 2 : 1)).join('')); }
+  if (groups.length < 3 || groups.length > 12) return null;
+  return groups;
+}
+function sentencePool(words) {
+  const out = [];
+  words.forEach(w => {
+    if (w.cat === '音') return;
+    const isSent = w.kind === 'sentence' || /[。？！?]$/.test(w.zh);
+    if (isSent && w.en && onlyZh(w.zh) && !/[\/=]/.test(w.zh)) {
+      const tiles = sentTiles(w.zh, w.py);
+      if (tiles) out.push({ id: w.id, w, zh: w.zh, py: w.py, en: w.en, tiles });
+    }
+    if (w.ex && w.exen && onlyZh(w.ex)) {
+      const zs = splitSent(w.ex), es = String(w.exen).split(/(?<=[.?!])\s+/).filter(Boolean);
+      const pairs = zs.length > 1 && zs.length === es.length ? zs.map((z, i) => [z, es[i]]) : [[w.ex, w.exen]];
+      pairs.forEach(([z, e], i) => {
+        const tiles = sentTiles(z, '');
+        if (tiles) out.push({ id: w.id + 'x' + i, w, zh: z, py: '', en: e, tiles });
+      });
+    }
+  });
+  return out;
+}
+function sim(a, b) { a = cjk(a); b = cjk(b); if (!a || !b) return 0; return 1 - lev(a, b) / Math.max(a.length, b.length); }
+function startSentences(words) {
+  const pool = sentencePool(words);
+  if (!pool.length) { toast('No sentences in that set yet. Try "Everything".'); return; }
+  const dated = pool.filter(s => s.w.added).sort((a, b) => (a.w.added < b.w.added ? 1 : -1));
+  const rest = shuffle(pool.filter(s => !s.w.added));
+  const list = (T.deck === 'newest' ? dated.concat(rest) : shuffle(pool)).slice(0, T.size);
+  T.run = { kind: 'sent', qs: list.map(s => ({ s, bag: shuffle(s.tiles.map((t, i) => ({ t, i }))), picked: [] })), i: 0, right: 0, missed: [] };
+  newQ(); T.said = null;
+  go('test');
+}
+function viewSent() {
+  const r = T.run;
+  if (r.i >= r.qs.length) {
+    const pct = Math.round((r.right / r.qs.length) * 100);
+    return `<h1>${pct >= 80 ? '太棒了！' : pct >= 50 ? '不错！' : '加油！'}</h1>
+    <div class="card" style="min-height:180px"><div class="q en">${r.right} / ${r.qs.length}</div><p class="mut">sentences right first time</p></div>
+    ${r.missed.length ? `<h3>To review</h3><div class="list">${r.missed.map(s => `<div class="row" style="cursor:default"><span class="w zh long">${zhHTML({ zh: s.zh, py: s.py, t: '' })}</span><span class="side"><button class="btn ghost" data-sact="sayone" data-text="${esc(s.zh)}" aria-label="Listen" style="min-height:40px;padding:0 10px">${ICON.sound}</button></span><span class="py">${esc(s.py || autoPinyin(s.zh))}</span><span class="en">${esc(s.en)}</span></div>`).join('')}</div>
+    <button class="btn pri wide" data-sact="retry" style="margin-top:14px">Try the ${r.missed.length} I missed again</button>` : ''}
+    <button class="btn wide" data-tact="new" style="margin-top:10px">Back to tests</button>`;
+  }
+  const q = r.qs[r.i], s = q.s;
+  const used = new Set(q.picked.map(p => p.i));
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-tact="quit">${ICON.back} End test</button><span class="sm mut">${r.i + 1} / ${r.qs.length} · ${r.right} right</span></div>
+  <div class="bar"><i style="width:${(r.i / r.qs.length) * 100}%"></i></div>`;
+  const py = s.py || autoPinyin(s.zh);
+  if (T.checked) {
+    return `${head}<div class="card tcard">
+      <div class="verdict ${T.ok ? 'yes' : 'no'}">${T.ok ? (q.hinted ? '✓ Correct, with a hint' : '✓ Correct') : '✗ Not quite'}</div>
+      ${T.ok ? '' : `<div class="mut sm zh">You made: ${esc(q.picked.map(p => p.t).join(''))}</div>`}
+      <div class="zh" style="font-size:30px;line-height:1.3;overflow-wrap:anywhere">${zhHTML({ zh: s.zh, py, t: '' })}</div>
+      <div class="py">${esc(py)}</div><div class="an">${esc(s.en)}</div>
+      <div class="sayrow">
+        <button class="btn" data-sact="say">${ICON.sound} Listen</button>
+        ${SR ? `<button class="btn${T.listening ? ' recording' : ''}" data-sact="${T.listening ? 'micstop' : 'mic'}">${MIC} ${T.listening ? 'Listening…' : 'Say it aloud'}</button>` : ''}
+      </div>
+      ${T.said ? `<div class="sm ${T.said.ok ? 'ok' : ''}" style="${T.said.ok ? '' : 'color:var(--t2)'}">${T.said.ok ? '✓ Sounded right' : 'Close. Try again'} · heard <span class="zh">${esc(T.said.text)}</span></div>` : ''}
+      ${T.err ? `<p class="sm" style="color:var(--t1);margin:0">${esc(T.err)}</p>` : ''}
+    </div>
+    <button class="btn pri wide" data-sact="next">${r.i + 1 < r.qs.length ? 'Next sentence' : 'See results'}</button>`;
+  }
+  return `${head}<div class="card tcard sent">
+    <span class="chip" style="${swv(s.w.cat)};background:var(--sw);color:var(--swi)">句 Make this sentence</span>
+    <div class="q en" style="font-size:24px">${esc(s.en)}</div>
+    <div class="slot" aria-label="Your sentence">${q.picked.length ? q.picked.map((p, k) => `<button class="tile on zh" data-sact="unpick" data-k="${k}">${esc(p.t)}</button>`).join('') : '<span class="mut sm">Tap the words below in order</span>'}</div>
+    <div class="bag">${q.bag.map(p => `<button class="tile zh" data-sact="pick" data-i="${p.i}" ${used.has(p.i) ? 'disabled' : ''}>${esc(p.t)}</button>`).join('')}</div>
+  </div>
+  <div class="two"><button class="btn" data-sact="hint">Hint</button><button class="btn pri" data-sact="check" ${q.picked.length === s.tiles.length ? '' : 'disabled'}>Check</button></div>
+  <button class="btn ghost wide" data-sact="giveup" style="margin-top:6px">Show me</button>`;
+}
+function sentMic() {
+  const q = curQ(); if (!q) return;
+  if (!SR) return;
+  try { player.pause(); speechSynthesis.cancel(); } catch (e) {}
+  stopMic();
+  const r = new SR(); rec = r;
+  r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 5;
+  r.onresult = e => {
+    const alts = [...e.results[e.results.length - 1]].map(a => a.transcript);
+    let best = alts[0], score = 0;
+    alts.forEach(a => { const x = sim(a, q.s.zh); if (x > score) { score = x; best = a; } });
+    T.said = { text: best, ok: score >= 0.75 };
+  };
+  r.onerror = e => {
+    if (rec !== r) return;
+    T.err = (e.error === 'not-allowed' || e.error === 'service-not-allowed') ? 'The microphone is blocked. On iPhone: Settings → Apps → Safari → Microphone → Allow.' : e.error === 'no-speech' ? "Didn't hear anything. Try again." : "Couldn't hear that clearly. Try again.";
+  };
+  r.onend = () => { if (rec !== r) return; rec = null; T.listening = false; render(); };
+  T.listening = true; T.err = ''; T.said = null; render();
+  try { r.start(); } catch (e) { rec = null; T.listening = false; render(); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sact]');
+  if (!b || !T.run || T.run.kind !== 'sent') { if (b && b.dataset.sact === 'sayone') speak(b.dataset.text); return; }
+  const q = curQ();
+  switch (b.dataset.sact) {
+    case 'pick': { const i = +b.dataset.i; const t = q.bag.find(p => p.i === i); if (t && !q.picked.includes(t)) q.picked.push(t); render(); break; }
+    case 'unpick': q.picked.splice(+b.dataset.k, 1); render(); break;
+    case 'hint': {
+      let k = 0; while (k < q.picked.length && q.picked[k].t === q.s.tiles[k]) k++;
+      q.picked = q.picked.slice(0, k);
+      const want = q.s.tiles[k]; const t = q.bag.find(p => p.t === want && !q.picked.includes(p));
+      if (t) { q.picked.push(t); q.hinted = true; }
+      render(); break;
+    }
+    case 'check': {
+      const ok = q.picked.map(p => p.t).join('') === q.s.tiles.join('');
+      T.checked = true; T.ok = ok;
+      if (ok && !q.hinted) T.run.right++;
+      if (!ok) { T.run.missed.push(q.s); mark(q.s.w.id, 'a'); }
+      render(); speak(q.s.zh); break;
+    }
+    case 'giveup': T.checked = true; T.ok = false; T.run.missed.push(q.s); mark(q.s.w.id, 'a'); render(); speak(q.s.zh); break;
+    case 'say': speak(q.s.zh); break;
+    case 'mic': sentMic(); break;
+    case 'micstop': try { if (rec) rec.stop(); } catch (err) {} break;
+    case 'next': stopMic(); T.run.i++; newQ(); T.said = null; render(); scrollTo(0, 0); break;
+    case 'retry': {
+      const m = T.run.missed;
+      T.run = { kind: 'sent', qs: shuffle(m).map(s => ({ s, bag: shuffle(s.tiles.map((t, i) => ({ t, i }))), picked: [] })), i: 0, right: 0, missed: [] };
+      newQ(); T.said = null; render(); scrollTo(0, 0); break;
+    }
+  }
 });
 
 // ---- Translator (in the Search tab) ----

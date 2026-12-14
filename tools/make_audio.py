@@ -48,9 +48,14 @@ async def main():
         for w in data.get('words', []):
             if w.get('del') == '1':
                 continue
-            t = spoken(w.get('zh', ''))
-            if t and t not in index:
-                todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+            ex = w.get('ex', '')
+            texts = [w.get('zh', '')]
+            if ex and not re.search(r'[A-Za-z0-9]', ex):
+                texts += [ex] + re.findall(r'[^。？！]+[。？！]?', ex)
+            for raw in texts:
+                t = spoken(raw)
+                if t and t not in index:
+                    todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
     print(len(todo), 'new recordings')
     if not todo:
         return
