@@ -337,7 +337,9 @@ function speakTTS(text) {
   } catch (e) { toast("Sound isn't available on this device"); }
 }
 function speak(text) {
-  const parts = String(text).split('。').map(spoken).filter(Boolean);
+  const list = Array.isArray(text) ? text : [text];
+  const parts = list.map(spoken).filter(Boolean);
+  text = list.join('。');
   const files = parts.map(p => AUDIO_IX[p]);
   if (parts.length && files.every(Boolean)) {
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
@@ -596,7 +598,7 @@ document.addEventListener('click', async e => {
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
     case 'fresh': state.size = 0; state.deck = 'fresh'; startPractice(live().filter(recent)); break;
     case 'praccat': state.deck = state.cat; state.size = 10; startPractice(live().filter(w => w.cat === state.cat)); break;
-    case 'listen-cat': speak(live().filter(w => w.cat === state.cat && [...w.zh].length < 8).slice(0, 12).map(w => w.zh).join('。')); break;
+    case 'listen-cat': speak(live().filter(w => w.cat === state.cat && [...w.zh].length < 8).slice(0, 12).map(w => w.zh)); break;
     case 'start': { const dk = deckList().find(x => x.k === state.deck); if (!dk || !dk.w.length) { toast('No words in that set yet'); break; } startPractice(dk.w); break; }
     case 'decks': state.prac = null; render(); break;
     case 'flip': if (p && !p.shown) { p.shown = true; render(); } break;
