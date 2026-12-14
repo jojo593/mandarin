@@ -294,7 +294,10 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 let lastUtter = null;
 function zhVoice() {
   const vs = speechSynthesis.getVoices();
-  return vs.find(v => /^zh[-_](CN|Hans)/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+  const cn = vs.filter(v => /^zh[-_](CN|Hans)/i.test(v.lang));
+  const novelty = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+  return ['Tingting', 'Lili', 'Meijia', 'Yu-shu', 'Xiaoxiao', 'Yaoyao', 'Huihui', 'Google'].map(n => cn.find(v => v.name.includes(n))).find(Boolean)
+    || cn.find(v => !novelty.test(v.name)) || cn[0] || vs.find(v => /^zh/i.test(v.lang)) || null;
 }
 function speak(text) {
   const s = String(text).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '').trim();
