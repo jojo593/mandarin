@@ -933,10 +933,10 @@ function viewTest() {
   const after = T.checked ? `<div class="two" style="margin-top:12px">${T.ok ? `<button class="btn" data-tact="replay">${ICON.sound} Listen</button>` : `<button class="btn" data-tact="override">I was right</button>`}<button class="btn pri" data-tact="next">${r.i + 1 < r.qs.length ? 'Next' : 'See results'}</button></div>` : '';
   if (q.type === 'listen') {
     return `${head}<div class="card tcard">
-      ${T.checked ? `${verdict}${T.typed ? `<div class="mut sm">You wrote: ${esc(T.typed)}</div>` : ''}${answer}` : `<span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">听 What does it mean?</span>
+      ${T.checked ? `${verdict}${T.typed ? `<div class="mut sm">You wrote: ${esc(T.typed)}</div>` : ''}${answer}` : `<span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">听 Listen, then type it in English</span>
       <button class="play" data-tact="replay" aria-label="Play the word">${ICON.sound}</button><span class="mut sm">Tap to hear it again</span>`}
     </div>
-    ${T.checked ? after : `<form id="tans" class="tform"><input type="text" id="tin" placeholder="Type the English" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in English"><button class="btn pri">Check</button></form>
+    ${T.checked ? after : `<form id="tans" class="tform"><input type="text" id="tin" placeholder="English meaning, e.g. coffee" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in English"><button class="btn pri">Check</button></form>
     <button class="btn ghost wide" data-tact="dunno" style="margin-top:6px">I don't know</button>`}`;
   }
   return `${head}<div class="card tcard">
@@ -947,7 +947,7 @@ function viewTest() {
     <div id="heard" class="zh" style="font-size:22px;min-height:30px">${esc(T.heard)}</div>`}
     ${T.err ? `<p class="sm" style="color:var(--t1);margin:6px 0 0">${esc(T.err)}</p>` : ''}
   </div>
-  ${T.checked ? after.replace('I was right', 'I said it right') : `${T.typeIt ? `<form id="tans" class="tform"><input type="text" id="tin" class="zh" placeholder="汉字 or pinyin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Chinese"><button class="btn pri">Check</button></form>` : ''}
+  ${T.checked ? after.replace('I was right', 'I said it right') : `${T.typeIt ? `<form id="tans" class="tform"><input type="text" id="tin" class="zh" placeholder="pinyin, no tone marks needed: ni hao" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Chinese"><button class="btn pri">Check</button></form>` : ''}
   <div class="two" style="margin-top:6px"><button class="btn ghost" data-tact="typeit">${T.typeIt ? 'Use the mic' : 'Type it instead'}</button><button class="btn ghost" data-tact="dunno">Show answer</button></div>`}`;
 }
 document.addEventListener('click', e => {
