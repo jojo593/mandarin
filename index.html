@@ -169,6 +169,16 @@ details.tips li{margin-bottom:8px;font-size:15px}
 .verdict{font-size:22px;font-weight:700}
 .verdict.yes{color:var(--t3)}.verdict.no{color:var(--t1)}
 </style>
+<style>
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.micbtn{width:52px;height:52px;border-radius:14px;border:0;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.micbtn svg{width:26px;height:26px}
+.micbtn.on{background:var(--t1);color:#fff;animation:pulse 1.2s ease-in-out infinite}
+.xopts{display:flex;align-items:center;gap:10px;margin:10px 0}
+.xopts .seg{flex:1;margin:0}
+.trc{border-radius:20px;background:var(--card);padding:16px 18px;margin:14px 0}
+.tsave{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+</style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" async id="pylib"></script>
@@ -440,9 +450,12 @@ function results() {
   return r.length ? `<p class="sm mut">${r.length === 80 ? 'Top 80' : r.length} match${r.length > 1 ? 'es' : ''}</p><div class="list">${r.map(x => row(x[1])).join('')}</div>` : `<p class="mut">No matches. Try fewer letters, or search in English.</p>`;
 }
 function viewSearch() {
-  return `<h1>查 Search</h1><p class="mut sm">Type characters, English or pinyin. Tone marks are optional: "shui" finds shuǐ.</p>
-  <input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search words">
-  ${legend}<div id="res">${results()}</div>`;
+  return `<h1>查 Search &amp; translate</h1><p class="mut sm">Search your words, or translate anything between English and Chinese. Type it or tap the mic.</p>
+  <form id="qform" class="qrow"><input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search or translate" enterkeyhint="go"><button type="button" class="micbtn${X.listening ? ' on' : ''}" data-xact="mic" aria-label="Speak">${MIC}</button></form>
+  <div class="xopts"><span class="sm mut">Mic listens in</span><div class="seg"><button type="button" data-xlang="en" aria-pressed="${X.lang === 'en'}">English</button><button type="button" data-xlang="zh" aria-pressed="${X.lang === 'zh'}">中文</button></div></div>
+  <button class="btn pri wide" data-xact="translate">Translate</button>
+  <div id="tr">${trCard()}</div>
+  <h3>In your word book</h3>${legend}<div id="res">${results()}</div>`;
 }
 
 function deckList() {
@@ -661,7 +674,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.id === 'q') { state.q = el.value; $('#res').innerHTML = results(); return; }
+  if (el.id === 'q') { state.q = el.value; $('#res').innerHTML = results(); if (X.res && el.value.trim() !== X.res.q) { X.res = null; X.err = ''; paintTr(); } return; }
   if (el.id === 'paste') { lsSet('draft', el.value); return; }
   const box = el.closest('.prev[data-i]');
   if (box && state.add) {
@@ -892,6 +905,110 @@ document.addEventListener('submit', e => {
   if (!v) { toast('Type an answer first, or tap the other button'); return; }
   T.typed = v;
   finishQ(q.type === 'listen' ? gradeEn(v, q.w.en) : gradeZh([v], q.w));
+});
+
+// ---- Translator (in the Search tab) ----
+const X = { res: null, loading: false, err: '', lang: 'en', listening: false };
+let xrec = null;
+function trZh() { const r = X.res; return r ? (r.src === 'zh' ? r.q : r.text) : ''; }
+function trEn() { const r = X.res; return r ? (r.src === 'zh' ? r.text : r.q) : ''; }
+function trCard() {
+  if (X.loading) return `<div class="trc"><span class="mut">Translating…</span></div>`;
+  if (X.err) return `<div class="trc"><span style="color:var(--t1)">${esc(X.err)}</span></div>`;
+  if (!X.res) return '';
+  const zh = trZh(), en = trEn();
+  const py = X.res.py || autoPinyin(zh);
+  const have = live().find(w => w.zh === zh);
+  const last = lsGet('lastcat', '文');
+  return `<div class="trc">
+    <div class="mut sm">${X.res.src === 'zh' ? 'Chinese → English' : 'English → Chinese'}</div>
+    <div class="zh" style="font-size:${[...zh].length > 8 ? 28 : 44}px;line-height:1.2;margin:6px 0 2px;overflow-wrap:anywhere">${zhHTML({ zh, py, t: '' })}</div>
+    ${py ? `<div class="py" style="font-size:18px;color:var(--mut)">${esc(py)}</div>` : ''}
+    <div style="font-size:19px;margin:6px 0 12px">${esc(en)}</div>
+    <div class="two"><button class="btn" data-xact="say">${ICON.sound} Listen</button><button class="btn" data-xact="copy">Copy</button></div>
+    ${have ? `<button class="btn ghost wide" data-word="${esc(have.id)}" style="margin-top:8px">Already in your book as ${esc(have.code)}</button>`
+      : PASS ? `<div class="tsave"><select id="xcat" aria-label="Category">${CATS.map(c => `<option value="${c.c}"${c.c === last ? ' selected' : ''}>${c.c} ${esc(c.name)}</option>`).join('')}</select><button class="btn pri" data-xact="save">Save to my words</button></div>`
+      : `<p class="sm mut" style="margin:10px 0 0">To save translations to your words, unlock teacher mode in 加 Add once on this device.</p>`}
+    <p class="sm mut" style="margin:10px 0 0">Machine translation: good for meaning, not always natural phrasing.</p>
+  </div>`;
+}
+function paintTr() { const el = $('#tr'); if (el) el.innerHTML = trCard(); }
+async function translateNow() {
+  const q = String(($('#q') || {}).value || state.q || '').trim();
+  if (!q) { toast('Type or say something to translate'); return; }
+  if (q.length > 500) { toast('Keep it under 500 characters'); return; }
+  X.loading = true; X.err = ''; paintTr();
+  try {
+    const r = await api({ action: 'tr', q });
+    const txt = String(r.text || '').trim();
+    if (!txt) throw new Error('empty');
+    X.res = { q, src: r.src, text: txt };
+    X.res.py = autoPinyin(trZh());
+  } catch (e) {
+    X.res = null;
+    X.err = "Couldn't translate right now. Check your connection and try again.";
+  }
+  X.loading = false; paintTr();
+}
+function stopXMic() { try { if (xrec) xrec.abort(); } catch (e) {} xrec = null; X.listening = false; }
+function xMic() {
+  if (!SR) { toast("Speaking isn't available in this browser"); return; }
+  if (X.listening) { try { xrec.stop(); } catch (e) {} return; }
+  try { player.pause(); speechSynthesis.cancel(); } catch (e) {}
+  const r = new SR(); xrec = r;
+  r.lang = X.lang === 'zh' ? 'zh-CN' : 'en-AU'; r.interimResults = true; r.continuous = false;
+  let finalText = '';
+  r.onresult = e => {
+    const res = e.results[e.results.length - 1];
+    const t = res[0].transcript;
+    const q = $('#q'); if (q) q.value = t;
+    state.q = t; const rs = $('#res'); if (rs) rs.innerHTML = results();
+    if (res.isFinal) finalText = t;
+  };
+  r.onerror = e => {
+    if (xrec !== r) return;
+    toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Microphone blocked: allow it in Settings → Apps → Safari → Microphone' : e.error === 'no-speech' ? "Didn't hear anything" : "Couldn't hear that clearly");
+  };
+  r.onend = () => {
+    if (xrec !== r) return;
+    xrec = null; X.listening = false;
+    const b = $('[data-xact=mic]'); if (b) b.classList.remove('on');
+    if (finalText) translateNow();
+  };
+  X.listening = true;
+  const b = $('[data-xact=mic]'); if (b) b.classList.add('on');
+  try { r.start(); } catch (e) { xrec = null; X.listening = false; if (b) b.classList.remove('on'); toast("Couldn't start the microphone"); }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-xact],[data-xlang]');
+  if (!b) return;
+  if (b.dataset.xlang) { X.lang = b.dataset.xlang; document.querySelectorAll('[data-xlang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.xlang === X.lang)); return; }
+  switch (b.dataset.xact) {
+    case 'translate': translateNow(); break;
+    case 'mic': xMic(); break;
+    case 'say': speak(trZh()); break;
+    case 'copy': try { await navigator.clipboard.writeText(trZh() + (X.res.py ? ' ' + X.res.py : '') + ' — ' + trEn()); toast('Copied'); } catch (err) { toast("Couldn't copy on this device"); } break;
+    case 'save': {
+      const zh = trZh(); const cat = $('#xcat').value; lsSet('lastcat', cat);
+      const py = X.res.py || autoPinyin(zh);
+      let en = trEn();
+      b.disabled = true; b.textContent = 'Saving…';
+      try {
+        const r = await api({ action: 'add', pass: PASS, words: [{ zh, py, en, cat, sub: 'From the translator', t: toneStr(zh, py) }] });
+        (r.added || []).forEach(w => WORDS.push(w));
+        lsSet('words', WORDS);
+        toast(r.added && r.added.length ? 'Saved as ' + r.added[0].code : 'Saved');
+        paintTr();
+      } catch (err) { b.disabled = false; b.textContent = 'Save to my words'; toast(err.message === 'Wrong passcode' ? 'Teacher code has changed: unlock again in 加 Add' : "Couldn't save. Try again."); }
+      break;
+    }
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'qform') return;
+  e.preventDefault();
+  try { document.activeElement.blur(); } catch (err) {}
+  translateNow();
 });
 
 document.title = CFG.title;
