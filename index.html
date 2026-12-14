@@ -239,7 +239,7 @@ const isCJK = c => c >= '一' && c <= '鿿';
 const swv = c => { const s = SW[c] || ['#e6e0d2', '#333']; return `--sw:${s[0]};--swi:${s[1]}`; };
 
 const TM = { 'ā': 1, 'á': 2, 'ǎ': 3, 'à': 4, 'ē': 1, 'é': 2, 'ě': 3, 'è': 4, 'ī': 1, 'í': 2, 'ǐ': 3, 'ì': 4, 'ō': 1, 'ó': 2, 'ǒ': 3, 'ò': 4, 'ū': 1, 'ú': 2, 'ǔ': 3, 'ù': 4, 'ǖ': 1, 'ǘ': 2, 'ǚ': 3, 'ǜ': 4 };
-const SYL = /^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|in|un|ün|ia|ie|iu|ua|uo|ui|üe|er|a|o|e|i|u|ü)(?:r(?![aeiouü]))?/;
+const SYL = /^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|in|un|ün|ia|ie|iu|ua|uo|ui|üe|ue|er|a|o|e|i|u|ü)(?:r(?![aeiouü]))?/;
 const base = c => ('ǖǘǚǜü'.includes(c) ? 'ü' : c.normalize('NFD')[0]);
 const plain = s => String(s || '').toLowerCase().split('').map(base).join('').replace(/ü/g, 'u').replace(/[^a-z]/g, '');
 
