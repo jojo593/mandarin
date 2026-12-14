@@ -288,12 +288,15 @@ function numToMarks(s) {
   });
 }
 function autoPinyin(zh) {
-  if (!window.pinyinPro) return '';
+  const P = window.pinyinPro;
+  if (!P) return '';
+  const tidy = s => s.replace(/\s+([，。？！、,.?!])/g, '$1').replace(/[，。？！、]/g, m => ({ '，': ',', '。': '.', '？': '?', '！': '!', '、': ',' }[m])).replace(/([,.?!])(?=\S)/g, '$1 ').replace(/\s+/g, ' ').trim();
   try {
-    const parts = window.pinyinPro.pinyin(zh, { type: 'array', nonZh: 'consecutive' });
-    let out = '', prev = false;
-    [...zh].forEach((c, i) => { const cj = isCJK(c); if (cj) out += (prev ? '' : (out && !/\s$/.test(out) ? ' ' : '')) + parts[i]; else out += c; prev = cj; });
-    return out.replace(/[，。？！]/g, m => ({ '，': ', ', '。': '. ', '？': '? ', '！': '! ' }[m])).trim();
+    if (P.segment) {
+      const seg = P.segment(zh) || [];
+      if (seg.length && seg.map(x => x.origin).join('') === zh) return tidy(seg.map(x => (/[\u4e00-\u9fff]/.test(x.origin) ? x.result : x.origin)).join(' '));
+    }
+    return tidy(P.pinyin(zh, { nonZh: 'consecutive' }));
   } catch (e) { return ''; }
 }
 
