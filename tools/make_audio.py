@@ -52,6 +52,13 @@ async def main():
             if t and t not in index:
                 todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
     print(len(todo), 'new recordings')
+    if not todo:
+        return
+    first_t, first_h = next(iter(todo.items()))
+    if not await record(first_t, os.path.join(AUDIO, first_h + '.mp3')):
+        sys.exit('The voice service refused the first recording, so stopping early.')
+    index[first_t] = first_h
+    todo.pop(first_t)
     sem = asyncio.Semaphore(4)
 
     async def one(t, h):

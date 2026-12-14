@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: audio
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   record:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install edge-tts==6.1.12
+      - run: pip install --upgrade "edge-tts>=7"
       - run: python tools/make_audio.py
       - name: Save new recordings
         run: |
