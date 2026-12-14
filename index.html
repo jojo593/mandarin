@@ -743,11 +743,11 @@ function gradeZh(heardList, w) {
   });
 }
 function testDecks() {
-  const ws = live().filter(w => w.kind !== 'pattern' && w.en);
+  const ws = live().filter(w => w.kind !== 'pattern' && w.en && w.cat !== '音');
   const dated = ws.filter(w => w.added).sort((a, b) => (a.added < b.added ? 1 : -1));
   const learning = ws.filter(w => MARKS[w.id] === 'a' && !w.added);
   const rest = ws.filter(w => !w.added && MARKS[w.id] !== 'a');
-  const newest = dated.concat(learning, rest);
+  const newest = dated.concat(shuffle(learning), shuffle(rest));
   const d = [
     { k: 'newest', b: 'Newest words', s: dated.length ? `${dated.length} from recent lessons first` : 'Still learning first, then the rest', w: newest, keepOrder: true },
     { k: 'learn', b: 'Still learning', s: `${learning.length + dated.filter(w => MARKS[w.id] === 'a').length} words`, w: ws.filter(w => MARKS[w.id] === 'a') },
