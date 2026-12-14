@@ -291,15 +291,40 @@ async function sync() {
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
 
+let lastUtter = null;
+function zhVoice() {
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => /^zh[-_](CN|Hans)/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null;
+}
 function speak(text) {
-  const s = String(text).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '');
+  const s = String(text).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '').trim();
+  if (!s) return;
+  if (!('speechSynthesis' in window)) { toast("Sound isn't available on this device"); return; }
   try {
+    const ss = window.speechSynthesis;
+    // iPhone: the speech engine can stay paused or stuck after the app has been in the background
+    ss.resume();
+    if (ss.speaking || ss.pending) ss.cancel();
     const u = new SpeechSynthesisUtterance(s);
-    u.lang = 'zh-CN'; u.rate = 0.85;
-    const v = speechSynthesis.getVoices().find(v => /^zh[-_](CN|Hans)/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^zh/i.test(v.lang));
+    u.lang = 'zh-CN'; u.rate = 0.85; u.volume = 1;
+    const v = zhVoice();
     if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    let started = false;
+    u.onstart = () => { started = true; };
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast("Couldn't play the sound. Check your volume and silent switch."); };
+    lastUtter = u; // keeps Safari from dropping the utterance before it plays
+    ss.speak(u);
+    setTimeout(() => {
+      if (started || lastUtter !== u) return;
+      ss.cancel(); ss.resume(); ss.speak(u);
+      setTimeout(() => { if (!started && lastUtter === u) toast(zhVoice() ? 'No sound? Check your volume and the silent switch.' : 'No Chinese voice found. Add one in Settings → Accessibility → Spoken Content → Voices.'); }, 1500);
+    }, 700);
   } catch (e) { toast("Sound isn't available on this device"); }
+}
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { speechSynthesis.cancel(); speechSynthesis.resume(); } catch (e) {} } });
 }
 const ICON = {
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
