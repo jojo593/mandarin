@@ -52,7 +52,8 @@ textarea{min-height:180px;resize:vertical;line-height:1.6}
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
-nav button{font-size:11px!important}
+nav button{font-size:11px!important;padding:0 2px}
+nav b{white-space:nowrap;letter-spacing:-.01em}
 nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mut);border-radius:12px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--acc);font-weight:600}
@@ -65,7 +66,7 @@ nav button[hidden]{display:none}
 <button data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b>查 Search</b></button>
 <button data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><b>练 Practise</b></button>
 <button data-go="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg><b>考 Test</b></button>
-<button data-go="add" id="navadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><b>加 Add</b></button>
+<button data-go="translate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c0 4-3 8-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><b>译 Translate</b></button>
 </div>
 </nav>
 
@@ -485,12 +486,18 @@ function results() {
   return r.length ? `<p class="sm mut">${r.length === 80 ? 'Top 80' : r.length} match${r.length > 1 ? 'es' : ''}</p><div class="list">${r.map(x => row(x[1])).join('')}</div>` : `<p class="mut">No matches. Try fewer letters, or search in English.</p>`;
 }
 function viewSearch() {
-  return `<h1>查 Search &amp; translate</h1><p class="mut sm">Search your words, or translate anything between English and Chinese. Type it or tap the mic.</p>
-  <form id="qform" class="qrow"><input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search or translate" enterkeyhint="go"><button type="button" class="micbtn${X.listening ? ' on' : ''}" data-xact="mic" aria-label="Speak">${MIC}</button></form>
+  return `<h1>查 Search</h1><p class="mut sm">Find words already in your book. Type characters, English or pinyin (tone marks optional: "shui" finds shuǐ).</p>
+  <input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search your words">
+  ${legend}<div id="res">${results()}</div>`;
+}
+function viewTranslate() {
+  return `<h1>译 Translate</h1><p class="mut sm">Translate anything between English and Chinese. Type it, or tap the mic and say it.</p>
+  <form id="xform" class="qrow"><input type="text" id="xq" placeholder="I'd like a coffee, please" value="${esc(state.xq || '')}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Text to translate" enterkeyhint="go"><button type="button" class="micbtn${X.listening ? ' on' : ''}" data-xact="mic" aria-label="Speak">${MIC}</button></form>
   <div class="xopts"><span class="sm mut">Mic listens in</span><div class="seg"><button type="button" data-xlang="en" aria-pressed="${X.lang === 'en'}">English</button><button type="button" data-xlang="zh" aria-pressed="${X.lang === 'zh'}">中文</button></div></div>
   <button class="btn pri wide" data-xact="translate">Translate</button>
   <div id="tr">${trCard()}</div>
-  <h3>In your word book</h3>${legend}<div id="res">${results()}</div>`;
+  ${PASS ? '' : `<details class="tips" style="margin-top:18px"><summary>Save translations to your words</summary><p class="sm mut">Enter the teacher code once on this device to turn on the Save button.</p>
+  <form id="unlock"><input type="password" id="pw" autocomplete="current-password" placeholder="Teacher code" style="margin-bottom:10px"><button class="btn wide">Unlock</button><p id="pwerr" class="sm" style="color:var(--t1);margin:8px 0 0"></p></form></details>`}`;
 }
 
 function deckList() {
@@ -620,7 +627,7 @@ function viewAdd() {
 function render() {
   const v = state.view;
   document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || (v === 'cat' && b.dataset.go === 'home') ? 'page' : 'false'));
-  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : viewHome();
+  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : viewHome();
 }
 function go(v, opts) {
   Object.assign(state, { view: v }, opts || {});
@@ -745,7 +752,8 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if (el.id === 'q') { state.q = el.value; $('#res').innerHTML = results(); if (X.res && el.value.trim() !== X.res.q) { X.res = null; X.err = ''; paintTr(); } return; }
+  if (el.id === 'q') { state.q = el.value; $('#res').innerHTML = results(); return; }
+  if (el.id === 'xq') { state.xq = el.value; if (X.res && el.value.trim() !== X.res.q) { X.res = null; X.err = ''; paintTr(); } return; }
   if (el.id === 'paste') { lsSet('draft', el.value); return; }
   const box = el.closest('.prev[data-i]');
   if (box && state.add) {
@@ -1179,13 +1187,13 @@ function trCard() {
     <div class="two"><button class="btn" data-xact="say">${ICON.sound} Listen</button><button class="btn" data-xact="copy">Copy</button></div>
     ${have ? `<button class="btn ghost wide" data-word="${esc(have.id)}" style="margin-top:8px">Already in your book as ${esc(have.code)}</button>`
       : PASS ? `<div class="tsave"><select id="xcat" aria-label="Category">${CATS.map(c => `<option value="${c.c}"${c.c === last ? ' selected' : ''}>${c.c} ${esc(c.name)}</option>`).join('')}</select><button class="btn pri" data-xact="save">Save to my words</button></div>`
-      : `<p class="sm mut" style="margin:10px 0 0">To save translations to your words, unlock teacher mode in 加 Add once on this device.</p>`}
+      : `<p class="sm mut" style="margin:10px 0 0">To save translations to your words, enter the teacher code below once on this device.</p>`}
     <p class="sm mut" style="margin:10px 0 0">Machine translation: good for meaning, not always natural phrasing.</p>
   </div>`;
 }
 function paintTr() { const el = $('#tr'); if (el) el.innerHTML = trCard(); }
 async function translateNow() {
-  const q = String(($('#q') || {}).value || state.q || '').trim();
+  const q = String(($('#xq') || {}).value || state.xq || '').trim();
   if (!q) { toast('Type or say something to translate'); return; }
   if (q.length > 500) { toast('Keep it under 500 characters'); return; }
   X.loading = true; X.err = ''; paintTr();
@@ -1212,8 +1220,8 @@ function xMic() {
   r.onresult = e => {
     const res = e.results[e.results.length - 1];
     const t = res[0].transcript;
-    const q = $('#q'); if (q) q.value = t;
-    state.q = t; const rs = $('#res'); if (rs) rs.innerHTML = results();
+    const q = $('#xq'); if (q) q.value = t;
+    state.xq = t;
     if (res.isFinal) finalText = t;
   };
   r.onerror = e => {
@@ -1250,13 +1258,13 @@ document.addEventListener('click', async e => {
         lsSet('words', WORDS);
         toast(r.added && r.added.length ? 'Saved as ' + r.added[0].code : 'Saved');
         paintTr();
-      } catch (err) { b.disabled = false; b.textContent = 'Save to my words'; toast(err.message === 'Wrong passcode' ? 'Teacher code has changed: unlock again in 加 Add' : "Couldn't save. Try again."); }
+      } catch (err) { b.disabled = false; b.textContent = 'Save to my words'; toast(err.message === 'Wrong passcode' ? 'The teacher code has changed. Enter the new one below.' : "Couldn't save. Try again."); }
       break;
     }
   }
 });
 document.addEventListener('submit', e => {
-  if (e.target.id !== 'qform') return;
+  if (e.target.id !== 'xform') return;
   e.preventDefault();
   try { document.activeElement.blur(); } catch (err) {}
   translateNow();
