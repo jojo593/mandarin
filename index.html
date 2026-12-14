@@ -226,6 +226,19 @@ details.tips li{margin-bottom:8px;font-size:15px}
 .ttile.lv .ttext>span{color:#5C4300;opacity:.85}
 .lvl{color:var(--acc);font-weight:600}
 </style>
+<style>
+.switch{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 16px;cursor:pointer}
+.switch input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+.repzh{font-size:clamp(28px,8vw,40px);line-height:1.3;overflow-wrap:anywhere}
+.repzh .miss{color:#c9c5bd;text-decoration:underline wavy #e0a39c;text-underline-offset:6px}
+.repfb{font-weight:600;font-size:17px}
+.repfb.good{color:var(--t3)}.repfb.close{color:var(--t2)}
+.bigmic{width:100%;min-height:76px;border:0;border-radius:22px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:600;margin:12px 0 10px}
+.bigmic svg{width:30px;height:30px}
+.bigmic.on{background:var(--t1);animation:pulse 1.2s ease-in-out infinite}
+.card.rep{min-height:260px}
+.ttile:disabled{opacity:.6}
+</style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" async id="pylib"></script>
@@ -550,6 +563,8 @@ function recentWords() {
 }
 function viewPractice() {
   const p = state.prac;
+  if (!p && REP.on && REP.view === 'run' && REP.run) return viewRepeat();
+  if (!p && REP.on) return viewSitPage(REP.on);
   if (!p) {
     const ws = live();
     const rec = recentWords();
@@ -558,7 +573,7 @@ function viewPractice() {
     return `<h1>练 Practise</h1><p class="mut sm">Pick a situation. Cards show ${state.dir === 'zh' ? 'Chinese' : state.dir === 'en' ? 'English' : 'pinyin'} first: tap to check yourself.</p>
     <button class="ttile hero" data-sit="recent" style="width:100%;margin:12px 0"><span class="tchar zh">新</span><span class="ttext"><b>Recent words</b><span>${rec.length ? 'The newest words from your lessons' : 'New lesson words will show up here after Thursday'}</span><small>${rec.length ? rec.length + (rec.length === 1 ? ' word' : ' words') : learn.length ? 'For now: ' + learn.length + ' still learning' : ''}</small></span></button>
     <h3>Situations</h3>
-    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words</small></button>`; }).join('')}</div>
+    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words · ${sentencePool(live()).filter(s => x.f(s.w)).length} sentences</small></button>`; }).join('')}</div>
     <button class="ttile" data-sit="drill" style="width:100%;margin-top:12px"><span class="tchar zh">钟</span><span class="ttext"><b>Date &amp; time drill</b><span>Random dates and clock times to say in Chinese, as many as you like</span></span></button>
     <details class="tips popts"><summary>More sets and options</summary>
       <h3 style="margin-top:4px">Show me first</h3><div class="seg"><button data-dir="zh" aria-pressed="${state.dir === 'zh'}">中文 Chinese</button><button data-dir="en" aria-pressed="${state.dir === 'en'}">English</button><button data-dir="py" aria-pressed="${state.dir === 'py'}">Pinyin</button></div>
@@ -703,16 +718,13 @@ document.addEventListener('click', async e => {
   if (e.target === $('#scrim')) { closeSheet(); return; }
   if (!t) return;
   const d = t.dataset;
-  if (d.go) { if (d.go === 'practice') state.prac = null; return go(d.go, d.go === 'add' ? {} : {}); }
+  if (d.go) { if (d.go === 'practice') { state.prac = null; REP.on = null; REP.view = null; } return go(d.go, d.go === 'add' ? {} : {}); }
   if (d.cat) return go('cat', { cat: d.cat });
   if (d.word) return openWord(d.word);
   if (d.sit) {
     let list;
     if (d.sit === 'drill') { const keep = state.dir; state.dir = 'en'; startPracticeRaw(drillDeck(state.size || 20)); state.dirAfter = keep; return; }
-    if (d.sit === 'recent') { list = recentWords(); if (!list.length) list = live().filter(w => MARKS[w.id] === 'a'); }
-    else { const x = SITS.find(s => s.k === d.sit); list = x ? live().filter(x.f) : []; }
-    if (!list.length) { toast('No words here yet'); return; }
-    return startPractice(list);
+    REP.on = d.sit; REP.view = 'page'; render(); scrollTo(0, 0); return;
   }
   if (d.deck) { state.deck = d.deck; render(); const o = $('.popts'); if (o) o.open = true; return; }
   if (d.dir) { state.dir = d.dir; render(); const o = $('.popts'); if (o) o.open = true; return; }
@@ -1294,6 +1306,129 @@ function drillDeck(n) {
   }
   return out;
 }
+
+// ---- Repeat after me (shadowing) ----
+const REP = { on: null, hide: false };
+function sitDef(k) {
+  if (k === 'recent') return { k, c: '新', sw: '法', b: 'Recent words', s: 'The newest words from your lessons', words: () => recentWords(), sents: () => sentencePool(live()).filter(s => s.w.added).sort((a, b) => (a.w.added < b.w.added ? 1 : -1)) };
+  const x = SITS.find(s => s.k === k);
+  return x && Object.assign({}, x, { sw: x.sw || ({ '买': '数', '吃': '食', '走': '地', '家': '人' })[x.c] || x.c, words: () => live().filter(x.f), sents: () => sentencePool(live()).filter(s => x.f(s.w)) });
+}
+function lcsMask(target, heard) {
+  const a = [...cjk(target)], b = [...cjk(heard)];
+  const d = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const hit = new Array(a.length).fill(false);
+  for (let i = 0, j = 0; i < a.length && j < b.length;) { if (a[i] === b[j]) { hit[i] = true; i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return hit;
+}
+function repZh(s, mask) {
+  const t = toneStr(s.zh, s.py || autoPinyin(s.zh));
+  let k = 0;
+  return [...s.zh].map((c, i) => {
+    if (!isCJK(c)) return esc(c);
+    const miss = mask && !mask[k++];
+    return `<span class="${miss ? 'miss' : 't' + (t[i] || 0)}">${esc(c)}</span>`;
+  }).join('');
+}
+function viewSitPage(k) {
+  const x = sitDef(k); if (!x) return '';
+  const nS = x.sents().length, nW = x.words().length;
+  return `<button class="back" data-rep="home">${ICON.back} Practise</button>
+  <div class="band" style="${swv(x.sw)}"><span class="big zh">${x.c}</span><div><h1>${esc(x.b)}</h1><p>${esc(x.s)}</p></div></div>
+  <button class="ttile hero" data-rep="start" ${nS ? '' : 'disabled'} style="width:100%;margin-bottom:10px"><span class="tchar zh">说</span><span class="ttext"><b>Repeat after me</b><span>${nS ? 'Hear it, read it, say it. The app checks what you said' : 'No sentences here yet. New lesson sentences will appear here'}</span><small>${nS} sentence${nS === 1 ? '' : 's'}</small></span></button>
+  <label class="switch"><input type="checkbox" id="rephide" ${REP.hide ? 'checked' : ''}><span><b>From memory</b><br><span class="sm mut">Show only the English. The Chinese appears after you speak</span></span></label>
+  <button class="ttile" data-rep="cards" style="width:100%;margin-top:10px"><span class="tchar zh">卡</span><span class="ttext"><b>Word flashcards</b><span>Tap to flip, mark what you know</span><small>${nW} words</small></span></button>`;
+}
+function viewRepeat() {
+  const r = REP.run;
+  const x = sitDef(REP.on);
+  if (r.i >= r.list.length) {
+    return `<h1>${r.good >= r.list.length * 0.8 ? '太棒了！' : '加油！'}</h1>
+    <div class="card" style="min-height:180px"><div class="q en">${r.good} / ${r.list.length}</div><p class="mut">sentences said clearly</p></div>
+    <button class="btn pri wide" data-rep="again">Go again</button>
+    <button class="btn wide" data-rep="page" style="margin-top:10px">Back to ${esc(x.b)}</button>`;
+  }
+  const s = r.list[r.i];
+  const py = s.py || autoPinyin(s.zh);
+  const showZh = !REP.hide || r.said || r.reveal;
+  const fb = r.said ? (r.said.ok
+      ? `<div class="repfb good">✓ ${r.said.score > 0.95 ? 'Perfect!' : 'Great, that sounded right.'}</div>`
+      : `<div class="repfb close">${r.said.score > 0.4 ? 'Close! The grey characters weren’t heard. Listen and try again.' : 'Didn’t catch that. Listen, then try again.'}</div>`) : '';
+  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-rep="page">${ICON.back} ${esc(x.b)}</button><span class="sm mut">${r.i + 1} / ${r.list.length}${REP.hide ? ' · from memory' : ''}</span></div>
+  <div class="bar"><i style="width:${(r.i / r.list.length) * 100}%"></i></div>
+  <div class="card tcard rep">
+    ${showZh ? `<div class="zh repzh">${repZh(s, r.said && !r.said.ok ? r.said.mask : null)}</div><div class="py">${esc(py)}</div><div class="an">${esc(s.en)}</div>`
+      : `<span class="chip" style="${swv(x.sw)};background:var(--sw);color:var(--swi)">说 Say this in Chinese</span><div class="q en" style="font-size:26px">${esc(s.en)}</div><button class="btn ghost" data-rep="reveal">Show the Chinese</button>`}
+    ${r.said ? `<div class="sm mut zh">Heard: ${esc(r.said.text)}</div>` : ''}
+    ${fb}
+    ${r.err ? `<p class="sm" style="color:var(--t1);margin:0">${esc(r.err)}</p>` : ''}
+  </div>
+  <div class="two"><button class="btn" data-rep="listen">${ICON.sound} Listen</button><button class="btn" data-rep="slow">${ICON.sound} Slow</button></div>
+  ${SR ? `<button class="bigmic${r.listening ? ' on' : ''}" data-rep="${r.listening ? 'stop' : 'mic'}">${MIC}<span>${r.listening ? 'Listening… speak now' : r.said ? 'Say it again' : 'Your turn: tap and say it'}</span></button>`
+    : `<p class="sm mut" style="text-align:center">Say it out loud, then tap Next.</p>`}
+  <button class="btn ${r.said && r.said.ok ? 'pri' : 'ghost'} wide" data-rep="next">${r.i + 1 < r.list.length ? 'Next sentence' : 'Finish'}</button>`;
+}
+function repPlay(slow) {
+  const r = REP.run; if (!r) return;
+  const s = r.list[r.i]; if (!s) return;
+  player.playbackRate = slow ? 0.75 : 1;
+  try { player.preservesPitch = true; } catch (e) {}
+  speak(s.zh);
+  if (slow) setTimeout(() => { player.playbackRate = 1; }, 8000);
+}
+function repStart() {
+  const x = sitDef(REP.on);
+  let list = x.sents();
+  if (REP.on !== 'recent') list = shuffle(list);
+  list = list.slice(0, 10);
+  if (!list.length) { toast('No sentences here yet'); return; }
+  REP.run = { list, i: 0, good: 0, said: null, listening: false, err: '', reveal: false };
+  REP.view = 'run';
+  go('practice');
+  repPlay();
+}
+function repMic() {
+  const r = REP.run; const s = r.list[r.i];
+  try { player.pause(); speechSynthesis.cancel(); } catch (e) {}
+  stopMic();
+  const sr = new SR(); rec = sr;
+  sr.lang = 'zh-CN'; sr.interimResults = false; sr.maxAlternatives = 5;
+  sr.onresult = e => {
+    const alts = [...e.results[e.results.length - 1]].map(a => a.transcript);
+    let best = alts[0], score = -1;
+    alts.forEach(a => { const v = sim(a, s.zh); if (v > score) { score = v; best = a; } });
+    const first = !r.said;
+    r.said = { text: best, score, ok: score >= 0.75, mask: lcsMask(s.zh, best) };
+    if (r.said.ok && !r.counted) { r.good++; r.counted = true; }
+    if (!r.said.ok) mark(s.w.id, 'a');
+  };
+  sr.onerror = e => {
+    if (rec !== sr) return;
+    r.err = (e.error === 'not-allowed' || e.error === 'service-not-allowed') ? 'The microphone is blocked. On iPhone: Settings → Apps → Safari → Microphone → Allow, and turn on Siri/Dictation.' : e.error === 'no-speech' ? "Didn't hear anything. Tap the mic and try again." : "Couldn't hear that clearly. Try again.";
+  };
+  sr.onend = () => { if (rec !== sr) return; rec = null; r.listening = false; render(); };
+  r.listening = true; r.err = ''; render();
+  try { sr.start(); } catch (e) { rec = null; r.listening = false; r.err = "Couldn't start the microphone."; render(); }
+}
+document.addEventListener('change', e => { if (e.target.id === 'rephide') REP.hide = e.target.checked; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-rep]');
+  if (!b) return;
+  const r = REP.run;
+  switch (b.dataset.rep) {
+    case 'home': REP.on = null; REP.view = null; stopMic(); render(); scrollTo(0, 0); break;
+    case 'page': stopMic(); REP.view = 'page'; render(); scrollTo(0, 0); break;
+    case 'start': case 'again': repStart(); break;
+    case 'cards': { const x = sitDef(REP.on); const ws = x.words(); if (!ws.length) { toast('No words here yet'); break; } REP.on = null; REP.view = null; startPractice(ws); break; }
+    case 'listen': repPlay(false); break;
+    case 'slow': repPlay(true); break;
+    case 'mic': repMic(); break;
+    case 'stop': try { if (rec) rec.stop(); } catch (err) {} break;
+    case 'reveal': r.reveal = true; render(); repPlay(); break;
+    case 'next': stopMic(); r.i++; Object.assign(r, { said: null, err: '', reveal: false, counted: false, listening: false }); render(); scrollTo(0, 0); repPlay(); break;
+  }
+});
 
 // ---- Translator (in the Search tab) ----
 const X = { res: null, loading: false, err: '', lang: 'en', listening: false };
