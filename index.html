@@ -1138,7 +1138,7 @@ function viewCourse() {
   <div class="units">${COURSE.units.map(u => `<button class="unit${u.soon ? ' soon' : ''}" data-cunit="${u.id}" ${u.soon ? 'disabled' : ''} style="${swv(UCAT[u.id])}">
     <span class="un">${u.id}</span><span class="ut"><b class="zh">${esc(u.zh)}</b><span>${esc(u.title)}${u.id === CUR_UNIT ? ' · <em>your lesson</em>' : ''}</span></span>
     ${u.soon ? '<span class="sm mut">Coming soon</span>' : ring(unitCount(u.id), 5, 36)}</button>`).join('')}</div>
-  <p class="sm mut" style="margin-top:14px">${done} of 15 units complete. Units 6–8 and 10–15 are on their way.</p>
+  <p class="sm mut" style="margin-top:14px">${done} of 15 units complete.${COURSE.units.some(u => u.soon) ? " More units are on their way." : " Finish all 15 and you have covered HSK 1."}</p>
   ${TEXTBOOK_URL ? `<a class="btn wide" href="${esc(TEXTBOOK_URL)}" target="_blank" rel="noopener" style="margin-top:6px;text-decoration:none;color:inherit">课本 Open your textbook and audio (private, in your Drive)</a>` : ''}`;
 }
 function viewUnit(u) {

@@ -857,21 +857,608 @@
    "zh": "你会做什么？",
    "title": "What can you do?",
    "topic": "Skills, languages and cooking",
-   "soon": true
+   "words": [
+    {
+     "zh": "会",
+     "py": "huì",
+     "en": "can, know how to (a skill)"
+    },
+    {
+     "zh": "说",
+     "py": "shuō",
+     "en": "to speak, say"
+    },
+    {
+     "zh": "做",
+     "py": "zuò",
+     "en": "to do, make"
+    },
+    {
+     "zh": "饭",
+     "py": "fàn",
+     "en": "meal, cooked rice"
+    },
+    {
+     "zh": "菜",
+     "py": "cài",
+     "en": "dish, food"
+    },
+    {
+     "zh": "写",
+     "py": "xiě",
+     "en": "to write"
+    },
+    {
+     "zh": "汉字",
+     "py": "Hànzì",
+     "en": "Chinese character"
+    },
+    {
+     "zh": "字",
+     "py": "zì",
+     "en": "character, word"
+    },
+    {
+     "zh": "怎么",
+     "py": "zěnme",
+     "en": "how"
+    },
+    {
+     "zh": "读",
+     "py": "dú",
+     "en": "to read (aloud)"
+    },
+    {
+     "zh": "妈妈",
+     "py": "māma",
+     "en": "mum"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你会说汉语吗？",
+     "py": "Nǐ huì shuō Hànyǔ ma?",
+     "en": "Can you speak Chinese?"
+    },
+    {
+     "s": "B",
+     "zh": "我会说一点儿。",
+     "py": "Wǒ huì shuō yìdiǎnr.",
+     "en": "I can speak a little."
+    },
+    {
+     "s": "A",
+     "zh": "你会写汉字吗？",
+     "py": "Nǐ huì xiě Hànzì ma?",
+     "en": "Can you write Chinese characters?"
+    },
+    {
+     "s": "B",
+     "zh": "我不会写。",
+     "py": "Wǒ bú huì xiě.",
+     "en": "I can't write them."
+    },
+    {
+     "s": "A",
+     "zh": "你妈妈会做中国菜吗？",
+     "py": "Nǐ māma huì zuò Zhōngguó cài ma?",
+     "en": "Can your mum cook Chinese food?"
+    },
+    {
+     "s": "B",
+     "zh": "她很会做中国菜。",
+     "py": "Tā hěn huì zuò Zhōngguó cài.",
+     "en": "She's really good at cooking Chinese food."
+    },
+    {
+     "s": "A",
+     "zh": "这个字怎么读？",
+     "py": "Zhège zì zěnme dú?",
+     "en": "How do you read this character?"
+    },
+    {
+     "s": "B",
+     "zh": "我也不会读。",
+     "py": "Wǒ yě bú huì dú.",
+     "en": "I can't read it either."
+    }
+   ],
+   "grammar": {
+    "title": "会 + verb = can (a learned skill)",
+    "explain": "Put 会 before a verb for something you have learned to do: 我会说汉语. Say you can't with 不会. 很会 means \"really good at\". Ask how to do something with 怎么 + verb.",
+    "ex": [
+     {
+      "zh": "我会说汉语。",
+      "py": "Wǒ huì shuō Hànyǔ.",
+      "en": "I can speak Chinese."
+     },
+     {
+      "zh": "我不会做饭。",
+      "py": "Wǒ bú huì zuò fàn.",
+      "en": "I can't cook."
+     },
+     {
+      "zh": "他很会写汉字。",
+      "py": "Tā hěn huì xiě Hànzì.",
+      "en": "He's really good at writing characters."
+     },
+     {
+      "zh": "你会做什么？",
+      "py": "Nǐ huì zuò shénme?",
+      "en": "What can you do?"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你会说汉语吗？",
+     "py": "Nǐ huì shuō Hànyǔ ma?",
+     "en": "Can you speak Chinese?"
+    },
+    {
+     "zh": "我会说一点儿。",
+     "py": "Wǒ huì shuō yìdiǎnr.",
+     "en": "I can speak a little."
+    },
+    {
+     "zh": "你会写汉字吗？",
+     "py": "Nǐ huì xiě Hànzì ma?",
+     "en": "Can you write Chinese characters?"
+    },
+    {
+     "zh": "我不会写。",
+     "py": "Wǒ bú huì xiě.",
+     "en": "I can't write them."
+    },
+    {
+     "zh": "你妈妈会做中国菜吗？",
+     "py": "Nǐ māma huì zuò Zhōngguó cài ma?",
+     "en": "Can your mum cook Chinese food?"
+    },
+    {
+     "zh": "她很会做中国菜。",
+     "py": "Tā hěn huì zuò Zhōngguó cài.",
+     "en": "She's really good at cooking Chinese food."
+    },
+    {
+     "zh": "这个字怎么读？",
+     "py": "Zhège zì zěnme dú?",
+     "en": "How do you read this character?"
+    },
+    {
+     "zh": "我也不会读。",
+     "py": "Wǒ yě bú huì dú.",
+     "en": "I can't read it either."
+    },
+    {
+     "zh": "我会说汉语。",
+     "py": "Wǒ huì shuō Hànyǔ.",
+     "en": "I can speak Chinese."
+    },
+    {
+     "zh": "我不会做饭。",
+     "py": "Wǒ bú huì zuò fàn.",
+     "en": "I can't cook."
+    },
+    {
+     "zh": "他很会写汉字。",
+     "py": "Tā hěn huì xiě Hànzì.",
+     "en": "He's really good at writing characters."
+    },
+    {
+     "zh": "你会做什么？",
+     "py": "Nǐ huì zuò shénme?",
+     "en": "What can you do?"
+    }
+   ]
   },
   {
    "id": 7,
    "zh": "几月几号？",
    "title": "Dates",
    "topic": "Days, dates and birthdays",
-   "soon": true
+   "words": [
+    {
+     "zh": "月",
+     "py": "yuè",
+     "en": "month"
+    },
+    {
+     "zh": "号",
+     "py": "hào",
+     "en": "day of the month, date"
+    },
+    {
+     "zh": "星期",
+     "py": "xīngqī",
+     "en": "week"
+    },
+    {
+     "zh": "星期几",
+     "py": "xīngqī jǐ",
+     "en": "which day of the week"
+    },
+    {
+     "zh": "今天",
+     "py": "jīntiān",
+     "en": "today"
+    },
+    {
+     "zh": "明天",
+     "py": "míngtiān",
+     "en": "tomorrow"
+    },
+    {
+     "zh": "昨天",
+     "py": "zuótiān",
+     "en": "yesterday"
+    },
+    {
+     "zh": "生日",
+     "py": "shēngrì",
+     "en": "birthday"
+    },
+    {
+     "zh": "去",
+     "py": "qù",
+     "en": "to go"
+    },
+    {
+     "zh": "年",
+     "py": "nián",
+     "en": "year"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "今天几月几号？",
+     "py": "Jīntiān jǐ yuè jǐ hào?",
+     "en": "What's the date today?"
+    },
+    {
+     "s": "B",
+     "zh": "今天十二月十五号。",
+     "py": "Jīntiān shí’èr yuè shíwǔ hào.",
+     "en": "Today is 15 December."
+    },
+    {
+     "s": "A",
+     "zh": "今天星期几？",
+     "py": "Jīntiān xīngqī jǐ?",
+     "en": "What day is it today?"
+    },
+    {
+     "s": "B",
+     "zh": "今天星期二。",
+     "py": "Jīntiān xīngqī’èr.",
+     "en": "It's Tuesday."
+    },
+    {
+     "s": "A",
+     "zh": "你的生日是几月几号？",
+     "py": "Nǐ de shēngrì shì jǐ yuè jǐ hào?",
+     "en": "When is your birthday?"
+    },
+    {
+     "s": "B",
+     "zh": "我的生日是三月八号。",
+     "py": "Wǒ de shēngrì shì sān yuè bā hào.",
+     "en": "My birthday is 8 March."
+    },
+    {
+     "s": "A",
+     "zh": "明天你去学校吗？",
+     "py": "Míngtiān nǐ qù xuéxiào ma?",
+     "en": "Are you going to school tomorrow?"
+    },
+    {
+     "s": "B",
+     "zh": "明天星期三，我去学校。",
+     "py": "Míngtiān xīngqīsān, wǒ qù xuéxiào.",
+     "en": "Tomorrow is Wednesday. I'm going to school."
+    }
+   ],
+   "grammar": {
+    "title": "Dates go big to small: year, month, day",
+    "explain": "Say the year (年), then the month (月), then the day (号), then the weekday (星期). Months are just number + 月: 三月 = March. Weekdays are 星期 + 1 to 6, and Sunday is 星期天. You can drop 是: 今天星期二.",
+    "ex": [
+     {
+      "zh": "二〇二六年十二月十五号",
+      "py": "èr líng èr liù nián shí’èr yuè shíwǔ hào",
+      "en": "15 December 2026"
+     },
+     {
+      "zh": "昨天星期一。",
+      "py": "Zuótiān xīngqīyī.",
+      "en": "Yesterday was Monday."
+     },
+     {
+      "zh": "明天是几号？",
+      "py": "Míngtiān shì jǐ hào?",
+      "en": "What's the date tomorrow?"
+     },
+     {
+      "zh": "我星期天去中国。",
+      "py": "Wǒ xīngqītiān qù Zhōngguó.",
+      "en": "I'm going to China on Sunday."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "今天几月几号？",
+     "py": "Jīntiān jǐ yuè jǐ hào?",
+     "en": "What's the date today?"
+    },
+    {
+     "zh": "今天十二月十五号。",
+     "py": "Jīntiān shí’èr yuè shíwǔ hào.",
+     "en": "Today is 15 December."
+    },
+    {
+     "zh": "今天星期几？",
+     "py": "Jīntiān xīngqī jǐ?",
+     "en": "What day is it today?"
+    },
+    {
+     "zh": "今天星期二。",
+     "py": "Jīntiān xīngqī’èr.",
+     "en": "It's Tuesday."
+    },
+    {
+     "zh": "你的生日是几月几号？",
+     "py": "Nǐ de shēngrì shì jǐ yuè jǐ hào?",
+     "en": "When is your birthday?"
+    },
+    {
+     "zh": "我的生日是三月八号。",
+     "py": "Wǒ de shēngrì shì sān yuè bā hào.",
+     "en": "My birthday is 8 March."
+    },
+    {
+     "zh": "明天你去学校吗？",
+     "py": "Míngtiān nǐ qù xuéxiào ma?",
+     "en": "Are you going to school tomorrow?"
+    },
+    {
+     "zh": "明天星期三，我去学校。",
+     "py": "Míngtiān xīngqīsān, wǒ qù xuéxiào.",
+     "en": "Tomorrow is Wednesday. I'm going to school."
+    },
+    {
+     "zh": "二〇二六年十二月十五号",
+     "py": "èr líng èr liù nián shí’èr yuè shíwǔ hào",
+     "en": "15 December 2026"
+    },
+    {
+     "zh": "昨天星期一。",
+     "py": "Zuótiān xīngqīyī.",
+     "en": "Yesterday was Monday."
+    },
+    {
+     "zh": "明天是几号？",
+     "py": "Míngtiān shì jǐ hào?",
+     "en": "What's the date tomorrow?"
+    },
+    {
+     "zh": "我星期天去中国。",
+     "py": "Wǒ xīngqītiān qù Zhōngguó.",
+     "en": "I'm going to China on Sunday."
+    }
+   ]
   },
   {
    "id": 8,
    "zh": "喝点儿什么？",
    "title": "Ordering drinks",
    "topic": "Wanting, ordering and paying",
-   "soon": true
+   "words": [
+    {
+     "zh": "想",
+     "py": "xiǎng",
+     "en": "would like to, want to"
+    },
+    {
+     "zh": "喝",
+     "py": "hē",
+     "en": "to drink"
+    },
+    {
+     "zh": "茶",
+     "py": "chá",
+     "en": "tea"
+    },
+    {
+     "zh": "水",
+     "py": "shuǐ",
+     "en": "water"
+    },
+    {
+     "zh": "吃",
+     "py": "chī",
+     "en": "to eat"
+    },
+    {
+     "zh": "米饭",
+     "py": "mǐfàn",
+     "en": "cooked rice"
+    },
+    {
+     "zh": "下午",
+     "py": "xiàwǔ",
+     "en": "afternoon"
+    },
+    {
+     "zh": "买",
+     "py": "mǎi",
+     "en": "to buy"
+    },
+    {
+     "zh": "杯子",
+     "py": "bēizi",
+     "en": "cup, glass"
+    },
+    {
+     "zh": "个",
+     "py": "ge",
+     "en": "general measure word"
+    },
+    {
+     "zh": "多少",
+     "py": "duōshao",
+     "en": "how many, how much"
+    },
+    {
+     "zh": "钱",
+     "py": "qián",
+     "en": "money"
+    },
+    {
+     "zh": "块",
+     "py": "kuài",
+     "en": "yuan (spoken word for money)"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你想喝什么？",
+     "py": "Nǐ xiǎng hē shénme?",
+     "en": "What would you like to drink?"
+    },
+    {
+     "s": "B",
+     "zh": "我想喝茶。",
+     "py": "Wǒ xiǎng hē chá.",
+     "en": "I'd like tea."
+    },
+    {
+     "s": "A",
+     "zh": "你想吃什么？",
+     "py": "Nǐ xiǎng chī shénme?",
+     "en": "What would you like to eat?"
+    },
+    {
+     "s": "B",
+     "zh": "我想吃米饭。",
+     "py": "Wǒ xiǎng chī mǐfàn.",
+     "en": "I'd like rice."
+    },
+    {
+     "s": "A",
+     "zh": "下午我想去商店买杯子。",
+     "py": "Xiàwǔ wǒ xiǎng qù shāngdiàn mǎi bēizi.",
+     "en": "This afternoon I want to go to the shop to buy cups."
+    },
+    {
+     "s": "B",
+     "zh": "你想买几个？",
+     "py": "Nǐ xiǎng mǎi jǐ ge?",
+     "en": "How many do you want to buy?"
+    },
+    {
+     "s": "A",
+     "zh": "这个杯子多少钱？",
+     "py": "Zhège bēizi duōshao qián?",
+     "en": "How much is this cup?"
+    },
+    {
+     "s": "B",
+     "zh": "二十八块。",
+     "py": "Èrshíbā kuài.",
+     "en": "28 yuan."
+    }
+   ],
+   "grammar": {
+    "title": "想 + verb = would like to; 多少钱 = how much",
+    "explain": "Put 想 before a verb to say what you'd like to do: 我想喝茶. Say you don't want to with 不想. Ask a price with 多少钱？ and answer with number + 块.",
+    "ex": [
+     {
+      "zh": "我想喝水。",
+      "py": "Wǒ xiǎng hē shuǐ.",
+      "en": "I'd like some water."
+     },
+     {
+      "zh": "我不想吃米饭。",
+      "py": "Wǒ bù xiǎng chī mǐfàn.",
+      "en": "I don't want rice."
+     },
+     {
+      "zh": "这个多少钱？",
+      "py": "Zhège duōshao qián?",
+      "en": "How much is this?"
+     },
+     {
+      "zh": "三十五块。",
+      "py": "Sānshíwǔ kuài.",
+      "en": "35 yuan."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你想喝什么？",
+     "py": "Nǐ xiǎng hē shénme?",
+     "en": "What would you like to drink?"
+    },
+    {
+     "zh": "我想喝茶。",
+     "py": "Wǒ xiǎng hē chá.",
+     "en": "I'd like tea."
+    },
+    {
+     "zh": "你想吃什么？",
+     "py": "Nǐ xiǎng chī shénme?",
+     "en": "What would you like to eat?"
+    },
+    {
+     "zh": "我想吃米饭。",
+     "py": "Wǒ xiǎng chī mǐfàn.",
+     "en": "I'd like rice."
+    },
+    {
+     "zh": "下午我想去商店买杯子。",
+     "py": "Xiàwǔ wǒ xiǎng qù shāngdiàn mǎi bēizi.",
+     "en": "This afternoon I want to go to the shop to buy cups."
+    },
+    {
+     "zh": "你想买几个？",
+     "py": "Nǐ xiǎng mǎi jǐ ge?",
+     "en": "How many do you want to buy?"
+    },
+    {
+     "zh": "这个杯子多少钱？",
+     "py": "Zhège bēizi duōshao qián?",
+     "en": "How much is this cup?"
+    },
+    {
+     "zh": "二十八块。",
+     "py": "Èrshíbā kuài.",
+     "en": "28 yuan."
+    },
+    {
+     "zh": "我想喝水。",
+     "py": "Wǒ xiǎng hē shuǐ.",
+     "en": "I'd like some water."
+    },
+    {
+     "zh": "我不想吃米饭。",
+     "py": "Wǒ bù xiǎng chī mǐfàn.",
+     "en": "I don't want rice."
+    },
+    {
+     "zh": "这个多少钱？",
+     "py": "Zhège duōshao qián?",
+     "en": "How much is this?"
+    },
+    {
+     "zh": "三十五块。",
+     "py": "Sānshíwǔ kuài.",
+     "en": "35 yuan."
+    }
+   ]
   },
   {
    "id": 9,
@@ -1093,43 +1680,1214 @@
    "id": 10,
    "zh": "可以坐这儿吗？",
    "title": "Can I sit here?",
-   "topic": "Asking permission and polite requests",
-   "soon": true
+   "topic": "Asking permission and saying what is where",
+   "words": [
+    {
+     "zh": "能",
+     "py": "néng",
+     "en": "can, may (be able or allowed)"
+    },
+    {
+     "zh": "坐",
+     "py": "zuò",
+     "en": "to sit"
+    },
+    {
+     "zh": "请",
+     "py": "qǐng",
+     "en": "please"
+    },
+    {
+     "zh": "上",
+     "py": "shang",
+     "en": "on, on top of"
+    },
+    {
+     "zh": "里",
+     "py": "li",
+     "en": "in, inside"
+    },
+    {
+     "zh": "前面",
+     "py": "qiánmian",
+     "en": "in front"
+    },
+    {
+     "zh": "后面",
+     "py": "hòumian",
+     "en": "behind"
+    },
+    {
+     "zh": "电脑",
+     "py": "diànnǎo",
+     "en": "computer"
+    },
+    {
+     "zh": "本",
+     "py": "běn",
+     "en": "measure word for books"
+    },
+    {
+     "zh": "和",
+     "py": "hé",
+     "en": "and (joins nouns)"
+    },
+    {
+     "zh": "没有",
+     "py": "méiyǒu",
+     "en": "there isn't, don't have"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "这儿有人吗？",
+     "py": "Zhèr yǒu rén ma?",
+     "en": "Is anyone sitting here?"
+    },
+    {
+     "s": "B",
+     "zh": "没有。",
+     "py": "Méiyǒu.",
+     "en": "No."
+    },
+    {
+     "s": "A",
+     "zh": "我能坐这儿吗？",
+     "py": "Wǒ néng zuò zhèr ma?",
+     "en": "Can I sit here?"
+    },
+    {
+     "s": "B",
+     "zh": "请坐。",
+     "py": "Qǐng zuò.",
+     "en": "Please, have a seat."
+    },
+    {
+     "s": "A",
+     "zh": "桌子上有什么？",
+     "py": "Zhuōzi shang yǒu shénme?",
+     "en": "What's on the table?"
+    },
+    {
+     "s": "B",
+     "zh": "桌子上有一个电脑和三本书。",
+     "py": "Zhuōzi shang yǒu yí ge diànnǎo hé sān běn shū.",
+     "en": "There's a computer and three books on the table."
+    },
+    {
+     "s": "A",
+     "zh": "你的杯子在哪儿？",
+     "py": "Nǐ de bēizi zài nǎr?",
+     "en": "Where is your cup?"
+    },
+    {
+     "s": "B",
+     "zh": "在电脑后面。",
+     "py": "Zài diànnǎo hòumian.",
+     "en": "Behind the computer."
+    }
+   ],
+   "grammar": {
+    "title": "Place + 有 + thing = \"there is\"; 能…吗？ = may I?",
+    "explain": "Start with the place, then 有, then the thing: 桌子上有书 = there's a book on the table. Use 没有 for \"there isn't\". To ask permission, say 我能 + verb + 吗？",
+    "ex": [
+     {
+      "zh": "杯子里有水。",
+      "py": "Bēizi li yǒu shuǐ.",
+      "en": "There's water in the cup."
+     },
+     {
+      "zh": "学校前面有一个商店。",
+      "py": "Xuéxiào qiánmian yǒu yí ge shāngdiàn.",
+      "en": "There's a shop in front of the school."
+     },
+     {
+      "zh": "我能看你的书吗？",
+      "py": "Wǒ néng kàn nǐ de shū ma?",
+      "en": "Can I look at your book?"
+     },
+     {
+      "zh": "椅子下面没有狗。",
+      "py": "Yǐzi xiàmian méiyǒu gǒu.",
+      "en": "There's no dog under the chair."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "这儿有人吗？",
+     "py": "Zhèr yǒu rén ma?",
+     "en": "Is anyone sitting here?"
+    },
+    {
+     "zh": "我能坐这儿吗？",
+     "py": "Wǒ néng zuò zhèr ma?",
+     "en": "Can I sit here?"
+    },
+    {
+     "zh": "桌子上有什么？",
+     "py": "Zhuōzi shang yǒu shénme?",
+     "en": "What's on the table?"
+    },
+    {
+     "zh": "桌子上有一个电脑和三本书。",
+     "py": "Zhuōzi shang yǒu yí ge diànnǎo hé sān běn shū.",
+     "en": "There's a computer and three books on the table."
+    },
+    {
+     "zh": "你的杯子在哪儿？",
+     "py": "Nǐ de bēizi zài nǎr?",
+     "en": "Where is your cup?"
+    },
+    {
+     "zh": "在电脑后面。",
+     "py": "Zài diànnǎo hòumian.",
+     "en": "Behind the computer."
+    },
+    {
+     "zh": "杯子里有水。",
+     "py": "Bēizi li yǒu shuǐ.",
+     "en": "There's water in the cup."
+    },
+    {
+     "zh": "学校前面有一个商店。",
+     "py": "Xuéxiào qiánmian yǒu yí ge shāngdiàn.",
+     "en": "There's a shop in front of the school."
+    },
+    {
+     "zh": "我能看你的书吗？",
+     "py": "Wǒ néng kàn nǐ de shū ma?",
+     "en": "Can I look at your book?"
+    },
+    {
+     "zh": "椅子下面没有狗。",
+     "py": "Yǐzi xiàmian méiyǒu gǒu.",
+     "en": "There's no dog under the chair."
+    }
+   ]
   },
   {
    "id": 11,
    "zh": "几点了？",
    "title": "What time is it?",
    "topic": "Telling the time and daily plans",
-   "soon": true
+   "words": [
+    {
+     "zh": "现在",
+     "py": "xiànzài",
+     "en": "now"
+    },
+    {
+     "zh": "点",
+     "py": "diǎn",
+     "en": "o'clock"
+    },
+    {
+     "zh": "分",
+     "py": "fēn",
+     "en": "minute"
+    },
+    {
+     "zh": "半",
+     "py": "bàn",
+     "en": "half (past)"
+    },
+    {
+     "zh": "中午",
+     "py": "zhōngwǔ",
+     "en": "noon"
+    },
+    {
+     "zh": "吃饭",
+     "py": "chīfàn",
+     "en": "to eat, have a meal"
+    },
+    {
+     "zh": "时候",
+     "py": "shíhou",
+     "en": "time, when"
+    },
+    {
+     "zh": "回",
+     "py": "huí",
+     "en": "to go back, return"
+    },
+    {
+     "zh": "我们",
+     "py": "wǒmen",
+     "en": "we, us"
+    },
+    {
+     "zh": "看",
+     "py": "kàn",
+     "en": "to look, watch, read"
+    },
+    {
+     "zh": "电影",
+     "py": "diànyǐng",
+     "en": "film, movie"
+    },
+    {
+     "zh": "睡觉",
+     "py": "shuìjiào",
+     "en": "to sleep, go to bed"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "现在几点了？",
+     "py": "Xiànzài jǐ diǎn le?",
+     "en": "What time is it now?"
+    },
+    {
+     "s": "B",
+     "zh": "现在十点十分。",
+     "py": "Xiànzài shí diǎn shí fēn.",
+     "en": "It's ten past ten."
+    },
+    {
+     "s": "A",
+     "zh": "我们什么时候吃饭？",
+     "py": "Wǒmen shénme shíhou chīfàn?",
+     "en": "When are we eating?"
+    },
+    {
+     "s": "B",
+     "zh": "中午十二点吃饭。",
+     "py": "Zhōngwǔ shí’èr diǎn chīfàn.",
+     "en": "At twelve noon."
+    },
+    {
+     "s": "A",
+     "zh": "你什么时候回家？",
+     "py": "Nǐ shénme shíhou huí jiā?",
+     "en": "When are you going home?"
+    },
+    {
+     "s": "B",
+     "zh": "我下午五点回家。",
+     "py": "Wǒ xiàwǔ wǔ diǎn huí jiā.",
+     "en": "I go home at five in the afternoon."
+    },
+    {
+     "s": "A",
+     "zh": "我们几点去看电影？",
+     "py": "Wǒmen jǐ diǎn qù kàn diànyǐng?",
+     "en": "What time are we going to see the film?"
+    },
+    {
+     "s": "B",
+     "zh": "七点半。",
+     "py": "Qī diǎn bàn.",
+     "en": "Half past seven."
+    }
+   ],
+   "grammar": {
+    "title": "The time goes before the verb",
+    "explain": "In Chinese, when something happens comes before the action: 我 + 五点 + 回家 (I go home at five). Never at the end like English. Two o'clock is 两点, not 二点. 半 = half past.",
+    "ex": [
+     {
+      "zh": "我七点吃饭。",
+      "py": "Wǒ qī diǎn chīfàn.",
+      "en": "I eat at seven."
+     },
+     {
+      "zh": "他中午回家。",
+      "py": "Tā zhōngwǔ huí jiā.",
+      "en": "He goes home at noon."
+     },
+     {
+      "zh": "现在两点半。",
+      "py": "Xiànzài liǎng diǎn bàn.",
+      "en": "It's half past two."
+     },
+     {
+      "zh": "睡觉前我看书。",
+      "py": "Shuìjiào qián wǒ kàn shū.",
+      "en": "I read before I go to sleep."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "现在几点了？",
+     "py": "Xiànzài jǐ diǎn le?",
+     "en": "What time is it now?"
+    },
+    {
+     "zh": "现在十点十分。",
+     "py": "Xiànzài shí diǎn shí fēn.",
+     "en": "It's ten past ten."
+    },
+    {
+     "zh": "我们什么时候吃饭？",
+     "py": "Wǒmen shénme shíhou chīfàn?",
+     "en": "When are we eating?"
+    },
+    {
+     "zh": "中午十二点吃饭。",
+     "py": "Zhōngwǔ shí’èr diǎn chīfàn.",
+     "en": "At twelve noon."
+    },
+    {
+     "zh": "你什么时候回家？",
+     "py": "Nǐ shénme shíhou huí jiā?",
+     "en": "When are you going home?"
+    },
+    {
+     "zh": "我下午五点回家。",
+     "py": "Wǒ xiàwǔ wǔ diǎn huí jiā.",
+     "en": "I go home at five in the afternoon."
+    },
+    {
+     "zh": "我们几点去看电影？",
+     "py": "Wǒmen jǐ diǎn qù kàn diànyǐng?",
+     "en": "What time are we going to see the film?"
+    },
+    {
+     "zh": "七点半。",
+     "py": "Qī diǎn bàn.",
+     "en": "Half past seven."
+    },
+    {
+     "zh": "我七点吃饭。",
+     "py": "Wǒ qī diǎn chīfàn.",
+     "en": "I eat at seven."
+    },
+    {
+     "zh": "他中午回家。",
+     "py": "Tā zhōngwǔ huí jiā.",
+     "en": "He goes home at noon."
+    },
+    {
+     "zh": "现在两点半。",
+     "py": "Xiànzài liǎng diǎn bàn.",
+     "en": "It's half past two."
+    },
+    {
+     "zh": "睡觉前我看书。",
+     "py": "Shuìjiào qián wǒ kàn shū.",
+     "en": "I read before I go to sleep."
+    }
+   ]
   },
   {
    "id": 12,
    "zh": "天气怎么样？",
    "title": "The weather",
-   "topic": "Weather, hot and cold",
-   "soon": true
+   "topic": "Weather, hot and cold, and how you are",
+   "words": [
+    {
+     "zh": "天气",
+     "py": "tiānqì",
+     "en": "weather"
+    },
+    {
+     "zh": "怎么样",
+     "py": "zěnmeyàng",
+     "en": "how is it?"
+    },
+    {
+     "zh": "太",
+     "py": "tài",
+     "en": "too, so"
+    },
+    {
+     "zh": "热",
+     "py": "rè",
+     "en": "hot"
+    },
+    {
+     "zh": "冷",
+     "py": "lěng",
+     "en": "cold"
+    },
+    {
+     "zh": "下雨",
+     "py": "xià yǔ",
+     "en": "to rain"
+    },
+    {
+     "zh": "北京",
+     "py": "Běijīng",
+     "en": "Beijing"
+    },
+    {
+     "zh": "身体",
+     "py": "shēntǐ",
+     "en": "body, health"
+    },
+    {
+     "zh": "爱",
+     "py": "ài",
+     "en": "to love"
+    },
+    {
+     "zh": "水果",
+     "py": "shuǐguǒ",
+     "en": "fruit"
+    },
+    {
+     "zh": "这些",
+     "py": "zhèxiē",
+     "en": "these"
+    },
+    {
+     "zh": "好吃",
+     "py": "hǎochī",
+     "en": "tasty"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "今天天气怎么样？",
+     "py": "Jīntiān tiānqì zěnmeyàng?",
+     "en": "How's the weather today?"
+    },
+    {
+     "s": "B",
+     "zh": "今天太热了！",
+     "py": "Jīntiān tài rè le!",
+     "en": "It's so hot today!"
+    },
+    {
+     "s": "A",
+     "zh": "明天天气怎么样？",
+     "py": "Míngtiān tiānqì zěnmeyàng?",
+     "en": "What's the weather like tomorrow?"
+    },
+    {
+     "s": "B",
+     "zh": "明天会下雨。",
+     "py": "Míngtiān huì xià yǔ.",
+     "en": "It's going to rain tomorrow."
+    },
+    {
+     "s": "A",
+     "zh": "北京冷吗？",
+     "py": "Běijīng lěng ma?",
+     "en": "Is Beijing cold?"
+    },
+    {
+     "s": "B",
+     "zh": "北京很冷。",
+     "py": "Běijīng hěn lěng.",
+     "en": "Beijing is very cold."
+    },
+    {
+     "s": "A",
+     "zh": "你身体怎么样？",
+     "py": "Nǐ shēntǐ zěnmeyàng?",
+     "en": "How are you keeping?"
+    },
+    {
+     "s": "B",
+     "zh": "我身体很好，我爱吃水果。",
+     "py": "Wǒ shēntǐ hěn hǎo, wǒ ài chī shuǐguǒ.",
+     "en": "I'm very well. I love eating fruit."
+    }
+   ],
+   "grammar": {
+    "title": "太…了 = so / too; no 是 before describing words",
+    "explain": "Describing words (hot, cold, good) don't need 是: 北京很冷, not 北京是冷. 太 + word + 了 means \"so…!\" or \"too…\". Ask about anything with ___怎么样？ And 会 can also mean \"will\" for predictions: 明天会下雨.",
+    "ex": [
+     {
+      "zh": "太冷了！",
+      "py": "Tài lěng le!",
+      "en": "It's so cold!"
+     },
+     {
+      "zh": "今天不热。",
+      "py": "Jīntiān bú rè.",
+      "en": "It isn't hot today."
+     },
+     {
+      "zh": "这些水果很好吃。",
+      "py": "Zhèxiē shuǐguǒ hěn hǎochī.",
+      "en": "This fruit is really tasty."
+     },
+     {
+      "zh": "你的汉语怎么样？",
+      "py": "Nǐ de Hànyǔ zěnmeyàng?",
+      "en": "How's your Chinese?"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "今天天气怎么样？",
+     "py": "Jīntiān tiānqì zěnmeyàng?",
+     "en": "How's the weather today?"
+    },
+    {
+     "zh": "今天太热了！",
+     "py": "Jīntiān tài rè le!",
+     "en": "It's so hot today!"
+    },
+    {
+     "zh": "明天天气怎么样？",
+     "py": "Míngtiān tiānqì zěnmeyàng?",
+     "en": "What's the weather like tomorrow?"
+    },
+    {
+     "zh": "明天会下雨。",
+     "py": "Míngtiān huì xià yǔ.",
+     "en": "It's going to rain tomorrow."
+    },
+    {
+     "zh": "北京冷吗？",
+     "py": "Běijīng lěng ma?",
+     "en": "Is Beijing cold?"
+    },
+    {
+     "zh": "北京很冷。",
+     "py": "Běijīng hěn lěng.",
+     "en": "Beijing is very cold."
+    },
+    {
+     "zh": "你身体怎么样？",
+     "py": "Nǐ shēntǐ zěnmeyàng?",
+     "en": "How are you keeping?"
+    },
+    {
+     "zh": "我身体很好，我爱吃水果。",
+     "py": "Wǒ shēntǐ hěn hǎo, wǒ ài chī shuǐguǒ.",
+     "en": "I'm very well. I love eating fruit."
+    },
+    {
+     "zh": "太冷了！",
+     "py": "Tài lěng le!",
+     "en": "It's so cold!"
+    },
+    {
+     "zh": "今天不热。",
+     "py": "Jīntiān bú rè.",
+     "en": "It isn't hot today."
+    },
+    {
+     "zh": "这些水果很好吃。",
+     "py": "Zhèxiē shuǐguǒ hěn hǎochī.",
+     "en": "This fruit is really tasty."
+    },
+    {
+     "zh": "你的汉语怎么样？",
+     "py": "Nǐ de Hànyǔ zěnmeyàng?",
+     "en": "How's your Chinese?"
+    }
+   ]
   },
   {
    "id": 13,
    "zh": "你在做什么？",
    "title": "What are you doing?",
-   "topic": "Things happening right now",
-   "soon": true
+   "topic": "Things happening right now, and phone calls",
+   "words": [
+    {
+     "zh": "喂",
+     "py": "wéi",
+     "en": "hello (on the phone)"
+    },
+    {
+     "zh": "呢",
+     "py": "ne",
+     "en": "shows something is going on now"
+    },
+    {
+     "zh": "也",
+     "py": "yě",
+     "en": "also, too"
+    },
+    {
+     "zh": "学习",
+     "py": "xuéxí",
+     "en": "to study"
+    },
+    {
+     "zh": "学",
+     "py": "xué",
+     "en": "to learn"
+    },
+    {
+     "zh": "喜欢",
+     "py": "xǐhuan",
+     "en": "to like"
+    },
+    {
+     "zh": "电视",
+     "py": "diànshì",
+     "en": "TV"
+    },
+    {
+     "zh": "上午",
+     "py": "shàngwǔ",
+     "en": "morning"
+    },
+    {
+     "zh": "给",
+     "py": "gěi",
+     "en": "to give; to (someone)"
+    },
+    {
+     "zh": "打电话",
+     "py": "dǎ diànhuà",
+     "en": "to make a phone call"
+    },
+    {
+     "zh": "吧",
+     "py": "ba",
+     "en": "let's…, …OK? (soft suggestion)"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "喂，你在做什么呢？",
+     "py": "Wéi, nǐ zài zuò shénme ne?",
+     "en": "Hello, what are you doing?"
+    },
+    {
+     "s": "B",
+     "zh": "我在看电视呢。",
+     "py": "Wǒ zài kàn diànshì ne.",
+     "en": "I'm watching TV."
+    },
+    {
+     "s": "A",
+     "zh": "你女儿也在看电视吗？",
+     "py": "Nǐ nǚ’ér yě zài kàn diànshì ma?",
+     "en": "Is your daughter watching TV too?"
+    },
+    {
+     "s": "B",
+     "zh": "没有，她在学习呢。",
+     "py": "Méiyǒu, tā zài xuéxí ne.",
+     "en": "No, she's studying."
+    },
+    {
+     "s": "A",
+     "zh": "你喜欢学汉语吗？",
+     "py": "Nǐ xǐhuan xué Hànyǔ ma?",
+     "en": "Do you like learning Chinese?"
+    },
+    {
+     "s": "B",
+     "zh": "我很喜欢。",
+     "py": "Wǒ hěn xǐhuan.",
+     "en": "I really like it."
+    },
+    {
+     "s": "A",
+     "zh": "明天上午给我打电话吧。",
+     "py": "Míngtiān shàngwǔ gěi wǒ dǎ diànhuà ba.",
+     "en": "Give me a call tomorrow morning."
+    },
+    {
+     "s": "B",
+     "zh": "好的，再见！",
+     "py": "Hǎo de, zàijiàn!",
+     "en": "OK, bye!"
+    }
+   ],
+   "grammar": {
+    "title": "在 + verb (+ 呢) = doing it right now",
+    "explain": "Put 在 before a verb to say it's happening right now. Adding 呢 at the end makes it sound natural. To say someone isn't doing it, use 没 (or 没有), not 不. Put 吧 at the end to make a soft suggestion: \"let's…\".",
+    "ex": [
+     {
+      "zh": "他在打电话呢。",
+      "py": "Tā zài dǎ diànhuà ne.",
+      "en": "He's on the phone."
+     },
+     {
+      "zh": "我在做饭呢。",
+      "py": "Wǒ zài zuò fàn ne.",
+      "en": "I'm cooking."
+     },
+     {
+      "zh": "妈妈没在睡觉。",
+      "py": "Māma méi zài shuìjiào.",
+      "en": "Mum isn't sleeping."
+     },
+     {
+      "zh": "我们去吃饭吧！",
+      "py": "Wǒmen qù chīfàn ba!",
+      "en": "Let's go and eat!"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "喂，你在做什么呢？",
+     "py": "Wéi, nǐ zài zuò shénme ne?",
+     "en": "Hello, what are you doing?"
+    },
+    {
+     "zh": "我在看电视呢。",
+     "py": "Wǒ zài kàn diànshì ne.",
+     "en": "I'm watching TV."
+    },
+    {
+     "zh": "你女儿也在看电视吗？",
+     "py": "Nǐ nǚ’ér yě zài kàn diànshì ma?",
+     "en": "Is your daughter watching TV too?"
+    },
+    {
+     "zh": "没有，她在学习呢。",
+     "py": "Méiyǒu, tā zài xuéxí ne.",
+     "en": "No, she's studying."
+    },
+    {
+     "zh": "你喜欢学汉语吗？",
+     "py": "Nǐ xǐhuan xué Hànyǔ ma?",
+     "en": "Do you like learning Chinese?"
+    },
+    {
+     "zh": "我很喜欢。",
+     "py": "Wǒ hěn xǐhuan.",
+     "en": "I really like it."
+    },
+    {
+     "zh": "明天上午给我打电话吧。",
+     "py": "Míngtiān shàngwǔ gěi wǒ dǎ diànhuà ba.",
+     "en": "Give me a call tomorrow morning."
+    },
+    {
+     "zh": "好的，再见！",
+     "py": "Hǎo de, zàijiàn!",
+     "en": "OK, bye!"
+    },
+    {
+     "zh": "他在打电话呢。",
+     "py": "Tā zài dǎ diànhuà ne.",
+     "en": "He's on the phone."
+    },
+    {
+     "zh": "我在做饭呢。",
+     "py": "Wǒ zài zuò fàn ne.",
+     "en": "I'm cooking."
+    },
+    {
+     "zh": "妈妈没在睡觉。",
+     "py": "Māma méi zài shuìjiào.",
+     "en": "Mum isn't sleeping."
+    },
+    {
+     "zh": "我们去吃饭吧！",
+     "py": "Wǒmen qù chīfàn ba!",
+     "en": "Let's go and eat!"
+    }
+   ]
   },
   {
    "id": 14,
    "zh": "多少钱？",
    "title": "Shopping",
-   "topic": "Buying things and prices",
-   "soon": true
+   "topic": "Buying things and talking about what you did",
+   "words": [
+    {
+     "zh": "东西",
+     "py": "dōngxi",
+     "en": "thing, stuff"
+    },
+    {
+     "zh": "一点儿",
+     "py": "yìdiǎnr",
+     "en": "a little, some"
+    },
+    {
+     "zh": "一些",
+     "py": "yìxiē",
+     "en": "some, a few"
+    },
+    {
+     "zh": "苹果",
+     "py": "píngguǒ",
+     "en": "apple"
+    },
+    {
+     "zh": "衣服",
+     "py": "yīfu",
+     "en": "clothes"
+    },
+    {
+     "zh": "漂亮",
+     "py": "piàoliang",
+     "en": "pretty, beautiful"
+    },
+    {
+     "zh": "都",
+     "py": "dōu",
+     "en": "all, both"
+    },
+    {
+     "zh": "看见",
+     "py": "kànjiàn",
+     "en": "to see"
+    },
+    {
+     "zh": "了",
+     "py": "le",
+     "en": "shows an action is done"
+    },
+    {
+     "zh": "没",
+     "py": "méi",
+     "en": "didn't, haven't"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你昨天去商店了吗？",
+     "py": "Nǐ zuótiān qù shāngdiàn le ma?",
+     "en": "Did you go to the shop yesterday?"
+    },
+    {
+     "s": "B",
+     "zh": "去了，我买了一些东西。",
+     "py": "Qù le, wǒ mǎi le yìxiē dōngxi.",
+     "en": "Yes, I bought a few things."
+    },
+    {
+     "s": "A",
+     "zh": "你买了什么？",
+     "py": "Nǐ mǎi le shénme?",
+     "en": "What did you buy?"
+    },
+    {
+     "s": "B",
+     "zh": "我买了一点儿苹果，也买了衣服。",
+     "py": "Wǒ mǎi le yìdiǎnr píngguǒ, yě mǎi le yīfu.",
+     "en": "I bought some apples, and some clothes too."
+    },
+    {
+     "s": "A",
+     "zh": "这些衣服都很漂亮！",
+     "py": "Zhèxiē yīfu dōu hěn piàoliang!",
+     "en": "These clothes are all really pretty!"
+    },
+    {
+     "s": "B",
+     "zh": "谢谢！",
+     "py": "Xièxie!",
+     "en": "Thanks!"
+    },
+    {
+     "s": "A",
+     "zh": "苹果多少钱？",
+     "py": "Píngguǒ duōshao qián?",
+     "en": "How much were the apples?"
+    },
+    {
+     "s": "B",
+     "zh": "十五块。",
+     "py": "Shíwǔ kuài.",
+     "en": "15 yuan."
+    },
+    {
+     "s": "A",
+     "zh": "你看见王老师了吗？",
+     "py": "Nǐ kànjiàn Wáng lǎoshī le ma?",
+     "en": "Did you see Teacher Wang?"
+    },
+    {
+     "s": "B",
+     "zh": "看见了，她也在商店。",
+     "py": "Kànjiàn le, tā yě zài shāngdiàn.",
+     "en": "Yes, she was at the shop too."
+    }
+   ],
+   "grammar": {
+    "title": "Verb + 了 = it happened, it's done",
+    "explain": "Put 了 after a verb to show the action happened or is finished: 我买了苹果. Ask with …了吗？ To say it didn't happen, use 没 + verb, and drop the 了: 我没去. 都 (all) goes before the verb or describing word.",
+    "ex": [
+     {
+      "zh": "我买了三个苹果。",
+      "py": "Wǒ mǎi le sān ge píngguǒ.",
+      "en": "I bought three apples."
+     },
+     {
+      "zh": "我昨天没去商店。",
+      "py": "Wǒ zuótiān méi qù shāngdiàn.",
+      "en": "I didn't go to the shop yesterday."
+     },
+     {
+      "zh": "你吃饭了吗？",
+      "py": "Nǐ chīfàn le ma?",
+      "en": "Have you eaten?"
+     },
+     {
+      "zh": "他们都来了。",
+      "py": "Tāmen dōu lái le.",
+      "en": "They've all come."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你昨天去商店了吗？",
+     "py": "Nǐ zuótiān qù shāngdiàn le ma?",
+     "en": "Did you go to the shop yesterday?"
+    },
+    {
+     "zh": "去了，我买了一些东西。",
+     "py": "Qù le, wǒ mǎi le yìxiē dōngxi.",
+     "en": "Yes, I bought a few things."
+    },
+    {
+     "zh": "你买了什么？",
+     "py": "Nǐ mǎi le shénme?",
+     "en": "What did you buy?"
+    },
+    {
+     "zh": "我买了一点儿苹果，也买了衣服。",
+     "py": "Wǒ mǎi le yìdiǎnr píngguǒ, yě mǎi le yīfu.",
+     "en": "I bought some apples, and some clothes too."
+    },
+    {
+     "zh": "这些衣服都很漂亮！",
+     "py": "Zhèxiē yīfu dōu hěn piàoliang!",
+     "en": "These clothes are all really pretty!"
+    },
+    {
+     "zh": "苹果多少钱？",
+     "py": "Píngguǒ duōshao qián?",
+     "en": "How much were the apples?"
+    },
+    {
+     "zh": "十五块。",
+     "py": "Shíwǔ kuài.",
+     "en": "15 yuan."
+    },
+    {
+     "zh": "你看见王老师了吗？",
+     "py": "Nǐ kànjiàn Wáng lǎoshī le ma?",
+     "en": "Did you see Teacher Wang?"
+    },
+    {
+     "zh": "看见了，她也在商店。",
+     "py": "Kànjiàn le, tā yě zài shāngdiàn.",
+     "en": "Yes, she was at the shop too."
+    },
+    {
+     "zh": "我买了三个苹果。",
+     "py": "Wǒ mǎi le sān ge píngguǒ.",
+     "en": "I bought three apples."
+    },
+    {
+     "zh": "我昨天没去商店。",
+     "py": "Wǒ zuótiān méi qù shāngdiàn.",
+     "en": "I didn't go to the shop yesterday."
+    },
+    {
+     "zh": "你吃饭了吗？",
+     "py": "Nǐ chīfàn le ma?",
+     "en": "Have you eaten?"
+    },
+    {
+     "zh": "他们都来了。",
+     "py": "Tāmen dōu lái le.",
+     "en": "They've all come."
+    }
+   ]
   },
   {
    "id": 15,
    "zh": "怎么来的？",
    "title": "How did you get here?",
-   "topic": "Travel and past events",
-   "soon": true
+   "topic": "Meeting people and saying when and how things happened",
+   "words": [
+    {
+     "zh": "认识",
+     "py": "rènshi",
+     "en": "to know (a person), to meet"
+    },
+    {
+     "zh": "高兴",
+     "py": "gāoxìng",
+     "en": "happy, glad"
+    },
+    {
+     "zh": "来",
+     "py": "lái",
+     "en": "to come"
+    },
+    {
+     "zh": "飞机",
+     "py": "fēijī",
+     "en": "plane"
+    },
+    {
+     "zh": "出租车",
+     "py": "chūzūchē",
+     "en": "taxi"
+    },
+    {
+     "zh": "一起",
+     "py": "yìqǐ",
+     "en": "together"
+    },
+    {
+     "zh": "大学",
+     "py": "dàxué",
+     "en": "university"
+    },
+    {
+     "zh": "饭店",
+     "py": "fàndiàn",
+     "en": "restaurant, hotel"
+    },
+    {
+     "zh": "上个月",
+     "py": "shàng ge yuè",
+     "en": "last month"
+    },
+    {
+     "zh": "去年",
+     "py": "qùnián",
+     "en": "last year"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "认识你很高兴！",
+     "py": "Rènshi nǐ hěn gāoxìng!",
+     "en": "Nice to meet you!"
+    },
+    {
+     "s": "B",
+     "zh": "认识你，我也很高兴。",
+     "py": "Rènshi nǐ, wǒ yě hěn gāoxìng.",
+     "en": "Nice to meet you too."
+    },
+    {
+     "s": "A",
+     "zh": "你是什么时候来中国的？",
+     "py": "Nǐ shì shénme shíhou lái Zhōngguó de?",
+     "en": "When did you come to China?"
+    },
+    {
+     "s": "B",
+     "zh": "我是上个月来的。",
+     "py": "Wǒ shì shàng ge yuè lái de.",
+     "en": "I came last month."
+    },
+    {
+     "s": "A",
+     "zh": "你是怎么来的？",
+     "py": "Nǐ shì zěnme lái de?",
+     "en": "How did you get here?"
+    },
+    {
+     "s": "B",
+     "zh": "我是坐飞机来的。",
+     "py": "Wǒ shì zuò fēijī lái de.",
+     "en": "I came by plane."
+    },
+    {
+     "s": "A",
+     "zh": "你和谁一起来的？",
+     "py": "Nǐ hé shéi yìqǐ lái de?",
+     "en": "Who did you come with?"
+    },
+    {
+     "s": "B",
+     "zh": "我和我的大学同学一起来的。",
+     "py": "Wǒ hé wǒ de dàxué tóngxué yìqǐ lái de.",
+     "en": "I came with a classmate from uni."
+    }
+   ],
+   "grammar": {
+    "title": "是…的 = when, how or who with (it already happened)",
+    "explain": "When everyone knows something already happened and you want the details (when, how, where, who with), wrap the detail with 是…的: 我是坐飞机来的. You can drop 是, but keep 的. 坐 + vehicle = go by that vehicle.",
+    "ex": [
+     {
+      "zh": "我是坐出租车来的。",
+      "py": "Wǒ shì zuò chūzūchē lái de.",
+      "en": "I came by taxi."
+     },
+     {
+      "zh": "他是去年来的。",
+      "py": "Tā shì qùnián lái de.",
+      "en": "He came last year."
+     },
+     {
+      "zh": "我们是在饭店认识的。",
+      "py": "Wǒmen shì zài fàndiàn rènshi de.",
+      "en": "We met at a restaurant."
+     },
+     {
+      "zh": "你是在哪儿学汉语的？",
+      "py": "Nǐ shì zài nǎr xué Hànyǔ de?",
+      "en": "Where did you learn Chinese?"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "认识你很高兴！",
+     "py": "Rènshi nǐ hěn gāoxìng!",
+     "en": "Nice to meet you!"
+    },
+    {
+     "zh": "认识你，我也很高兴。",
+     "py": "Rènshi nǐ, wǒ yě hěn gāoxìng.",
+     "en": "Nice to meet you too."
+    },
+    {
+     "zh": "你是什么时候来中国的？",
+     "py": "Nǐ shì shénme shíhou lái Zhōngguó de?",
+     "en": "When did you come to China?"
+    },
+    {
+     "zh": "我是上个月来的。",
+     "py": "Wǒ shì shàng ge yuè lái de.",
+     "en": "I came last month."
+    },
+    {
+     "zh": "你是怎么来的？",
+     "py": "Nǐ shì zěnme lái de?",
+     "en": "How did you get here?"
+    },
+    {
+     "zh": "我是坐飞机来的。",
+     "py": "Wǒ shì zuò fēijī lái de.",
+     "en": "I came by plane."
+    },
+    {
+     "zh": "你和谁一起来的？",
+     "py": "Nǐ hé shéi yìqǐ lái de?",
+     "en": "Who did you come with?"
+    },
+    {
+     "zh": "我和我的大学同学一起来的。",
+     "py": "Wǒ hé wǒ de dàxué tóngxué yìqǐ lái de.",
+     "en": "I came with a classmate from uni."
+    },
+    {
+     "zh": "我是坐出租车来的。",
+     "py": "Wǒ shì zuò chūzūchē lái de.",
+     "en": "I came by taxi."
+    },
+    {
+     "zh": "他是去年来的。",
+     "py": "Tā shì qùnián lái de.",
+     "en": "He came last year."
+    },
+    {
+     "zh": "我们是在饭店认识的。",
+     "py": "Wǒmen shì zài fàndiàn rènshi de.",
+     "en": "We met at a restaurant."
+    },
+    {
+     "zh": "你是在哪儿学汉语的？",
+     "py": "Nǐ shì zài nǎr xué Hànyǔ de?",
+     "en": "Where did you learn Chinese?"
+    }
+   ]
   }
  ]
 }
