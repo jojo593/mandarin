@@ -948,6 +948,15 @@ document.addEventListener('submit', e => {
 // ---- Sentence builder ----
 const splitSent = s => (String(s).match(/[^。？！]+[。？！]?/g) || []).map(x => x.trim()).filter(Boolean);
 const onlyZh = s => !/[A-Za-z0-9]/.test(String(s));
+let VOCAB = null, VOCABN = -1;
+function vocabSet() {
+  const ws = live();
+  if (VOCAB && VOCABN === ws.length) return new Set(VOCAB);
+  VOCAB = new Set(['怎么', '什么', '为什么', '这个', '那个', '哪个', '这儿', '那儿', '哪儿', '一个', '几个', '两个', '可以', '没有', '不是', '现在', '今天', '明天', '昨天', '时候', '因为', '但是', '或者', '还是', '已经', '我们', '你们', '他们', '她们', '一起', '一下', '有点儿', '非常', '喜欢', '知道', '认识', '觉得', '应该', '需要', '准备', '开始', '工作', '学习', '中国', '汉语', '中文', '朋友', '老师', '学生']);
+  ws.forEach(w => variants(w.zh).forEach(v => { const z = cjk(v); if (z.length >= 2 && z.length <= 4 && z.length === [...v.replace(/[\s。？！，、]/g, '')].length) VOCAB.add(z); }));
+  VOCABN = ws.length;
+  return new Set(VOCAB);
+}
 function sentTiles(zh, py) {
   const chars = [...zh].filter(isCJK);
   if (chars.length < 2) return null;
@@ -959,14 +968,19 @@ function sentTiles(zh, py) {
       let k = 0; groups = counts.map(n => chars.slice(k, (k += n)).join(''));
     }
   }
-  if (!groups && window.pinyinPro && window.pinyinPro.segment) {
-    try {
-      const seg = window.pinyinPro.segment(chars.join(''));
-      const o = (seg || []).map(x => (typeof x === 'string' ? x : x.origin)).filter(Boolean);
-      if (o.join('') === chars.join('')) groups = o;
-    } catch (e) {}
+  if (!groups) {
+    const dict = vocabSet();
+    if (window.pinyinPro && window.pinyinPro.segment) {
+      try { (window.pinyinPro.segment(chars.join('')) || []).forEach(x => { const o = typeof x === 'string' ? x : x.origin; if (o && o.length > 1) dict.add(o); }); } catch (e) {}
+    }
+    groups = [];
+    for (let i = 0; i < chars.length;) {
+      let L = Math.min(4, chars.length - i);
+      while (L > 1 && !dict.has(chars.slice(i, i + L).join(''))) L--;
+      groups.push(chars.slice(i, i + L).join(''));
+      i += L;
+    }
   }
-  if (!groups) { groups = []; for (let i = 0; i < chars.length; i += chars.length > 8 ? 2 : 1) groups.push(chars.slice(i, i + (chars.length > 8 ? 2 : 1)).join('')); }
   if (groups.length < 3 || groups.length > 12) return null;
   return groups;
 }
