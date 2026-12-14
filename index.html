@@ -533,7 +533,7 @@ function viewPractice() {
     const learn = ws.filter(w => MARKS[w.id] === 'a');
     const decks = deckList();
     return `<h1>练 Practise</h1><p class="mut sm">Pick a situation. Cards show ${state.dir === 'zh' ? 'Chinese' : state.dir === 'en' ? 'English' : 'pinyin'} first: tap to check yourself.</p>
-    <button class="ttile hero" data-sit="recent" style="width:100%;margin:12px 0"><span class="tchar zh">新</span><span class="ttext"><b>Recent words</b><span>${rec.length ? 'The newest words from your lessons' : 'New lesson words will show up here after Thursday'}</span><small>${rec.length ? rec.length + ' words' : learn.length ? 'For now: ' + learn.length + ' still learning' : ''}</small></span></button>
+    <button class="ttile hero" data-sit="recent" style="width:100%;margin:12px 0"><span class="tchar zh">新</span><span class="ttext"><b>Recent words</b><span>${rec.length ? 'The newest words from your lessons' : 'New lesson words will show up here after Thursday'}</span><small>${rec.length ? rec.length + (rec.length === 1 ? ' word' : ' words') : learn.length ? 'For now: ' + learn.length + ' still learning' : ''}</small></span></button>
     <h3>Situations</h3>
     <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '约' ? '时' : x.c === '家' ? '人' : x.c)}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words</small></button>`; }).join('')}</div>
     <details class="tips popts"><summary>More sets and options</summary>
@@ -1016,6 +1016,7 @@ function sentTiles(zh, py) {
       let k = 0; groups = counts.map(n => chars.slice(k, (k += n)).join(''));
     }
   }
+  if (groups && groups.every(g => g.length === 1)) groups = null;
   if (!groups) {
     const dict = vocabSet();
     if (window.pinyinPro && window.pinyinPro.segment) {
