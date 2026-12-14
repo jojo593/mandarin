@@ -1,0 +1,66 @@
+"""Records an MP3 of every word in the word books that doesn't have one yet.
+Runs on GitHub Actions (see .github/workflows/audio.yml)."""
+import asyncio, hashlib, json, os, re, sys, urllib.request
+
+import edge_tts
+
+VOICE = 'zh-CN-XiaoxiaoNeural'
+BOOKS = ['jojo']
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AUDIO = os.path.join(ROOT, 'audio')
+INDEX = os.path.join(AUDIO, 'index.json')
+
+
+def spoken(zh):
+    s = re.sub(r'\s*/\s*', '，', zh)
+    s = re.sub(r'[a-zA-Z…]+', '', s)
+    return s.strip()
+
+
+def script_url():
+    cfg = open(os.path.join(ROOT, 'config.js'), encoding='utf-8').read()
+    m = re.search(r"scriptUrl:\s*'([^']+)'", cfg)
+    return m.group(1) if m else None
+
+
+async def record(text, path):
+    for attempt in range(3):
+        try:
+            await edge_tts.Communicate(text, VOICE, rate='-10%').save(path)
+            if os.path.getsize(path) > 0:
+                return True
+        except Exception as e:
+            print('retry', text, e, file=sys.stderr)
+            await asyncio.sleep(2 + attempt * 3)
+    return False
+
+
+async def main():
+    url = script_url()
+    if not url or 'PASTE' in url:
+        print('No scriptUrl in config.js'); return
+    os.makedirs(AUDIO, exist_ok=True)
+    index = json.load(open(INDEX, encoding='utf-8')) if os.path.exists(INDEX) else {}
+    todo = {}
+    for book in BOOKS:
+        with urllib.request.urlopen(url + '?book=' + book, timeout=60) as r:
+            data = json.loads(r.read().decode('utf-8'))
+        for w in data.get('words', []):
+            if w.get('del') == '1':
+                continue
+            t = spoken(w.get('zh', ''))
+            if t and t not in index:
+                todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+    print(len(todo), 'new recordings')
+    sem = asyncio.Semaphore(4)
+
+    async def one(t, h):
+        async with sem:
+            if await record(t, os.path.join(AUDIO, h + '.mp3')):
+                index[t] = h
+
+    await asyncio.gather(*(one(t, h) for t, h in todo.items()))
+    json.dump(index, open(INDEX, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True, indent=0)
+
+
+asyncio.run(main())

@@ -292,6 +292,18 @@ let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
 
 let lastUtter = null;
+let AUDIO_IX = {};
+fetch('audio/index.json').then(r => r.json()).then(j => { AUDIO_IX = j || {}; }).catch(() => {});
+const player = new Audio();
+player.preload = 'auto';
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+const spoken = zh => String(zh).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '').trim();
+let queue = [];
+function playClip(file) {
+  player.src = 'audio/' + file + '.mp3';
+  return player.play();
+}
+player.addEventListener('ended', () => { const n = queue.shift(); if (n) playClip(n).catch(() => (queue = [])); });
 function zhVoice() {
   const vs = speechSynthesis.getVoices();
   const cn = vs.filter(v => /^zh[-_](CN|Hans)/i.test(v.lang));
@@ -299,7 +311,7 @@ function zhVoice() {
   return ['Tingting', 'Lili', 'Meijia', 'Yu-shu', 'Xiaoxiao', 'Yaoyao', 'Huihui', 'Google'].map(n => cn.find(v => v.name.includes(n))).find(Boolean)
     || cn.find(v => !novelty.test(v.name)) || cn[0] || vs.find(v => /^zh/i.test(v.lang)) || null;
 }
-function speak(text) {
+function speakTTS(text) {
   const s = String(text).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '').trim();
   if (!s) return;
   if (!('speechSynthesis' in window)) { toast("Sound isn't available on this device"); return; }
@@ -323,6 +335,17 @@ function speak(text) {
       setTimeout(() => { if (!started && lastUtter === u) toast(zhVoice() ? 'No sound? Check your volume and the silent switch.' : 'No Chinese voice found. Add one in Settings → Accessibility → Spoken Content → Voices.'); }, 1500);
     }, 700);
   } catch (e) { toast("Sound isn't available on this device"); }
+}
+function speak(text) {
+  const parts = String(text).split('。').map(spoken).filter(Boolean);
+  const files = parts.map(p => AUDIO_IX[p]);
+  if (parts.length && files.every(Boolean)) {
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+    queue = files.slice(1);
+    playClip(files[0]).catch(() => { queue = []; speakTTS(text); });
+    return;
+  }
+  speakTTS(text);
 }
 if ('speechSynthesis' in window) {
   speechSynthesis.getVoices();

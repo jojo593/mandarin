@@ -1,0 +1,32 @@
+name: Record word audio
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['config.js', 'tools/make_audio.py']
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts==6.1.12
+      - run: python tools/make_audio.py
+      - name: Save new recordings
+        run: |
+          git config user.name "audio-bot"
+          git config user.email "audio-bot@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || (git commit -m "Record audio for new words" && git push)
