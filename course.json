@@ -1,0 +1,1135 @@
+{
+ "level": 1,
+ "title": "HSK 1",
+ "units": [
+  {
+   "id": 1,
+   "zh": "你好",
+   "title": "Hello",
+   "topic": "Greeting people and saying sorry",
+   "words": [
+    {
+     "zh": "你",
+     "py": "nǐ",
+     "en": "you"
+    },
+    {
+     "zh": "好",
+     "py": "hǎo",
+     "en": "good, well"
+    },
+    {
+     "zh": "您",
+     "py": "nín",
+     "en": "you (polite)"
+    },
+    {
+     "zh": "你们",
+     "py": "nǐmen",
+     "en": "you (more than one)"
+    },
+    {
+     "zh": "我",
+     "py": "wǒ",
+     "en": "I, me"
+    },
+    {
+     "zh": "他",
+     "py": "tā",
+     "en": "he, him"
+    },
+    {
+     "zh": "她",
+     "py": "tā",
+     "en": "she, her"
+    },
+    {
+     "zh": "对不起",
+     "py": "duìbuqǐ",
+     "en": "sorry"
+    },
+    {
+     "zh": "没关系",
+     "py": "méi guānxi",
+     "en": "it's OK, no problem"
+    },
+    {
+     "zh": "再见",
+     "py": "zàijiàn",
+     "en": "goodbye"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你好！",
+     "py": "Nǐ hǎo!",
+     "en": "Hello!"
+    },
+    {
+     "s": "B",
+     "zh": "你好！",
+     "py": "Nǐ hǎo!",
+     "en": "Hello!"
+    },
+    {
+     "s": "A",
+     "zh": "您好！",
+     "py": "Nín hǎo!",
+     "en": "Hello! (polite)"
+    },
+    {
+     "s": "B",
+     "zh": "你们好！",
+     "py": "Nǐmen hǎo!",
+     "en": "Hello, everyone!"
+    },
+    {
+     "s": "A",
+     "zh": "对不起！",
+     "py": "Duìbuqǐ!",
+     "en": "Sorry!"
+    },
+    {
+     "s": "B",
+     "zh": "没关系！",
+     "py": "Méi guānxi!",
+     "en": "That's OK!"
+    },
+    {
+     "s": "A",
+     "zh": "再见！",
+     "py": "Zàijiàn!",
+     "en": "Goodbye!"
+    },
+    {
+     "s": "B",
+     "zh": "再见！",
+     "py": "Zàijiàn!",
+     "en": "Bye!"
+    }
+   ],
+   "grammar": {
+    "title": "Person + 好 = hello",
+    "explain": "To greet someone, say who you are greeting, then 好. Use 您 instead of 你 for older people, teachers and customers. It shows respect.",
+    "ex": [
+     {
+      "zh": "你好！",
+      "py": "Nǐ hǎo!",
+      "en": "Hello!"
+     },
+     {
+      "zh": "您好！",
+      "py": "Nín hǎo!",
+      "en": "Hello! (polite)"
+     },
+     {
+      "zh": "你们好！",
+      "py": "Nǐmen hǎo!",
+      "en": "Hello, everyone!"
+     },
+     {
+      "zh": "老师好！",
+      "py": "Lǎoshī hǎo!",
+      "en": "Hello, teacher!"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你们好！",
+     "py": "Nǐmen hǎo!",
+     "en": "Hello, everyone!"
+    },
+    {
+     "zh": "对不起！",
+     "py": "Duìbuqǐ!",
+     "en": "Sorry!"
+    },
+    {
+     "zh": "没关系！",
+     "py": "Méi guānxi!",
+     "en": "That's OK!"
+    },
+    {
+     "zh": "老师好！",
+     "py": "Lǎoshī hǎo!",
+     "en": "Hello, teacher!"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "zh": "谢谢",
+   "title": "Thank you",
+   "topic": "Thanks, goodbyes and yes/no questions",
+   "words": [
+    {
+     "zh": "谢谢",
+     "py": "xièxie",
+     "en": "thank you"
+    },
+    {
+     "zh": "不客气",
+     "py": "bú kèqi",
+     "en": "you're welcome"
+    },
+    {
+     "zh": "不",
+     "py": "bù",
+     "en": "not, no"
+    },
+    {
+     "zh": "是",
+     "py": "shì",
+     "en": "to be (am, is, are)"
+    },
+    {
+     "zh": "吗",
+     "py": "ma",
+     "en": "question word for yes/no questions"
+    },
+    {
+     "zh": "老师",
+     "py": "lǎoshī",
+     "en": "teacher"
+    },
+    {
+     "zh": "学生",
+     "py": "xuésheng",
+     "en": "student"
+    },
+    {
+     "zh": "很",
+     "py": "hěn",
+     "en": "very"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "谢谢你！",
+     "py": "Xièxie nǐ!",
+     "en": "Thank you!"
+    },
+    {
+     "s": "B",
+     "zh": "不客气！",
+     "py": "Bú kèqi!",
+     "en": "You're welcome!"
+    },
+    {
+     "s": "A",
+     "zh": "你是学生吗？",
+     "py": "Nǐ shì xuésheng ma?",
+     "en": "Are you a student?"
+    },
+    {
+     "s": "B",
+     "zh": "是，我是学生。",
+     "py": "Shì, wǒ shì xuésheng.",
+     "en": "Yes, I'm a student."
+    },
+    {
+     "s": "A",
+     "zh": "他是老师吗？",
+     "py": "Tā shì lǎoshī ma?",
+     "en": "Is he a teacher?"
+    },
+    {
+     "s": "B",
+     "zh": "他不是老师。",
+     "py": "Tā bú shì lǎoshī.",
+     "en": "He isn't a teacher."
+    },
+    {
+     "s": "A",
+     "zh": "老师，再见！",
+     "py": "Lǎoshī, zàijiàn!",
+     "en": "Goodbye, teacher!"
+    }
+   ],
+   "grammar": {
+    "title": "Add 吗 to ask a yes/no question",
+    "explain": "Take any statement and put 吗 at the end to turn it into a yes/no question. To say \"not\", put 不 before the verb. Before a 4th-tone word like 是, 不 changes to bú.",
+    "ex": [
+     {
+      "zh": "你是老师。",
+      "py": "Nǐ shì lǎoshī.",
+      "en": "You're a teacher."
+     },
+     {
+      "zh": "你是老师吗？",
+      "py": "Nǐ shì lǎoshī ma?",
+      "en": "Are you a teacher?"
+     },
+     {
+      "zh": "我不是老师。",
+      "py": "Wǒ bú shì lǎoshī.",
+      "en": "I'm not a teacher."
+     },
+     {
+      "zh": "你好吗？",
+      "py": "Nǐ hǎo ma?",
+      "en": "How are you?"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "谢谢你！",
+     "py": "Xièxie nǐ!",
+     "en": "Thank you!"
+    },
+    {
+     "zh": "不客气！",
+     "py": "Bú kèqi!",
+     "en": "You're welcome!"
+    },
+    {
+     "zh": "你是学生吗？",
+     "py": "Nǐ shì xuésheng ma?",
+     "en": "Are you a student?"
+    },
+    {
+     "zh": "是，我是学生。",
+     "py": "Shì, wǒ shì xuésheng.",
+     "en": "Yes, I'm a student."
+    },
+    {
+     "zh": "他是老师吗？",
+     "py": "Tā shì lǎoshī ma?",
+     "en": "Is he a teacher?"
+    },
+    {
+     "zh": "他不是老师。",
+     "py": "Tā bú shì lǎoshī.",
+     "en": "He isn't a teacher."
+    },
+    {
+     "zh": "老师，再见！",
+     "py": "Lǎoshī, zàijiàn!",
+     "en": "Goodbye, teacher!"
+    },
+    {
+     "zh": "你是老师。",
+     "py": "Nǐ shì lǎoshī.",
+     "en": "You're a teacher."
+    },
+    {
+     "zh": "你是老师吗？",
+     "py": "Nǐ shì lǎoshī ma?",
+     "en": "Are you a teacher?"
+    },
+    {
+     "zh": "我不是老师。",
+     "py": "Wǒ bú shì lǎoshī.",
+     "en": "I'm not a teacher."
+    },
+    {
+     "zh": "你好吗？",
+     "py": "Nǐ hǎo ma?",
+     "en": "How are you?"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "zh": "你叫什么？",
+   "title": "Names and countries",
+   "topic": "Asking names and where people are from",
+   "words": [
+    {
+     "zh": "叫",
+     "py": "jiào",
+     "en": "to be called"
+    },
+    {
+     "zh": "什么",
+     "py": "shénme",
+     "en": "what"
+    },
+    {
+     "zh": "名字",
+     "py": "míngzi",
+     "en": "name"
+    },
+    {
+     "zh": "人",
+     "py": "rén",
+     "en": "person"
+    },
+    {
+     "zh": "哪",
+     "py": "nǎ",
+     "en": "which"
+    },
+    {
+     "zh": "国",
+     "py": "guó",
+     "en": "country"
+    },
+    {
+     "zh": "中国",
+     "py": "Zhōngguó",
+     "en": "China"
+    },
+    {
+     "zh": "美国",
+     "py": "Měiguó",
+     "en": "the USA"
+    },
+    {
+     "zh": "呢",
+     "py": "ne",
+     "en": "and you? (bounces the question back)"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你叫什么名字？",
+     "py": "Nǐ jiào shénme míngzi?",
+     "en": "What's your name?"
+    },
+    {
+     "s": "B",
+     "zh": "我叫李月。你呢？",
+     "py": "Wǒ jiào Lǐ Yuè. Nǐ ne?",
+     "en": "I'm Li Yue. And you?"
+    },
+    {
+     "s": "A",
+     "zh": "我叫大卫。",
+     "py": "Wǒ jiào Dàwèi.",
+     "en": "I'm David."
+    },
+    {
+     "s": "B",
+     "zh": "你是哪国人？",
+     "py": "Nǐ shì nǎ guó rén?",
+     "en": "Which country are you from?"
+    },
+    {
+     "s": "A",
+     "zh": "我是美国人。",
+     "py": "Wǒ shì Měiguó rén.",
+     "en": "I'm American."
+    },
+    {
+     "s": "B",
+     "zh": "我是中国人。",
+     "py": "Wǒ shì Zhōngguó rén.",
+     "en": "I'm Chinese."
+    }
+   ],
+   "grammar": {
+    "title": "Question words stay where the answer goes",
+    "explain": "In Chinese, the question word sits exactly where the answer will be. Just swap it for your answer. No change of word order like in English.",
+    "ex": [
+     {
+      "zh": "你叫什么名字？",
+      "py": "Nǐ jiào shénme míngzi?",
+      "en": "What's your name?"
+     },
+     {
+      "zh": "我叫Jojo。",
+      "py": "Wǒ jiào Jojo.",
+      "en": "I'm called Jojo."
+     },
+     {
+      "zh": "她是哪国人？",
+      "py": "Tā shì nǎ guó rén?",
+      "en": "Which country is she from?"
+     },
+     {
+      "zh": "她是中国人。",
+      "py": "Tā shì Zhōngguó rén.",
+      "en": "She's Chinese."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你叫什么名字？",
+     "py": "Nǐ jiào shénme míngzi?",
+     "en": "What's your name?"
+    },
+    {
+     "zh": "我叫李月。你呢？",
+     "py": "Wǒ jiào Lǐ Yuè. Nǐ ne?",
+     "en": "I'm Li Yue. And you?"
+    },
+    {
+     "zh": "我叫大卫。",
+     "py": "Wǒ jiào Dàwèi.",
+     "en": "I'm David."
+    },
+    {
+     "zh": "你是哪国人？",
+     "py": "Nǐ shì nǎ guó rén?",
+     "en": "Which country are you from?"
+    },
+    {
+     "zh": "我是美国人。",
+     "py": "Wǒ shì Měiguó rén.",
+     "en": "I'm American."
+    },
+    {
+     "zh": "我是中国人。",
+     "py": "Wǒ shì Zhōngguó rén.",
+     "en": "I'm Chinese."
+    },
+    {
+     "zh": "她是哪国人？",
+     "py": "Tā shì nǎ guó rén?",
+     "en": "Which country is she from?"
+    },
+    {
+     "zh": "她是中国人。",
+     "py": "Tā shì Zhōngguó rén.",
+     "en": "She's Chinese."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "zh": "她是谁？",
+   "title": "Who is that?",
+   "topic": "Talking about people: my, your, whose",
+   "words": [
+    {
+     "zh": "这",
+     "py": "zhè",
+     "en": "this"
+    },
+    {
+     "zh": "那",
+     "py": "nà",
+     "en": "that"
+    },
+    {
+     "zh": "谁",
+     "py": "shéi",
+     "en": "who"
+    },
+    {
+     "zh": "的",
+     "py": "de",
+     "en": "'s, of (shows who owns it)"
+    },
+    {
+     "zh": "朋友",
+     "py": "péngyou",
+     "en": "friend"
+    },
+    {
+     "zh": "同学",
+     "py": "tóngxué",
+     "en": "classmate"
+    },
+    {
+     "zh": "汉语",
+     "py": "Hànyǔ",
+     "en": "Chinese (language)"
+    },
+    {
+     "zh": "书",
+     "py": "shū",
+     "en": "book"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "那是谁？",
+     "py": "Nà shì shéi?",
+     "en": "Who is that?"
+    },
+    {
+     "s": "B",
+     "zh": "那是我的汉语老师。",
+     "py": "Nà shì wǒ de Hànyǔ lǎoshī.",
+     "en": "That's my Chinese teacher."
+    },
+    {
+     "s": "A",
+     "zh": "她是中国人吗？",
+     "py": "Tā shì Zhōngguó rén ma?",
+     "en": "Is she Chinese?"
+    },
+    {
+     "s": "B",
+     "zh": "是，她是中国人。",
+     "py": "Shì, tā shì Zhōngguó rén.",
+     "en": "Yes, she's Chinese."
+    },
+    {
+     "s": "A",
+     "zh": "他是你的朋友吗？",
+     "py": "Tā shì nǐ de péngyou ma?",
+     "en": "Is he your friend?"
+    },
+    {
+     "s": "B",
+     "zh": "不是，他是我的同学。",
+     "py": "Bú shì, tā shì wǒ de tóngxué.",
+     "en": "No, he's my classmate."
+    }
+   ],
+   "grammar": {
+    "title": "的 = my, your, whose",
+    "explain": "Put 的 after a person to show something belongs to them: 我的 = my, 你的 = your, 谁的 = whose. With close family you can often leave 的 out: 我妈妈.",
+    "ex": [
+     {
+      "zh": "这是我的书。",
+      "py": "Zhè shì wǒ de shū.",
+      "en": "This is my book."
+     },
+     {
+      "zh": "那是你的书吗？",
+      "py": "Nà shì nǐ de shū ma?",
+      "en": "Is that your book?"
+     },
+     {
+      "zh": "这是谁的书？",
+      "py": "Zhè shì shéi de shū?",
+      "en": "Whose book is this?"
+     },
+     {
+      "zh": "她是我妈妈。",
+      "py": "Tā shì wǒ māma.",
+      "en": "She's my mum."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "那是谁？",
+     "py": "Nà shì shéi?",
+     "en": "Who is that?"
+    },
+    {
+     "zh": "那是我的汉语老师。",
+     "py": "Nà shì wǒ de Hànyǔ lǎoshī.",
+     "en": "That's my Chinese teacher."
+    },
+    {
+     "zh": "她是中国人吗？",
+     "py": "Tā shì Zhōngguó rén ma?",
+     "en": "Is she Chinese?"
+    },
+    {
+     "zh": "是，她是中国人。",
+     "py": "Shì, tā shì Zhōngguó rén.",
+     "en": "Yes, she's Chinese."
+    },
+    {
+     "zh": "他是你的朋友吗？",
+     "py": "Tā shì nǐ de péngyou ma?",
+     "en": "Is he your friend?"
+    },
+    {
+     "zh": "不是，他是我的同学。",
+     "py": "Bú shì, tā shì wǒ de tóngxué.",
+     "en": "No, he's my classmate."
+    },
+    {
+     "zh": "这是我的书。",
+     "py": "Zhè shì wǒ de shū.",
+     "en": "This is my book."
+    },
+    {
+     "zh": "那是你的书吗？",
+     "py": "Nà shì nǐ de shū ma?",
+     "en": "Is that your book?"
+    },
+    {
+     "zh": "这是谁的书？",
+     "py": "Zhè shì shéi de shū?",
+     "en": "Whose book is this?"
+    },
+    {
+     "zh": "她是我妈妈。",
+     "py": "Tā shì wǒ māma.",
+     "en": "She's my mum."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "zh": "几岁了？",
+   "title": "Family and age",
+   "topic": "Family size and asking how old someone is",
+   "words": [
+    {
+     "zh": "家",
+     "py": "jiā",
+     "en": "family, home"
+    },
+    {
+     "zh": "有",
+     "py": "yǒu",
+     "en": "to have, there is"
+    },
+    {
+     "zh": "口",
+     "py": "kǒu",
+     "en": "measure word for people in a family"
+    },
+    {
+     "zh": "几",
+     "py": "jǐ",
+     "en": "how many (small numbers)"
+    },
+    {
+     "zh": "岁",
+     "py": "suì",
+     "en": "years old"
+    },
+    {
+     "zh": "女儿",
+     "py": "nǚ’ér",
+     "en": "daughter"
+    },
+    {
+     "zh": "儿子",
+     "py": "érzi",
+     "en": "son"
+    },
+    {
+     "zh": "今年",
+     "py": "jīnnián",
+     "en": "this year"
+    },
+    {
+     "zh": "多大",
+     "py": "duō dà",
+     "en": "how old (for adults)"
+    },
+    {
+     "zh": "了",
+     "py": "le",
+     "en": "shows something is now so"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你家有几口人？",
+     "py": "Nǐ jiā yǒu jǐ kǒu rén?",
+     "en": "How many people are in your family?"
+    },
+    {
+     "s": "B",
+     "zh": "我家有四口人。",
+     "py": "Wǒ jiā yǒu sì kǒu rén.",
+     "en": "There are four people in my family."
+    },
+    {
+     "s": "A",
+     "zh": "你有儿子吗？",
+     "py": "Nǐ yǒu érzi ma?",
+     "en": "Do you have a son?"
+    },
+    {
+     "s": "B",
+     "zh": "没有，我有两个女儿。",
+     "py": "Méiyǒu, wǒ yǒu liǎng ge nǚ’ér.",
+     "en": "No, I have two daughters."
+    },
+    {
+     "s": "A",
+     "zh": "你女儿几岁了？",
+     "py": "Nǐ nǚ’ér jǐ suì le?",
+     "en": "How old is your daughter?"
+    },
+    {
+     "s": "B",
+     "zh": "她今年六岁了。",
+     "py": "Tā jīnnián liù suì le.",
+     "en": "She's six this year."
+    },
+    {
+     "s": "A",
+     "zh": "你今年多大？",
+     "py": "Nǐ jīnnián duō dà?",
+     "en": "How old are you this year?"
+    },
+    {
+     "s": "B",
+     "zh": "我今年三十五岁。",
+     "py": "Wǒ jīnnián sānshíwǔ suì.",
+     "en": "I'm thirty-five this year."
+    }
+   ],
+   "grammar": {
+    "title": "几岁 for children, 多大 for adults",
+    "explain": "Ask a child 你几岁了？ (几 is for small numbers). Ask an adult 你多大？ The answer is number + 岁. To say \"don't have\", use 没有, never 不有.",
+    "ex": [
+     {
+      "zh": "你儿子几岁了？",
+      "py": "Nǐ érzi jǐ suì le?",
+      "en": "How old is your son?"
+     },
+     {
+      "zh": "他今年多大？",
+      "py": "Tā jīnnián duō dà?",
+      "en": "How old is he this year?"
+     },
+     {
+      "zh": "我有一个女儿。",
+      "py": "Wǒ yǒu yí ge nǚ’ér.",
+      "en": "I have one daughter."
+     },
+     {
+      "zh": "我没有儿子。",
+      "py": "Wǒ méiyǒu érzi.",
+      "en": "I don't have a son."
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你家有几口人？",
+     "py": "Nǐ jiā yǒu jǐ kǒu rén?",
+     "en": "How many people are in your family?"
+    },
+    {
+     "zh": "我家有四口人。",
+     "py": "Wǒ jiā yǒu sì kǒu rén.",
+     "en": "There are four people in my family."
+    },
+    {
+     "zh": "你有儿子吗？",
+     "py": "Nǐ yǒu érzi ma?",
+     "en": "Do you have a son?"
+    },
+    {
+     "zh": "没有，我有两个女儿。",
+     "py": "Méiyǒu, wǒ yǒu liǎng ge nǚ’ér.",
+     "en": "No, I have two daughters."
+    },
+    {
+     "zh": "你女儿几岁了？",
+     "py": "Nǐ nǚ’ér jǐ suì le?",
+     "en": "How old is your daughter?"
+    },
+    {
+     "zh": "她今年六岁了。",
+     "py": "Tā jīnnián liù suì le.",
+     "en": "She's six this year."
+    },
+    {
+     "zh": "你今年多大？",
+     "py": "Nǐ jīnnián duō dà?",
+     "en": "How old are you this year?"
+    },
+    {
+     "zh": "我今年三十五岁。",
+     "py": "Wǒ jīnnián sānshíwǔ suì.",
+     "en": "I'm thirty-five this year."
+    },
+    {
+     "zh": "你儿子几岁了？",
+     "py": "Nǐ érzi jǐ suì le?",
+     "en": "How old is your son?"
+    },
+    {
+     "zh": "他今年多大？",
+     "py": "Tā jīnnián duō dà?",
+     "en": "How old is he this year?"
+    },
+    {
+     "zh": "我有一个女儿。",
+     "py": "Wǒ yǒu yí ge nǚ’ér.",
+     "en": "I have one daughter."
+    },
+    {
+     "zh": "我没有儿子。",
+     "py": "Wǒ méiyǒu érzi.",
+     "en": "I don't have a son."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "zh": "你会做什么？",
+   "title": "What can you do?",
+   "topic": "Skills, languages and cooking",
+   "soon": true
+  },
+  {
+   "id": 7,
+   "zh": "几月几号？",
+   "title": "Dates",
+   "topic": "Days, dates and birthdays",
+   "soon": true
+  },
+  {
+   "id": 8,
+   "zh": "喝点儿什么？",
+   "title": "Ordering drinks",
+   "topic": "Wanting, ordering and paying",
+   "soon": true
+  },
+  {
+   "id": 9,
+   "zh": "在哪儿工作？",
+   "title": "Where do you work?",
+   "topic": "Jobs, workplaces and where things are",
+   "words": [
+    {
+     "zh": "在",
+     "py": "zài",
+     "en": "at, in (where someone or something is)"
+    },
+    {
+     "zh": "哪儿",
+     "py": "nǎr",
+     "en": "where"
+    },
+    {
+     "zh": "这儿",
+     "py": "zhèr",
+     "en": "here"
+    },
+    {
+     "zh": "那儿",
+     "py": "nàr",
+     "en": "there"
+    },
+    {
+     "zh": "工作",
+     "py": "gōngzuò",
+     "en": "to work, job"
+    },
+    {
+     "zh": "医院",
+     "py": "yīyuàn",
+     "en": "hospital"
+    },
+    {
+     "zh": "医生",
+     "py": "yīshēng",
+     "en": "doctor"
+    },
+    {
+     "zh": "学校",
+     "py": "xuéxiào",
+     "en": "school"
+    },
+    {
+     "zh": "商店",
+     "py": "shāngdiàn",
+     "en": "shop"
+    },
+    {
+     "zh": "桌子",
+     "py": "zhuōzi",
+     "en": "table"
+    },
+    {
+     "zh": "椅子",
+     "py": "yǐzi",
+     "en": "chair"
+    },
+    {
+     "zh": "下面",
+     "py": "xiàmian",
+     "en": "under, below"
+    },
+    {
+     "zh": "狗",
+     "py": "gǒu",
+     "en": "dog"
+    },
+    {
+     "zh": "小",
+     "py": "xiǎo",
+     "en": "small, little"
+    }
+   ],
+   "dialogue": [
+    {
+     "s": "A",
+     "zh": "你在哪儿工作？",
+     "py": "Nǐ zài nǎr gōngzuò?",
+     "en": "Where do you work?"
+    },
+    {
+     "s": "B",
+     "zh": "我在医院工作，我是医生。",
+     "py": "Wǒ zài yīyuàn gōngzuò, wǒ shì yīshēng.",
+     "en": "I work at a hospital. I'm a doctor."
+    },
+    {
+     "s": "A",
+     "zh": "你儿子在哪儿工作？",
+     "py": "Nǐ érzi zài nǎr gōngzuò?",
+     "en": "Where does your son work?"
+    },
+    {
+     "s": "B",
+     "zh": "他在商店工作。",
+     "py": "Tā zài shāngdiàn gōngzuò.",
+     "en": "He works in a shop."
+    },
+    {
+     "s": "A",
+     "zh": "我的小狗呢？",
+     "py": "Wǒ de xiǎo gǒu ne?",
+     "en": "Where's my puppy?"
+    },
+    {
+     "s": "B",
+     "zh": "你的小狗在椅子下面。",
+     "py": "Nǐ de xiǎo gǒu zài yǐzi xiàmian.",
+     "en": "Your puppy is under the chair."
+    },
+    {
+     "s": "A",
+     "zh": "我的书在哪儿？",
+     "py": "Wǒ de shū zài nǎr?",
+     "en": "Where is my book?"
+    },
+    {
+     "s": "B",
+     "zh": "你的书在桌子上。",
+     "py": "Nǐ de shū zài zhuōzi shang.",
+     "en": "Your book is on the table."
+    }
+   ],
+   "grammar": {
+    "title": "在 + place: where someone is, or works",
+    "explain": "Thing + 在 + place says where something is: 狗在这儿. Put 在 + place before a verb to say where you do it: 我在学校工作. Ask with 在哪儿？ Or just say thing + 呢？ = \"where's…?\"",
+    "ex": [
+     {
+      "zh": "他在学校工作。",
+      "py": "Tā zài xuéxiào gōngzuò.",
+      "en": "He works at a school."
+     },
+     {
+      "zh": "小狗在桌子下面。",
+      "py": "Xiǎo gǒu zài zhuōzi xiàmian.",
+      "en": "The puppy is under the table."
+     },
+     {
+      "zh": "医生在哪儿？",
+      "py": "Yīshēng zài nǎr?",
+      "en": "Where is the doctor?"
+     },
+     {
+      "zh": "我的手机呢？",
+      "py": "Wǒ de shǒujī ne?",
+      "en": "Where's my phone?"
+     }
+    ]
+   },
+   "speak": [
+    {
+     "zh": "你在哪儿工作？",
+     "py": "Nǐ zài nǎr gōngzuò?",
+     "en": "Where do you work?"
+    },
+    {
+     "zh": "我在医院工作，我是医生。",
+     "py": "Wǒ zài yīyuàn gōngzuò, wǒ shì yīshēng.",
+     "en": "I work at a hospital. I'm a doctor."
+    },
+    {
+     "zh": "你儿子在哪儿工作？",
+     "py": "Nǐ érzi zài nǎr gōngzuò?",
+     "en": "Where does your son work?"
+    },
+    {
+     "zh": "他在商店工作。",
+     "py": "Tā zài shāngdiàn gōngzuò.",
+     "en": "He works in a shop."
+    },
+    {
+     "zh": "我的小狗呢？",
+     "py": "Wǒ de xiǎo gǒu ne?",
+     "en": "Where's my puppy?"
+    },
+    {
+     "zh": "你的小狗在椅子下面。",
+     "py": "Nǐ de xiǎo gǒu zài yǐzi xiàmian.",
+     "en": "Your puppy is under the chair."
+    },
+    {
+     "zh": "我的书在哪儿？",
+     "py": "Wǒ de shū zài nǎr?",
+     "en": "Where is my book?"
+    },
+    {
+     "zh": "你的书在桌子上。",
+     "py": "Nǐ de shū zài zhuōzi shang.",
+     "en": "Your book is on the table."
+    },
+    {
+     "zh": "他在学校工作。",
+     "py": "Tā zài xuéxiào gōngzuò.",
+     "en": "He works at a school."
+    },
+    {
+     "zh": "小狗在桌子下面。",
+     "py": "Xiǎo gǒu zài zhuōzi xiàmian.",
+     "en": "The puppy is under the table."
+    },
+    {
+     "zh": "医生在哪儿？",
+     "py": "Yīshēng zài nǎr?",
+     "en": "Where is the doctor?"
+    },
+    {
+     "zh": "我的手机呢？",
+     "py": "Wǒ de shǒujī ne?",
+     "en": "Where's my phone?"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "zh": "可以坐这儿吗？",
+   "title": "Can I sit here?",
+   "topic": "Asking permission and polite requests",
+   "soon": true
+  },
+  {
+   "id": 11,
+   "zh": "几点了？",
+   "title": "What time is it?",
+   "topic": "Telling the time and daily plans",
+   "soon": true
+  },
+  {
+   "id": 12,
+   "zh": "天气怎么样？",
+   "title": "The weather",
+   "topic": "Weather, hot and cold",
+   "soon": true
+  },
+  {
+   "id": 13,
+   "zh": "你在做什么？",
+   "title": "What are you doing?",
+   "topic": "Things happening right now",
+   "soon": true
+  },
+  {
+   "id": 14,
+   "zh": "多少钱？",
+   "title": "Shopping",
+   "topic": "Buying things and prices",
+   "soon": true
+  },
+  {
+   "id": 15,
+   "zh": "怎么来的？",
+   "title": "How did you get here?",
+   "topic": "Travel and past events",
+   "soon": true
+  }
+ ]
+}

@@ -76,6 +76,15 @@ async def main():
                 t = spoken(raw)
                 if t and t not in index:
                     todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+    course = os.path.join(ROOT, 'course.json')
+    if os.path.exists(course):
+        for u in json.load(open(course, encoding='utf-8')).get('units', []):
+            texts = [w['zh'] for w in u.get('words', [])] + [l['zh'] for l in u.get('dialogue', [])]
+            texts += [x['zh'] for x in (u.get('grammar') or {}).get('ex', [])] + [x['zh'] for x in u.get('speak', [])]
+            for raw in texts:
+                t = spoken(raw)
+                if t and t not in index:
+                    todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
     for raw in drill_parts():
         t = spoken(raw)
         if t and t not in index:

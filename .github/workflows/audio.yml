@@ -3,7 +3,7 @@ name: Record word audio
 on:
   workflow_dispatch:
   push:
-    paths: ['config.js', 'tools/make_audio.py']
+    paths: ['config.js', 'tools/make_audio.py', 'course.json']
   schedule:
     - cron: '17 * * * *'
 

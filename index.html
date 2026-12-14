@@ -63,7 +63,7 @@ nav button[hidden]{display:none}
 <nav aria-label="Main">
 <div id="navrow">
 <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><b>首页 Home</b></button>
-<button data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b>查 Search</b></button>
+<button data-go="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><b>学 HSK</b></button>
 <button data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><b>练 Practise</b></button>
 <button data-go="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg><b>考 Test</b></button>
 <button data-go="translate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c0 4-3 8-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><b>译 Translate</b></button>
@@ -278,6 +278,40 @@ details.tips li{margin-bottom:8px;font-size:15px}
 .hsklv.on{box-shadow:0 0 0 2px var(--acc)}
 .hsklv .n{font-weight:700}
 .hsklv .c{font-size:13px;color:var(--mut);text-align:right}
+</style>
+<style>
+.units{display:grid;gap:8px}
+.unit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;border:0;border-radius:18px;padding:12px 14px;background:var(--card);text-align:left}
+.unit .un{width:44px;height:44px;border-radius:14px;background:var(--sw);color:var(--swi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.unit .ut{display:grid;gap:1px}
+.unit .ut b{font-size:18px}
+.unit .ut span{font-size:13px;color:var(--mut)}
+.unit em{font-style:normal;color:var(--acc);font-weight:600}
+.unit.soon{opacity:.55}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;border:0;border-radius:18px;padding:12px 14px;background:var(--card);text-align:left;min-height:72px}
+.step .sc{width:48px;height:48px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;font-size:24px}
+.step .ttext{display:grid;gap:2px}
+.step .ttext b{font-size:17px}
+.step .ttext span{color:var(--mut);font-size:14px}
+.step .sd{font-size:20px;color:var(--mut);font-weight:700}
+.step.done .sd{color:var(--t3)}
+.step.done .sc{background:#e3f4e5}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wcard{border:0;border-radius:18px;background:var(--card);padding:14px 10px;display:grid;gap:2px;text-align:center}
+.wcard .wz{font-size:34px;line-height:1.2}
+.wcard .wp{font-size:17px;font-weight:600}
+.wcard .we{font-size:13px;color:var(--mut)}
+.dlg{display:grid;gap:10px;margin-bottom:10px}
+.bub{display:grid;gap:2px;max-width:85%;border:0;border-radius:18px;padding:10px 14px;text-align:left;background:var(--card)}
+.bub.a{justify-self:start;border-bottom-left-radius:6px}
+.bub.b{justify-self:end;background:var(--accbg);border-bottom-right-radius:6px}
+.bub .who{font-size:11px;font-weight:700;color:var(--mut)}
+.bub .bz{font-size:24px;line-height:1.3}
+.bub .bp{font-size:15px;font-weight:500}
+.bub .be{font-size:14px;color:var(--mut)}
+.gcard{background:#C8EBE3;color:#11504A;border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.ring{flex:none}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -701,8 +735,8 @@ function viewAdd() {
 
 function render() {
   const v = state.view;
-  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'hsk') && b.dataset.go === 'home') ? 'page' : 'false'));
-  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : viewHome();
+  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search') && b.dataset.go === 'home') || (v === 'hsk' && b.dataset.go === 'course') ? 'page' : 'false'));
+  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
 }
 function go(v, opts) {
   Object.assign(state, { view: v }, opts || {});
@@ -771,7 +805,8 @@ document.addEventListener('click', async e => {
   if (e.target === $('#scrim')) { closeSheet(); return; }
   if (!t) return;
   const d = t.dataset;
-  if (d.go) { if (d.go === 'practice') { state.prac = null; REP.on = null; REP.view = null; } return go(d.go, d.go === 'add' ? {} : {}); }
+  if (d.go) { if (d.go === 'course') { state.unit = null; state.ustep = null; if (REP.on && String(REP.on).startsWith('u')) { REP.on = null; REP.view = null; } }
+    if (d.go === 'practice') { state.prac = null; REP.on = null; REP.view = null; } return go(d.go, d.go === 'add' ? {} : {}); }
   if (d.cat) return go('cat', { cat: d.cat });
   if (d.word) return openWord(d.word);
   if (d.sit) {
@@ -916,7 +951,7 @@ function srsGrade(id, g, src) {
 function srsLabel(d) { return d === 0 ? '10 min' : d === 1 ? '1 day' : d < 30 ? d + ' days' : d < 365 ? Math.round(d / 30) + ' mo' : Math.round(d / 365) + ' yr'; }
 function reviewQueue() {
   srsInit();
-  const now = Date.now(), ws = live().filter(w => w.cat !== '音' && w.kind !== 'pattern');
+  const now = Date.now(), ws = live().concat(courseLearnt()).filter(w => w.cat !== '音' && w.kind !== 'pattern');
   const due = ws.filter(w => SRS[w.id] && SRS[w.id].due <= now).sort((a, b) => SRS[a.id].due - SRS[b.id].due);
   const today = dayKey(now);
   const newToday = Object.values(SRS).filter(c => c.seen && dayKey(c.seen) === today && c.reps <= 1 && c.lapses === 0).length;
@@ -1007,7 +1042,7 @@ let HSK = null, HSKC = null, HSKK = '';
 fetch('hsk.json').then(r => r.json()).then(j => { HSK = j; if (state.view === 'home' || state.view === 'hsk') render(); }).catch(() => {});
 function hskStats() {
   if (!HSK) return null;
-  const ws = live();
+  const ws = live().concat(courseLearnt());
   const key = ws.length + ':' + Object.keys(SRS || {}).length + ':' + LOG.length + ':' + Object.keys(MARKS).length;
   if (HSKC && HSKK === key) return HSKC;
   const entry = new Map(), texts = [];
@@ -1058,6 +1093,131 @@ document.addEventListener('click', e => {
     const cards = shuffle(L.missing).slice(0, 10).map(([z, p, m], i) => ({ id: 'drill-hsk-' + z, zh: z, py: p, en: m, cat: '文', code: 'HSK ' + L.lv, t: '' }));
     state.dir = 'all'; startPracticeRaw(cards); speak(cards[0].zh);
   }
+});
+
+// ---- HSK course (学) ----
+let COURSE = null;
+const UCAT = { 1: '你', 2: '你', 3: '我', 4: '人', 5: '人', 6: '工', 7: '时', 8: '食', 9: '工', 10: '地', 11: '时', 12: '天', 13: '天', 14: '数', 15: '地' };
+const STEPS = [
+  { k: 'w', c: '词', b: 'Words', s: 'New words with sound' },
+  { k: 'd', c: '话', b: 'Dialogue', s: 'Listen to a short conversation' },
+  { k: 'g', c: '法', b: 'Grammar', s: 'The key pattern, in plain English' },
+  { k: 's', c: '说', b: 'Speak', s: 'Repeat after me' },
+  { k: 'q', c: '考', b: 'Check', s: 'Quick quiz to finish the unit' }
+];
+let CPROG = lsGet('course', {});
+const CUR_UNIT = 9;
+const TEXTBOOK_URL = CFG.textbookUrl || '';
+fetch('course.json').then(r => r.json()).then(j => { COURSE = j; if (['course', 'home', 'review', 'hsk'].includes(state.view)) render(); }).catch(() => {});
+function unitById(id) { return COURSE && COURSE.units.find(u => u.id === +id); }
+function stepDone(u, k) { return !!(CPROG[u] && CPROG[u][k]); }
+function markStep(u, k) { CPROG[u] = CPROG[u] || {}; if (!CPROG[u][k]) { CPROG[u][k] = Date.now(); lsSet('course', CPROG); } }
+function unitDone(u) { return STEPS.every(s => stepDone(u, s.k)); }
+function unitCount(u) { return STEPS.filter(s => stepDone(u, s.k)).length; }
+function cWord(u, w) { return { id: 'c' + u.id + '-' + w.zh, zh: w.zh, py: w.py, en: w.en, cat: UCAT[u.id], code: 'HSK1 · ' + u.id, sub: u.title, added: '' }; }
+function cSent(u, x, i) { return { id: 'c' + u.id + '-s' + i, zh: x.zh, py: x.py, en: x.en, cat: UCAT[u.id], code: 'HSK1 · ' + u.id, kind: 'sentence', sub: u.title, added: '' }; }
+function courseLearnt() {
+  if (!COURSE) return [];
+  const out = [];
+  COURSE.units.forEach(u => { if (!u.soon && stepDone(u.id, 'w')) u.words.forEach(w => out.push(cWord(u, w))); });
+  return out;
+}
+function ring(n, total, size) {
+  const r = 15, c = 2 * Math.PI * r, f = total ? n / total : 0;
+  return `<svg class="ring" width="${size || 40}" height="${size || 40}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/>${f > 0 ? `<circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 20 20)"/>` : ''}${n >= total && total ? '<path d="M13 20.5l4.5 4.5 9-10" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</svg>`;
+}
+function viewCourse() {
+  if (!COURSE) return `<h1>学 HSK 1</h1><p class="mut">Loading the course…</p>`;
+  if (state.unit) return viewUnit(unitById(state.unit));
+  const ready = COURSE.units.filter(u => !u.soon);
+  const done = COURSE.units.filter(u => unitDone(u.id)).length;
+  const next = unitById(CUR_UNIT) && !unitDone(CUR_UNIT) ? unitById(CUR_UNIT) : ready.find(u => !unitDone(u.id));
+  return `<h1>学 HSK 1</h1><p class="mut sm">A short course following the official HSK 1 syllabus: 15 units, about 10–15 minutes each.</p>
+  ${hskBar()}
+  ${next ? `<button class="ttile hero" data-cunit="${next.id}" style="width:100%;margin:12px 0"><span class="tchar zh">${next.id}</span><span class="ttext"><b>${next.id === CUR_UNIT ? 'Your current lesson' : 'Continue'}: ${esc(next.title)}</b><span class="zh">${esc(next.zh)} · ${esc(next.topic)}</span><small>${unitCount(next.id)} of 5 steps done</small></span></button>` : ''}
+  <div class="units">${COURSE.units.map(u => `<button class="unit${u.soon ? ' soon' : ''}" data-cunit="${u.id}" ${u.soon ? 'disabled' : ''} style="${swv(UCAT[u.id])}">
+    <span class="un">${u.id}</span><span class="ut"><b class="zh">${esc(u.zh)}</b><span>${esc(u.title)}${u.id === CUR_UNIT ? ' · <em>your lesson</em>' : ''}</span></span>
+    ${u.soon ? '<span class="sm mut">Coming soon</span>' : ring(unitCount(u.id), 5, 36)}</button>`).join('')}</div>
+  <p class="sm mut" style="margin-top:14px">${done} of 15 units complete. Units 6–8 and 10–15 are on their way.</p>
+  ${TEXTBOOK_URL ? `<a class="btn wide" href="${esc(TEXTBOOK_URL)}" target="_blank" rel="noopener" style="margin-top:6px;text-decoration:none;color:inherit">课本 Open your textbook and audio (private, in your Drive)</a>` : ''}`;
+}
+function viewUnit(u) {
+  if (!u) { state.unit = null; return viewCourse(); }
+  const st = state.ustep;
+  const head = `<button class="back" data-cback="${st ? 'unit' : 'map'}">${ICON.back} ${st ? 'Unit ' + u.id : 'HSK 1'}</button>`;
+  if (!st) {
+    return `${head}<div class="band" style="${swv(UCAT[u.id])}"><span class="big zh">${u.id}</span><div><h1 class="zh">${esc(u.zh)}</h1><p>${esc(u.title)} · ${esc(u.topic)}</p></div></div>
+    <div class="steps">${STEPS.map((s, i) => `<button class="step${stepDone(u.id, s.k) ? ' done' : ''}" data-cstep="${s.k}"><span class="sc zh">${s.c}</span><span class="ttext"><b>${i + 1}. ${s.b}</b><span>${s.s}</span></span><span class="sd">${stepDone(u.id, s.k) ? '✓' : '›'}</span></button>`).join('')}</div>
+    ${unitDone(u.id) ? '<p class="ok" style="font-weight:700;margin-top:14px">Unit complete. 太棒了！</p>' : ''}`;
+  }
+  const doneBtn = k => `<button class="btn pri wide" data-cdone="${k}" style="margin-top:14px">${stepDone(u.id, k) ? 'Done ✓ Back to unit' : 'Done, next step'}</button>`;
+  if (st === 'w') {
+    return `${head}<h1>词 Words</h1><p class="mut sm">Tap a word to hear it. Say each one out loud. When you're done, they go into Today's review.</p>
+    <div class="wgrid">${u.words.map(w => `<button class="wcard" data-csay="${esc(w.zh)}"><span class="zh wz">${zhHTML({ zh: w.zh, py: w.py, t: '' })}</span><span class="wp">${esc(w.py)}</span><span class="we">${esc(w.en)}</span></button>`).join('')}</div>
+    <button class="btn wide" data-cprac="1" style="margin-top:12px">Practise these as flashcards</button>
+    ${doneBtn('w')}`;
+  }
+  if (st === 'd') {
+    return `${head}<h1>话 Dialogue</h1><p class="mut sm">Tap a line to hear it and see the English. Then play the whole thing and read along.</p>
+    <button class="btn wide" data-cplayall="1" style="margin-bottom:12px">${ICON.sound} Play the whole dialogue</button>
+    <div class="dlg">${u.dialogue.map((l, i) => `<button class="bub ${l.s === 'A' ? 'a' : 'b'}${(state.dshow || {})[i] ? ' open' : ''}" data-cline="${i}"><span class="who">${l.s}</span><span class="zh bz">${zhHTML({ zh: l.zh, py: l.py, t: '' })}</span><span class="bp">${esc(l.py)}</span>${(state.dshow || {})[i] ? `<span class="be">${esc(l.en)}</span>` : ''}</button>`).join('')}</div>
+    <button class="btn ghost wide" data-cshowall="1">Show all the English</button>
+    ${doneBtn('d')}`;
+  }
+  if (st === 'g') {
+    const g = u.grammar;
+    return `${head}<h1>法 Grammar</h1><div class="gcard"><h2 style="margin-top:0">${esc(g.title)}</h2><p>${esc(g.explain)}</p></div>
+    <div class="list">${g.ex.map(x => `<button class="row" data-csay="${esc(x.zh)}"><span class="w zh long">${zhHTML({ zh: x.zh, py: x.py, t: '' })}</span><span class="side">${ICON.sound}</span><span class="py">${esc(x.py)}</span><span class="en">${esc(x.en)}</span></button>`).join('')}</div>
+    ${doneBtn('g')}`;
+  }
+  return '';
+}
+function unitSpeakList(u) { return (u.speak || []).map((x, i) => ({ id: 'c' + u.id + '-s' + i, w: cSent(u, x, i), zh: x.zh, py: x.py, en: x.en, tiles: null })); }
+function startUnitQuiz(u) {
+  const ws = shuffle(u.words.map(w => cWord(u, w)));
+  const sentWords = (u.speak || []).map((x, i) => cSent(u, x, i));
+  const sents = shuffle(sentencePool(sentWords));
+  const pool = sentencePool(live()).concat(sents);
+  const qs = [];
+  ws.slice(0, 2).forEach((w, i) => qs.push(Object.assign(makeOpts({ w }, 2, i % 2 ? 'read' : 'hear'), { lvl: 1 })));
+  ws.slice(2, 5).forEach((w, i) => qs.push(Object.assign(makeOpts({ w }, 4, i % 2 ? 'hear' : 'read'), { lvl: 2 })));
+  ws.slice(5, 7).forEach(w => qs.push({ w, type: 'listen', lvl: 3 }));
+  sents.slice(0, 2).forEach((s, i) => qs.push(Object.assign(makeSentQ(s, i ? 'zh' : 'en', pool), { lvl: 4 })));
+  if (SR && ws[7]) qs.push({ w: ws[7], type: 'speak', lvl: 5 });
+  T.mode = 'levels';
+  T.run = { kind: 'levels', unit: u.id, qs, i: 0, right: 0, missed: [] };
+  newQ(); T.said = null;
+  go('test');
+  playQ();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cunit],[data-cback],[data-cstep],[data-cdone],[data-csay],[data-cline],[data-cplayall],[data-cshowall],[data-cprac],[data-cgo]');
+  if (!b) return;
+  const d = b.dataset, u = unitById(state.unit);
+  if (d.cunit) { state.unit = +d.cunit; state.ustep = null; go('course'); return; }
+  if (d.cgo) { state.unit = +d.cgo; state.ustep = null; T.run = null; go('course'); return; }
+  if (d.cback) { if (d.cback === 'map') state.unit = null; state.ustep = null; render(); scrollTo(0, 0); return; }
+  if (!u) return;
+  if (d.cstep) {
+    if (d.cstep === 's') { REP.on = 'u' + u.id; REP.hide = false; repStart(); return; }
+    if (d.cstep === 'q') { startUnitQuiz(u); return; }
+    state.ustep = d.cstep; state.dshow = {}; render(); scrollTo(0, 0);
+    if (d.cstep === 'w' && u.words[0]) speak(u.words[0].zh);
+    return;
+  }
+  if (d.cdone) {
+    markStep(u.id, d.cdone);
+    if (d.cdone === 'w') { srsInit(); const now = Date.now(); u.words.forEach(w => { const id = cWord(u, w).id; if (!SRS[id]) SRS[id] = { due: now + DAY - 4 * 3600e3, ivl: 1, ease: 2.5, reps: 1, lapses: 0, seen: now }; }); srsSave(); }
+    const order = STEPS.map(s => s.k), nx = order[order.indexOf(d.cdone) + 1];
+    state.ustep = null; render(); scrollTo(0, 0);
+    if (nx && !stepDone(u.id, nx)) toast('Next: ' + STEPS.find(s => s.k === nx).b);
+    return;
+  }
+  if (d.csay) { speak(d.csay); return; }
+  if (d.cline) { const i = +d.cline; state.dshow = state.dshow || {}; state.dshow[i] = true; render(); speak(u.dialogue[i].zh); return; }
+  if (d.cplayall) { speak(u.dialogue.map(l => l.zh)); return; }
+  if (d.cshowall) { state.dshow = {}; u.dialogue.forEach((l, i) => (state.dshow[i] = true)); render(); return; }
+  if (d.cprac) { startPractice(u.words.map(w => cWord(u, w))); return; }
 });
 
 // ---- Test (考) ----
@@ -1237,6 +1397,14 @@ function viewTest() {
       <h3 style="margin-top:4px">Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
       <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
     </details>`;
+  }
+  if (r.i >= r.qs.length && r.unit) {
+    const pct = Math.round((r.right / r.qs.length) * 100), pass = pct >= 70;
+    if (pass) markStep(r.unit, 'q');
+    return `<h1>${pass ? '太棒了！' : '加油！'}</h1>
+    <div class="card" style="min-height:200px"><div class="q en">${r.right} / ${r.qs.length}</div><p class="mut">${pass ? (unitDone(r.unit) ? 'Unit ' + r.unit + ' complete!' : 'Check passed. Finish the other steps to complete the unit.') : 'You need 70% to pass. Review the words and try again.'}</p></div>
+    ${r.missed.length ? `<h3>To review</h3><div class="list">${r.missed.map(row).join('')}</div>` : ''}
+    <button class="btn pri wide" data-cgo="${r.unit}" style="margin-top:14px">Back to Unit ${r.unit}</button>`;
   }
   if (r.i >= r.qs.length) {
     const pct = Math.round((r.right / r.qs.length) * 100);
@@ -1595,6 +1763,7 @@ function drillDeck(n) {
 // ---- Repeat after me (shadowing) ----
 const REP = { on: null, hide: false };
 function sitDef(k) {
+  if (String(k).startsWith('u')) { const u = unitById(+String(k).slice(1)); return u && { k, c: String(u.id), sw: UCAT[u.id], b: 'Unit ' + u.id, s: u.title, words: () => u.words.map(w => cWord(u, w)), sents: () => unitSpeakList(u) }; }
   if (k === 'recent') return { k, c: '新', sw: '法', b: 'Recent words', s: 'The newest words from your lessons', words: () => recentWords(), sents: () => sentencePool(live()).filter(s => s.w.added).sort((a, b) => (a.w.added < b.w.added ? 1 : -1)) };
   const x = SITS.find(s => s.k === k);
   return x && Object.assign({}, x, { sw: x.sw || ({ '买': '数', '吃': '食', '走': '地', '家': '人' })[x.c] || x.c, words: () => live().filter(x.f), sents: () => sentencePool(live()).filter(s => x.f(s.w)) });
@@ -1670,7 +1839,7 @@ function repStart() {
   if (!list.length) { toast('No sentences here yet'); return; }
   REP.run = { list, i: 0, good: 0, said: null, listening: false, err: '', reveal: false };
   REP.view = 'run';
-  go('practice');
+  go(String(REP.on).startsWith('u') ? 'course' : 'practice');
   repPlay();
 }
 function repMic() {
@@ -1703,7 +1872,7 @@ document.addEventListener('click', e => {
   const r = REP.run;
   switch (b.dataset.rep) {
     case 'home': REP.on = null; REP.view = null; stopMic(); render(); scrollTo(0, 0); break;
-    case 'page': stopMic(); REP.view = 'page'; render(); scrollTo(0, 0); break;
+    case 'page': stopMic(); if (String(REP.on).startsWith('u')) { REP.on = null; REP.view = null; state.ustep = null; render(); scrollTo(0, 0); break; } REP.view = 'page'; render(); scrollTo(0, 0); break;
     case 'start': case 'again': repStart(); break;
     case 'cards': { const x = sitDef(REP.on); const ws = x.words(); if (!ws.length) { toast('No words here yet'); break; } REP.on = null; REP.view = null; startPractice(ws); break; }
     case 'listen': repPlay(false); break;
@@ -1711,7 +1880,7 @@ document.addEventListener('click', e => {
     case 'mic': repMic(); break;
     case 'stop': try { if (rec) rec.stop(); } catch (err) {} break;
     case 'reveal': r.reveal = true; render(); repPlay(); break;
-    case 'next': stopMic(); r.i++; Object.assign(r, { said: null, err: '', reveal: false, counted: false, listening: false }); render(); scrollTo(0, 0); repPlay(); break;
+    case 'next': stopMic(); r.i++; Object.assign(r, { said: null, err: '', reveal: false, counted: false, listening: false }); if (r.i >= r.list.length && String(REP.on).startsWith('u')) markStep(+String(REP.on).slice(1), 's'); render(); scrollTo(0, 0); repPlay(); break;
   }
 });
 
