@@ -1149,6 +1149,10 @@ function sentTiles(zh, py) {
   if (gpy && gpy.length === groups.length) groups.py = gpy;
   return groups;
 }
+function goodSent(tiles, en) {
+  if (!tiles || /:/.test(String(en))) return false;
+  return new Set(tiles).size / tiles.length >= 0.7;
+}
 function sentencePool(words) {
   const out = [];
   words.forEach(w => {
@@ -1156,14 +1160,14 @@ function sentencePool(words) {
     const isSent = w.kind === 'sentence' || /[。？！?]$/.test(w.zh);
     if (isSent && w.en && onlyZh(w.zh) && !/[\/=]/.test(w.zh)) {
       const tiles = sentTiles(w.zh, w.py);
-      if (tiles) out.push({ id: w.id, w, zh: w.zh, py: w.py, en: w.en, tiles, tpy: tiles.py || null });
+      if (goodSent(tiles, w.en)) out.push({ id: w.id, w, zh: w.zh, py: w.py, en: w.en, tiles, tpy: tiles.py || null });
     }
     if (w.ex && w.exen && onlyZh(w.ex)) {
       const zs = splitSent(w.ex), es = String(w.exen).split(/(?<=[.?!])\s+/).filter(Boolean);
       const pairs = zs.length > 1 && zs.length === es.length ? zs.map((z, i) => [z, es[i]]) : [[w.ex, w.exen]];
       pairs.forEach(([z, e], i) => {
         const tiles = sentTiles(z, '');
-        if (tiles) out.push({ id: w.id + 'x' + i, w, zh: z, py: '', en: e, tiles });
+        if (goodSent(tiles, e)) out.push({ id: w.id + 'x' + i, w, zh: z, py: '', en: e, tiles });
       });
     }
   });
