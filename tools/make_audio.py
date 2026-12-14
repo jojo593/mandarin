@@ -17,6 +17,26 @@ def spoken(zh):
     return s.strip()
 
 
+NUMZ = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
+
+
+def num_zh(n):
+    if n <= 10:
+        return NUMZ[n]
+    t, o = divmod(n, 10)
+    return (NUMZ[t] if t > 1 else '') + '十' + NUMZ[o]
+
+
+def drill_parts():
+    out = [num_zh(m) + '月' for m in range(1, 13)]
+    out += [num_zh(d) + '号' for d in range(1, 32)]
+    out += ['星期' + x for x in '一二三四五六天']
+    out += ['早上', '上午', '中午', '下午', '晚上']
+    out += [('两' if h == 2 else num_zh(h)) + '点' for h in range(1, 13)]
+    out += ['十五分', '半', '四十五分']
+    return out
+
+
 def script_url():
     cfg = open(os.path.join(ROOT, 'config.js'), encoding='utf-8').read()
     m = re.search(r"scriptUrl:\s*'([^']+)'", cfg)
@@ -56,6 +76,10 @@ async def main():
                 t = spoken(raw)
                 if t and t not in index:
                     todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+    for raw in drill_parts():
+        t = spoken(raw)
+        if t and t not in index:
+            todo[t] = hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
     print(len(todo), 'new recordings')
     if not todo:
         return
