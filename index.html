@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V36</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V37</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -498,6 +498,10 @@ nav{left:13px;right:13px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 7px)
 nav{box-shadow:0 0 0 7px #F7EAD9,0 10px 0 7px #F7EAD9}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--acc);background:transparent;border-radius:0;display:inline-grid;place-content:center}
 input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background:var(--acc)}
+.score{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--acc);background:transparent;padding:10px 14px;margin:0 0 12px;color:var(--acc)}
+.score .zh{font-weight:900;font-size:26px;-webkit-mask:var(--spk);mask:var(--spk)}
+.score .sb{display:grid;gap:2px}.score b{font-weight:800;font-size:14px;letter-spacing:.06em}.score small{font-size:12px;color:var(--mut)}
+.score .sp{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;-webkit-mask:var(--spk);mask:var(--spk)}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -515,6 +519,7 @@ const SW = {
 { const P = [['transparent', '#A33A36']]; Object.keys(SW).forEach((k, i) => { SW[k] = P[0]; }); }
 const CATS = META.cats;
 const CAT = Object.fromEntries(CATS.map(c => [c.c, c]));
+const subj = w => { const c = CAT[w.cat]; return c && c.name ? c.name + ' · ' : ''; };
 const qs = new URLSearchParams(location.search);
 const BOOK = (qs.get('book') || CFG.defaultBook || 'jojo').replace(/[^\w-]/g, '');
 const LS = 'msb:' + BOOK + ':';
@@ -755,6 +760,7 @@ function viewHome() {
     <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 120 : wl === 2 ? 96 : wl === 3 ? 72 : wl <= 5 ? 48 : 34}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
     <span class="pill"><b>${esc(w.py)}</b> ${esc(w.en)}</span>
     <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></div><span class="side zh">一<br>词</span></section>` : ''}
+  ${scoreBox()}
   <button class="fake" data-go="search">${ICON.search} Search ${ws.length} words</button>
   <div class="cats">${CATS.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0}</small></span></button>`).join('')}</div>
   <p class="sm mut" style="margin-top:18px">${LASTSYNC ? 'Updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''}</p>`;
@@ -870,7 +876,7 @@ function viewPractice() {
   const ansZh = state.dir !== 'zh' ? `<div class="q zh${long}">${zhHTML(w)}</div>` : '';
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-act="decks">${ICON.back} Sets</button><span class="sm mut">${p.i + 1} / ${p.list.length}</span></div>
   <div class="bar"><i style="width:${(p.i / p.list.length) * 100}%"></i></div>
-  <button class="card" data-act="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>${front}
+  <button class="card" data-act="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(subj(w))}${esc(w.code)}</span>${front}
   ${p.shown ? `${state.dir === 'all' ? `<div class="an big">${esc(w.en)}</div>` : `${ansZh}${state.dir !== 'py' ? `<div class="py">${esc(w.py)}</div>` : ''}${state.dir !== 'en' ? `<div class="an">${esc(w.en)}</div>` : ''}`}${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Tap to show the answer</span>`}</button>
   ${p.shown ? `<div class="two"><button class="btn" data-act="again">Again</button><button class="btn pri" data-act="got">Got it</button></div><button class="btn ghost wide" data-act="say" style="margin-top:8px">${ICON.sound} Listen</button>` : `<div class="two"><button class="btn" data-act="say">${ICON.sound} Listen</button><button class="btn pri" data-act="flip">Show answer</button></div>`}`;
 }
@@ -1170,6 +1176,15 @@ function streak() {
   while (days.has(dayKey(d))) { n++; d -= DAY; }
   return n;
 }
+let RSC = lsGet('rscore', {});
+function rscToday() { return RSC[dayKey(Date.now())] || null; }
+function rscAdd(g) { const k = dayKey(Date.now()); const o = RSC[k] || (RSC[k] = { clear: 0, conf: 0, forgot: 0 }); if (g === 3) o.clear++; else if (g === 2) o.conf++; else o.forgot++; lsSet('rscore', RSC); }
+function rscPct(o) { const n = o.clear + o.conf + o.forgot; return n ? Math.round((o.clear + o.conf * 0.5) / n * 100) : 0; }
+function scoreBox() {
+  const o = rscToday(), y = RSC[dayKey(Date.now() - DAY)];
+  if (!o) return `<button class="score" data-rev="start"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>Finish today's review to get scored</small></span><span class="sp">–</span></button>`;
+  return `<div class="score"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>${o.clear} clear · ${o.conf} confused · ${o.forgot} forgot it${y ? ` · yesterday ${rscPct(y)}%` : ''}</small></span><span class="sp">${rscPct(o)}%</span></div>`;
+}
 function todayCount() { const k = dayKey(Date.now()); return LOG.filter(l => dayKey(l[0]) === k).length; }
 function reviewCard() {
   const q = reviewQueue();
@@ -1194,7 +1209,7 @@ function viewReview() {
   if (!r || r.i >= r.list.length) {
     const st = streak();
     return `<h1>${r && r.again === 0 ? '太棒了！' : '做得好！'}</h1>
-    <div class="card" style="min-height:200px"><div class="q en">${r ? r.done : 0} reviewed</div><p class="mut">${st ? st + '-day streak' : ''}</p></div>
+    <div class="card" style="min-height:200px">${(() => { const o = rscToday(); return o ? `<div class="q zh" style="font-size:72px">${rscPct(o)}%</div><div class="q en">Today's score</div><p class="mut">${o.clear} clear · ${o.conf} confused · ${o.forgot} forgot it</p>` : `<div class="q en">${r ? r.done : 0} reviewed</div>`; })()}<p class="mut">${r ? r.done : 0} reviewed${st ? ' · ' + st + '-day streak' : ''}</p></div>
     <p class="mut sm">Words you found hard come back sooner, easy ones later. Come back tomorrow for the next batch.</p>
     <button class="btn pri wide" data-go="home">Done</button>`;
   }
@@ -1202,14 +1217,14 @@ function viewReview() {
   const long = [...w.zh].length > 6 ? ' long' : '';
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-go="home">${ICON.back} Stop</button><span class="sm mut">${r.list.length - r.i} left${it.isNew ? ' · <b class="lvl">new word</b>' : ''}</span></div>
   <div class="bar"><i style="width:${(r.done / (r.done + r.list.length - r.i)) * 100}%"></i></div>
-  <button class="card" data-rev="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>
+  <button class="card" data-rev="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(subj(w))}${esc(w.code)}</span>
     <span class="orb${[...w.zh].length > 2 ? ' wide' : ''}"><div class="q zh${long}">${zhHTML(w)}</div></span><div class="py big">${esc(w.py)}</div>
     ${r.shown ? `<div class="an big">${esc(w.en)}</div>${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Say it, then tap to see the English</span>`}
   </button>
   ${r.shown ? `<div class="grades">
-      <button class="btn g0" data-rev="g0"><b>Again</b><span>${srsLabel(0)}</span></button>
-      <button class="btn g2" data-rev="g2"><b>Good</b><span>${srsLabel(srsPreview(c, 2))}</span></button>
-      <button class="btn g3" data-rev="g3"><b>Easy</b><span>${srsLabel(srsPreview(c, 3))}</span></button>
+      <button class="btn g0" data-rev="g0"><b>Forgot it</b><span>${srsLabel(0)}</span></button>
+      <button class="btn g2" data-rev="g2"><b>Confused</b><span>${srsLabel(srsPreview(c, 2))}</span></button>
+      <button class="btn g3" data-rev="g3"><b>Clear</b><span>${srsLabel(srsPreview(c, 3))}</span></button>
     </div><button class="btn ghost wide" data-rev="say" style="margin-top:8px">${ICON.sound} Listen</button>`
     : `<div class="two"><button class="btn" data-rev="say">${ICON.sound} Listen</button><button class="btn pri" data-rev="flip">Show answer</button></div>`}`;
 }
@@ -1226,6 +1241,7 @@ document.addEventListener('click', e => {
     const g = +a[1];
     srsGrade(it.w.id, g, 'review');
     MARKS[it.w.id] = g === 0 ? 'a' : 'k'; lsSet('marks', MARKS);
+    if (!it.requeued) rscAdd(g);
     if (g === 0) { r.again++; if (!it.requeued) r.list.push({ w: it.w, isNew: false, requeued: true }); }
     r.done++; r.i++; r.shown = false;
     render(); scrollTo(0, 0);
