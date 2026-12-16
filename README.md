@@ -1,4 +1,4 @@
-# Mandarin swatch book
+# Mandarin lessons
 
 A pocket Mandarin word book: swatch categories, tone colours, search, flashcards, and new words added by the teacher after each lesson.
 
