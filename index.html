@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V38</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V41</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -1177,12 +1177,13 @@ function streak() {
 }
 let RSC = lsGet('rscore', {});
 function rscToday() { return RSC[dayKey(Date.now())] || null; }
-function rscAdd(g) { const k = dayKey(Date.now()); const o = RSC[k] || (RSC[k] = { clear: 0, conf: 0, forgot: 0 }); if (g === 3) o.clear++; else if (g === 2) o.conf++; else o.forgot++; lsSet('rscore', RSC); }
-function rscPct(o) { const n = o.clear + o.conf + o.forgot; return n ? Math.round((o.clear + o.conf * 0.5) / n * 100) : 0; }
+function rscAdd(ok) { const k = dayKey(Date.now()); const o = RSC[k] || (RSC[k] = { right: 0, wrong: 0 }); if (ok) o.right = (o.right || 0) + 1; else o.wrong = (o.wrong || 0) + 1; lsSet('rscore', RSC); }
+function rscN(o) { return (o.right || 0) + (o.wrong || 0); }
+function rscPct(o) { const n = rscN(o); return n ? Math.round((o.right || 0) / n * 100) : 0; }
 function scoreBox() {
   const o = rscToday(), y = RSC[dayKey(Date.now() - DAY)];
-  if (!o) return `<button class="score" data-rev="start"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>Finish today's review to get scored</small></span><span class="sp">–</span></button>`;
-  return `<div class="score"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>${o.clear} clear · ${o.conf} confused · ${o.forgot} forgot it${y ? ` · yesterday ${rscPct(y)}%` : ''}</small></span><span class="sp">${rscPct(o)}%</span></div>`;
+  if (!o) return `<button class="score" data-rev="start"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>Take today's review to get scored</small></span><span class="sp">–</span></button>`;
+  return `<div class="score"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>${o.right || 0} of ${rscN(o)} correct${y && rscN(y) ? ` · yesterday ${rscPct(y)}%` : ''}</small></span><span class="sp">${rscPct(o)}%</span></div>`;
 }
 function todayCount() { const k = dayKey(Date.now()); return LOG.filter(l => dayKey(l[0]) === k).length; }
 function reviewCard() {
@@ -1201,18 +1202,75 @@ function startReview() {
   srsSave();
   RV = { list, i: 0, shown: false, done: 0, again: 0, total: list.length };
   go('review');
-  speak(list[0].w.zh);
+  revSpeak(list[0]);
+}
+function revPool() { const seen = new Set(); return live().concat(courseLearnt()).filter(w => w.cat !== '音' && w.kind !== 'pattern' && w.en && !seen.has(w.en) && seen.add(w.en)); }
+function shuf(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function makeTest(it) {
+  const w = it.w, pool = revPool().filter(x => x.id !== w.id && x.en !== w.en && x.py !== w.py && (w.kind === 'sentence') === (x.kind === 'sentence'));
+  const same = shuf(pool.filter(x => x.cat === w.cat)), other = shuf(pool.filter(x => x.cat !== w.cat));
+  const L = [...cjk(w.zh)].length;
+  const ds = same.concat(other).filter(x => Math.abs([...cjk(x.zh)].length - L) <= Math.max(2, L)).sort((p, q) => Math.abs([...cjk(p.zh)].length - L) - Math.abs([...cjk(q.zh)].length - L) + (Math.random() - .5) * 2).slice(0, 3);
+  it.mode = Math.random() < 0.5 ? 'hear' : 'en';
+  it.opts = shuf([w].concat(ds));
+}
+function revSpeak(it) { if (!it) return; if (!it.isNew && !it.opts) makeTest(it); if (it.isNew || it.mode === 'hear') speak(it.w.zh); }
+function revMethod() { return lsGet('rmethod', 'btn'); }
+function finishTest(it, ok, k, said) {
+  if (it.picked != null) return;
+  it.picked = k; it.ok = ok; it.said = said || '';
+  srsGrade(it.w.id, ok ? 3 : 0, 'review'); MARKS[it.w.id] = ok ? 'k' : 'a'; lsSet('marks', MARKS);
+  const r = RV;
+  if (!it.requeued) rscAdd(ok);
+  if (!ok) { r.again++; if (!it.requeued) r.list.push({ w: it.w, isNew: false, requeued: true }); }
+  speak(it.w.zh); render();
+}
+function revMic(it) {
+  if (!SR) { it.err = "Speaking isn't available in this browser. Use buttons or type it."; render(); return; }
+  try { player.pause(); speechSynthesis.cancel(); } catch (e) {}
+  stopMic();
+  const r = new SR(); rec = r; let alts = null;
+  r.lang = it.mode === 'hear' ? 'en-US' : 'zh-CN'; r.interimResults = false; r.maxAlternatives = 5;
+  r.onresult = e => { alts = [...e.results[e.results.length - 1]].map(x => x.transcript); };
+  r.onerror = e => { if (rec !== r) return; it.err = (e.error === 'not-allowed' || e.error === 'service-not-allowed') ? 'The microphone is blocked. On iPhone: Settings → Apps → Safari → Microphone → Allow. Or use buttons or type it.' : e.error === 'no-speech' ? "Didn't hear anything. Tap the mic and try again." : "Couldn't hear that clearly. Try again, or use buttons."; };
+  r.onend = () => { if (rec !== r) return; rec = null; it.listening = false; if (alts) { it.err = ''; finishTest(it, it.mode === 'hear' ? alts.some(a => gradeEn(a, it.w.en)) : gradeZh(alts, it.w), -1, alts[0]); } else render(); };
+  it.listening = true; it.err = ''; render();
+  try { r.start(); } catch (e) { rec = null; it.listening = false; it.err = "Couldn't start the microphone. Use buttons or type it."; render(); }
+}
+function viewRevQ(r, it) {
+  const w = it.w; if (!it.opts) makeTest(it);
+  const m = revMethod(), done = it.picked != null;
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-go="home">${ICON.back} Stop</button><span class="sm mut">${r.list.length - r.i} left · <b class="lvl">${it.mode === 'hear' ? 'Listen: what does it mean?' : 'How do you say it?'}</b></span></div>
+  <div class="bar"><i style="width:${(r.done / (r.done + r.list.length - r.i)) * 100}%"></i></div>`;
+  const chip = `<span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(subj(w).replace(/ · $/, '') || 'Review')}</span>`;
+  const q = it.mode === 'hear'
+    ? `${chip}<button class="play" data-rev="say" aria-label="Play the word">${ICON.sound}</button><span class="mut sm">Tap to hear it again</span>`
+    : `${chip}<div class="q en" style="font-size:30px;text-align:center;padding:26px 8px">${esc(w.en)}</div><span class="mut sm">${m === 'btn' ? 'Pick how it is said' : m === 'say' ? 'Say it in Chinese' : 'Type the pinyin'}</span>`;
+  const meth = !done ? `<div class="seg" style="margin:12px 0 0">${[['btn', 'Buttons'], ['say', 'Speak'], ['type', 'Type']].map(([k, l]) => `<button data-rev="m" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>` : '';
+  let ans = '';
+  if (done) {
+    const opts = m === 'btn' ? `<div class="opts" style="margin-top:12px">${it.opts.map((o, k) => `<button class="opt${o.id === w.id ? ' right' : k === it.picked ? ' wrong' : ''}" disabled>${it.mode === 'hear' ? esc(o.en) : `<b style="font-size:20px">${esc(o.py)}</b>`}</button>`).join('')}</div>` : '';
+    ans = opts + `<p class="${it.ok ? 'lvl' : 'mut'}" style="text-align:center;font-weight:800;margin:14px 0 4px">${it.ok ? 'Correct!' : 'Not quite'}${it.said ? ` <span class="sm">(you said: ${esc(it.said)})</span>` : ''}</p><p class="zh" style="text-align:center;margin:0 0 8px">${esc(w.py)} · ${esc(w.en)}</p><div class="two"><button class="btn" data-rev="say">${ICON.sound} Listen</button><button class="btn pri" data-rev="next">Next ›</button></div>`;
+  } else if (m === 'btn') {
+    ans = `<div class="opts" style="margin-top:12px">${it.opts.map((o, k) => `<button class="opt" data-rev="pick" data-i="${k}">${it.mode === 'hear' ? esc(o.en) : `<b style="font-size:20px">${esc(o.py)}</b>`}</button>`).join('')}</div>`;
+  } else if (m === 'say') {
+    ans = `<button class="bigmic${it.listening ? ' on' : ''}" data-rev="mic" style="margin-top:12px">${MIC} ${it.listening ? 'Listening…' : it.mode === 'hear' ? 'Tap and say it in English' : 'Tap and say it in Chinese'}</button>${it.err ? `<p class="mut sm">${esc(it.err)}</p>` : ''}`;
+  } else {
+    ans = `<div style="display:flex;gap:8px;margin-top:12px"><input id="rtype" type="text" autocomplete="off" autocapitalize="none" placeholder="${it.mode === 'hear' ? 'English meaning' : 'Pinyin, e.g. ni hao'}" style="flex:1;min-height:52px;padding:0 12px;font-size:17px"><button class="btn pri" data-rev="check">Check</button></div>`;
+  }
+  return head + `<div class="card" style="min-height:0">${q}</div>` + meth + ans + (!done ? `<button class="btn ghost wide" data-rev="dk" style="margin-top:10px">I don't know</button>` : '');
 }
 function viewReview() {
   const r = RV;
   if (!r || r.i >= r.list.length) {
     const st = streak();
     return `<h1>${r && r.again === 0 ? '太棒了！' : '做得好！'}</h1>
-    <div class="card" style="min-height:200px">${(() => { const o = rscToday(); return o ? `<div class="q zh" style="font-size:72px">${rscPct(o)}%</div><div class="q en">Today's score</div><p class="mut">${o.clear} clear · ${o.conf} confused · ${o.forgot} forgot it</p>` : `<div class="q en">${r ? r.done : 0} reviewed</div>`; })()}<p class="mut">${r ? r.done : 0} reviewed${st ? ' · ' + st + '-day streak' : ''}</p></div>
+    <div class="card" style="min-height:200px">${(() => { const o = rscToday(); return o ? `<div class="q zh" style="font-size:72px">${rscPct(o)}%</div><div class="q en">Today's score</div><p class="mut">${o.right || 0} of ${rscN(o)} correct</p>` : `<div class="q en">${r ? r.done : 0} reviewed</div>`; })()}<p class="mut">${r ? r.done : 0} reviewed${st ? ' · ' + st + '-day streak' : ''}</p></div>
     <p class="mut sm">Words you found hard come back sooner, easy ones later. Come back tomorrow for the next batch.</p>
     <button class="btn pri wide" data-go="home">Done</button>`;
   }
   const it = r.list[r.i], w = it.w, c = SRS[w.id];
+  if (!it.isNew) return viewRevQ(r, it);
   const long = [...w.zh].length > 6 ? ' long' : '';
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-go="home">${ICON.back} Stop</button><span class="sm mut">${r.list.length - r.i} left${it.isNew ? ' · <b class="lvl">new word</b>' : ''}</span></div>
   <div class="bar"><i style="width:${(r.done / (r.done + r.list.length - r.i)) * 100}%"></i></div>
@@ -1234,21 +1292,28 @@ document.addEventListener('click', e => {
   if (a === 'start') { startReview(); return; }
   const r = RV; if (!r) return;
   const it = r.list[r.i];
+  if (a === 'pick') { if (it.picked == null) finishTest(it, it.opts[+b.dataset.i].id === it.w.id, +b.dataset.i); return; }
+  if (a === 'dk') { finishTest(it, false, -1); return; }
+  if (a === 'm') { lsSet('rmethod', b.dataset.m); stopMic(); it.err = ''; it.listening = false; render(); return; }
+  if (a === 'mic') { if (it.picked == null) revMic(it); return; }
+  if (a === 'check') { const v = ($('#rtype') || {}).value || ''; if (!v.trim()) return; finishTest(it, it.mode === 'hear' ? gradeEn(v, it.w.en) : gradeZh([v], it.w), -1, v); return; }
+  if (a === 'next') { r.done++; r.i++; r.shown = false; render(); scrollTo(0, 0); if (r.list[r.i]) revSpeak(r.list[r.i]); return; }
   if (a === 'flip') { if (!r.shown) { r.shown = true; render(); } return; }
   if (a === 'say') { speak(it.w.zh); return; }
   if (/^g[023]$/.test(a)) {
     const g = +a[1];
     srsGrade(it.w.id, g, 'review');
     MARKS[it.w.id] = g === 0 ? 'a' : 'k'; lsSet('marks', MARKS);
-    if (!it.requeued) rscAdd(g);
     if (g === 0) { r.again++; if (!it.requeued) r.list.push({ w: it.w, isNew: false, requeued: true }); }
     r.done++; r.i++; r.shown = false;
     render(); scrollTo(0, 0);
-    if (r.list[r.i]) speak(r.list[r.i].w.zh);
+    if (r.list[r.i]) revSpeak(r.list[r.i]);
   }
 });
-document.addEventListener('keydown', e => {
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'rtype') { const cb = document.querySelector('[data-rev=check]'); if (cb) cb.click(); return; }
   if (state.view !== 'review' || !RV || RV.i >= RV.list.length || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const cur = RV.list[RV.i];
+  if (!cur.isNew) { if (cur.picked == null && ['1','2','3','4'].includes(e.key)) { const bt = document.querySelectorAll('[data-rev=pick]')[+e.key - 1]; if (bt) bt.click(); } else if (cur.picked != null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const nb = document.querySelector('[data-rev=next]'); if (nb) nb.click(); } return; }
   if ((e.key === ' ' || e.key === 'Enter') && !RV.shown) { e.preventDefault(); RV.shown = true; render(); }
   else if (RV.shown && ['1', '2', '3'].includes(e.key)) { const btn = document.querySelector('[data-rev=g' + ({ 1: 0, 2: 2, 3: 3 })[e.key] + ']'); if (btn) btn.click(); }
 });
