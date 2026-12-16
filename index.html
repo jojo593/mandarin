@@ -384,6 +384,9 @@ input[type=text],input[type=password],input[type=search],select,textarea{border-
 .switch input{accent-color:var(--acc)}
 /* filled blocks: solid ink with paper flecks */
 .btn.pri,.revcard,.ttile.hero,.ttile.lv,.play,.mic,.bigmic,.grades .g2,.grades .g3,.btn.recording,nav{background:url(flecks.png) 0 0/220px 220px,var(--fill)!important}
+.btn.pri{--fill:var(--acc)}
+.band h1{color:var(--swi)}
+nav{box-shadow:0 0 0 7px #F3E5D1,0 10px 0 7px #F3E5D1}
 /* big printed characters */
 h1,.card .q,.wotd .big,.band .big,.sw .top,.sit .sc,.unit .un,.ttile .tchar,.step .sc,.wcard .wz,.repzh{-webkit-mask:var(--spk);mask:var(--spk)}
 /* menu: solid red printed band */
@@ -393,6 +396,59 @@ nav button .nc{font-size:25px;line-height:1.15;font-weight:900;padding-bottom:2p
 nav button b{font-size:11px;font-weight:700;letter-spacing:.04em}
 nav button[aria-current=page]{color:var(--paper);font-weight:700}
 nav button[aria-current=page] .nc{border-bottom-color:var(--paper)}
+/* page frame (whole app) */
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:45;-webkit-mask:var(--spk);mask:var(--spk)}
+body::before{top:max(6px,env(safe-area-inset-top));left:6px;right:6px;bottom:max(6px,env(safe-area-inset-bottom));border:2px solid var(--acc)}
+body::after{top:calc(max(6px,env(safe-area-inset-top)) + 5px);left:11px;right:11px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 5px);border:1px solid var(--acc)}
+main{padding-left:22px;padding-right:22px;padding-top:calc(max(16px,env(safe-area-inset-top)) + 14px);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+nav{left:13px;right:13px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 7px);padding:6px 4px 8px}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+/* home, mockup layout */
+.hhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:2px solid var(--acc);padding:2px 2px 12px;margin:0 -4px}
+.hhead>.zh{font-weight:900;font-size:28px;letter-spacing:.14em;color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk)}
+.hhead>.zh:last-child{text-align:right}
+.emb{width:82px;height:82px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk)}
+.emb b{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:34px;line-height:1}
+.emb small{font-size:9px;font-weight:800;letter-spacing:.12em;text-align:center;line-height:1.15}
+.mast{text-align:center;padding:16px 0 4px}
+.mast h1{font-size:clamp(64px,22vw,96px);line-height:1;margin:0;letter-spacing:.12em;padding-left:.12em}
+.mast .mlat{display:block;font-weight:900;font-size:clamp(15px,4.8vw,20px);letter-spacing:.4em;padding-left:.4em;color:var(--acc);margin-top:6px;-webkit-mask:var(--spk);mask:var(--spk)}
+.mast p{margin:6px 0 0;display:flex;align-items:center;justify-content:center;gap:2px}
+.btn.ico{min-height:40px;padding:0 8px;border:0;color:var(--acc)}
+.oval{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);margin:12px 0 10px;padding:6px 16px;flex-wrap:wrap}
+.oval .zh{font-weight:900;font-size:26px}
+.oval b{font-weight:900;font-size:30px}
+.oval .ol{font-size:14px;font-weight:700;color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{display:grid;gap:2px;text-align:left;border:2px solid var(--acc);background:transparent;padding:10px 12px;min-height:66px}
+.box .zh{font-weight:900;font-size:21px;color:var(--acc)}
+.box .bl{font-size:13px;font-weight:700}
+.hline{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:12px 0 6px;font-size:12px;font-weight:700}
+.hline b{font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--acc)}
+.hline .hskmeter{height:10px}
+.wd{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:center;border-top:2px solid var(--acc);border-bottom:2px solid var(--acc);padding:12px 0;margin:10px 0 14px}
+.wd .side{font-weight:900;font-size:15px;line-height:1.2;color:var(--acc);text-align:center}
+.wdm{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wdz{border:0;background:none;padding:0 6px;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;line-height:1.1;color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk);overflow-wrap:anywhere;text-align:center}
+.pill{border:2px solid var(--acc);border-radius:999px;padding:4px 16px;font-size:15px;font-weight:600;text-align:center}
+.pill b{color:var(--acc);font-size:18px;margin-right:6px}
+.btn.lis{min-height:44px;border:0;font-weight:800;font-size:13px;letter-spacing:.16em}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cb{display:flex;align-items:center;gap:8px;border:1.5px solid var(--acc);background:transparent;min-height:62px;padding:6px 8px;text-align:left}
+.cb>.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:30px;line-height:1;color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk);flex:none}
+.cn{display:grid;line-height:1.2}
+.cn b{font-size:12px;font-weight:700}
+.cn small{font-size:11px;color:var(--mut)}
+@media (max-width:360px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* practice + review cards: the character in a printed circle */
+.card[data-act=flip],.card[data-rev=flip]{background:transparent;box-shadow:none;gap:10px}
+.orb{width:min(250px,68vw);aspect-ratio:1/1;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);display:flex;align-items:center;justify-content:center;padding:14px}
+.orb.wide{width:100%;aspect-ratio:auto;min-height:150px;border-radius:999px;padding:18px 24px}
+.orb .q{color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk)}
+.orb .q span{color:inherit!important}
+.card .py.big{border:2px solid var(--acc);border-radius:999px;padding:4px 24px;font-weight:900;color:var(--acc);letter-spacing:.06em}
+.card .an.big{font-weight:900;font-size:24px;color:var(--ink);letter-spacing:.04em}
+.card .chip{background:transparent!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc);font-family:"Noto Serif SC",serif}
 /* opening page */
 #splash{position:fixed;inset:0;z-index:100;background:#F7EAD9 url(paper.jpg) 0 0/512px 512px;display:grid;place-items:center;overflow:auto;padding:calc(max(10px,env(safe-area-inset-top)) + 50px) 50px calc(max(10px,env(safe-area-inset-bottom)) + 50px);transition:opacity .35s;--tile:18px}
 #splash[hidden]{display:none}
@@ -636,6 +692,7 @@ function wotd(words) {
   return pool[(n * 7919) % pool.length];
 }
 
+const CNUM = n => { const d = '零一二三四五六七八九'; return n <= 10 ? (n === 10 ? '十' : d[n]) : n < 20 ? '十' + d[n - 10] : d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : ''); };
 function viewHome() {
   const ws = live();
   const news = SEEN == null ? [] : ws.filter(isNew);
@@ -644,20 +701,32 @@ function viewHome() {
   const counts = {};
   ws.forEach(x => (counts[x.cat] = (counts[x.cat] || 0) + 1));
   const known = ws.filter(x => MARKS[x.id] === 'k').length;
+  const st = streak(), q = reviewQueue(), due = q.due.length + q.news.length, done = todayCount();
+  const nu = COURSE ? (unitById(CUR_UNIT) && !unitDone(CUR_UNIT) ? unitById(CUR_UNIT) : COURSE.units.find(u => !u.soon && !unitDone(u.id))) : null;
+  const nw = news.length ? { n: news.length, act: 'seenews', t: 'From your teacher ›' } : fresh.length ? { n: fresh.length, act: 'fresh', t: 'From your lessons ›' } : null;
+  const hs = hskStats(), L = hs && hs.cur;
   let note = '';
   if (state.err === 'setup') note = `<div class="panel"><strong>Almost there</strong><p class="sm mut">Add your Google Sheet web app link to config.js to load your words.</p></div>`;
   else if (state.err === 'nofetch') note = `<div class="panel"><strong>Couldn't load the words</strong><p class="sm mut">Check your internet connection (or VPN), then try again.</p><button class="btn" data-act="sync">${ICON.sync} Try again</button></div>`;
+  const wl = w ? [...w.zh].length : 0;
   return `
-  <div class="hello"><div><h1><span class="zh">你好</span>${CFG.books[BOOK] && BOOK !== 'class' ? ' ' + esc(CFG.books[BOOK]) : ''}</h1><p class="mut sm">${ws.length} words and phrases${known ? ` · ${known} you know` : ''}</p></div>
-  <button class="btn ghost" data-act="sync" aria-label="Check for new words" title="Check for new words" style="padding:0 12px">${ICON.sync}</button></div>
-  ${hskBar()}
-  <button class="fake" data-go="search">${ICON.search} Search 中文, pinyin or English</button>
+  <header class="hhead"><span class="zh">每日</span><span class="emb" aria-label="${st}-day streak"><b>${st}</b><small>DAY<br>STREAK</small></span><span class="zh">中文</span></header>
+  <div class="mast"><h1 class="zh">学中文</h1><span class="mlat">XUE ZHONG WEN</span>
+  <p class="sm mut">${ws.length} words and phrases${known ? ` · ${known} you know` : ''} <button class="btn ghost ico" data-act="sync" aria-label="Check for new words" title="Check for new words">${ICON.sync}</button></p></div>
   ${note}
-  ${reviewCard()}
-  ${news.length ? `<button class="news" data-act="seenews"><span class="dot"></span><span><strong>${news.length} new word${news.length > 1 ? 's' : ''} from your teacher</strong><span class="sm">Tap to see and practise them</span></span></button>` : fresh.length ? `<button class="news" data-act="fresh"><span class="dot" style="opacity:.5"></span><span><strong>${fresh.length} word${fresh.length > 1 ? 's' : ''} added in the last 2 weeks</strong><span class="sm">Tap to practise them</span></span></button>` : ''}
-  ${w ? `<button class="wotd" data-word="${esc(w.id)}" style="${swv(w.cat)}"><span class="lab">Word of the day · ${esc(w.code)}</span><span class="big zh">${zhHTML(w)}</span><span>${esc(w.py)} · ${esc(w.en)}</span></button>` : ''}
-  <div class="grid">${CATS.map(c => `<button class="sw" data-cat="${c.c}"><span class="top zh" style="${swv(c.c)}"><small>${esc(c.py)}</small>${c.c}</span><span class="bot"><b>${esc(c.name)}</b><span>${counts[c.c] || 0} words</span></span></button>`).join('')}</div>
-  ${legend}
+  ${due ? `<button class="oval" data-rev="start"><span class="zh">今日复习</span><b>${due}</b><span class="ol">${due === 1 ? 'word' : 'words'} due ›</span></button>`
+    : `<div class="oval done"><span class="zh">今日复习</span><span class="ol">${done ? `All done today · ${done} answers` : 'Nothing due right now'} ✓</span></div>`}
+  <div class="pair">
+    ${nu ? `<button class="box" data-cunit="${nu.id}"><span class="zh">继续 第${CNUM(nu.id)}课</span><span class="bl">Continue Unit ${nu.id} ›</span></button>` : `<button class="box" data-go="course"><span class="zh">学 HSK</span><span class="bl">Open the course ›</span></button>`}
+    ${nw ? `<button class="box" data-act="${nw.act}"><span class="zh">新词 ${nw.n}</span><span class="bl">${nw.t}</span></button>` : `<button class="box" data-go="practice"><span class="zh">练习</span><span class="bl">Practise ›</span></button>`}
+  </div>
+  ${L ? `<button class="hline" data-go="hsk"><b>HSK ${L.lv}</b><span class="hskmeter"><i class="m" style="width:${Math.round(L.met / L.total * 100)}%"></i><i class="l" style="width:${Math.round(L.lrn / L.total * 100)}%"></i></span><span>${L.met} / ${L.total}</span></button>` : ''}
+  ${w ? `<section class="wd"><span class="side zh">今<br>日</span><div class="wdm">
+    <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 120 : wl === 2 ? 96 : wl === 3 ? 72 : wl <= 5 ? 48 : 34}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
+    <span class="pill"><b>${esc(w.py)}</b> ${esc(w.en)}</span>
+    <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></div><span class="side zh">一<br>词</span></section>` : ''}
+  <button class="fake" data-go="search">${ICON.search} Search ${ws.length} words</button>
+  <div class="cats">${CATS.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0}</small></span></button>`).join('')}</div>
   <p class="sm mut" style="margin-top:18px">${LASTSYNC ? 'Updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''}</p>`;
 }
 
@@ -767,7 +836,7 @@ function viewPractice() {
   }
   const w = p.list[p.i];
   const long = [...w.zh].length > 6 ? ' long' : '';
-  const front = state.dir === 'all' ? `<div class="q zh${long}">${zhHTML(w)}</div><div class="py big">${esc(w.py)}</div>` : state.dir === 'en' ? `<div class="q en">${esc(w.en)}</div>` : state.dir === 'py' ? `<div class="q en">${esc(w.py)}</div>` : `<div class="q zh${long}">${zhHTML(w)}</div>`;
+  const front = state.dir === 'all' ? `<span class="orb${[...w.zh].length > 2 ? ' wide' : ''}"><div class="q zh${long}">${zhHTML(w)}</div></span><div class="py big">${esc(w.py)}</div>` : state.dir === 'en' ? `<div class="q en">${esc(w.en)}</div>` : state.dir === 'py' ? `<div class="q en">${esc(w.py)}</div>` : `<div class="q zh${long}">${zhHTML(w)}</div>`;
   const ansZh = state.dir !== 'zh' ? `<div class="q zh${long}">${zhHTML(w)}</div>` : '';
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-act="decks">${ICON.back} Sets</button><span class="sm mut">${p.i + 1} / ${p.list.length}</span></div>
   <div class="bar"><i style="width:${(p.i / p.list.length) * 100}%"></i></div>
@@ -921,6 +990,7 @@ document.addEventListener('click', async e => {
   if (d.mark) { const id = $('#sheet').dataset.id; mark(id, MARKS[id] === d.mark ? '' : d.mark); return openWord(id); }
   const p = state.prac;
   switch (d.act) {
+    case 'saywotd': speak(d.say); break;
     case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
     case 'fresh': state.size = 0; state.deck = 'fresh'; startPractice(live().filter(recent)); break;
@@ -1103,7 +1173,7 @@ function viewReview() {
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-go="home">${ICON.back} Stop</button><span class="sm mut">${r.list.length - r.i} left${it.isNew ? ' · <b class="lvl">new word</b>' : ''}</span></div>
   <div class="bar"><i style="width:${(r.done / (r.done + r.list.length - r.i)) * 100}%"></i></div>
   <button class="card" data-rev="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>
-    <div class="q zh${long}">${zhHTML(w)}</div><div class="py big">${esc(w.py)}</div>
+    <span class="orb${[...w.zh].length > 2 ? ' wide' : ''}"><div class="q zh${long}">${zhHTML(w)}</div></span><div class="py big">${esc(w.py)}</div>
     ${r.shown ? `<div class="an big">${esc(w.en)}</div>${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Say it, then tap to see the English</span>`}
   </button>
   ${r.shown ? `<div class="grades">
