@@ -7,7 +7,9 @@
 <meta name="description" content="A pocket Mandarin word book: swatch categories, tone colours, search, flashcards and new words from your teacher.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="中文">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F7EAD9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
@@ -24,6 +26,13 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<div id="splash" hidden><img src="opening.jpg" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div>
+<script>
+(function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}
+if(seen)return;s.hidden=false;
+function go(){try{sessionStorage.setItem(k,'1')}catch(e){}s.classList.add('out');setTimeout(function(){s.hidden=true},360)}
+s.addEventListener('click',go);})();
+</script>
 <style>
 main{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
 h1{font-size:34px;line-height:1.05;margin:8px 0 4px;font-weight:700;letter-spacing:-.01em}
@@ -62,11 +71,11 @@ nav button[hidden]{display:none}
 </style>
 <nav aria-label="Main">
 <div id="navrow">
-<button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><b>首页 Home</b></button>
-<button data-go="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><b>学 HSK</b></button>
-<button data-go="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg><b>练 Practise</b></button>
-<button data-go="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg><b>考 Test</b></button>
-<button data-go="translate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c0 4-3 8-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><b>译 Translate</b></button>
+<button data-go="home" aria-current="page"><span class="nc zh" aria-hidden="true">首</span><b>Home</b></button>
+<button data-go="course"><span class="nc zh" aria-hidden="true">学</span><b>HSK</b></button>
+<button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Practise</b></button>
+<button data-go="test"><span class="nc zh" aria-hidden="true">考</span><b>Test</b></button>
+<button data-go="translate"><span class="nc zh" aria-hidden="true">译</span><b>Translate</b></button>
 </div>
 </nav>
 
@@ -313,6 +322,85 @@ details.tips li{margin-bottom:8px;font-size:15px}
 .gcard{background:#C8EBE3;color:#11504A;border-radius:20px;padding:16px 18px;margin-bottom:12px}
 .ring{flex:none}
 </style>
+<style>
+/* ===== Printed visual ID: vermilion ink on aged paper ===== */
+:root{--bg:#F7EAD9;--ink:#2A2826;--mut:#6A5F52;--line:#E4CBB3;--card:rgba(255,251,244,.55);--acc:#A33A36;--accbg:#F2DAD2;--paper:#FBF3E8;--t1:#C8231A;--t2:#B5660E;--t3:#3E7A36;--t4:#2C5A9B;--t5:#8C8479;--warn:#F6E0C2;--warnink:#7A4B00;--spk:url(speckle.png) 0 0/220px 220px}
+html,body{background:#F7EAD9 url(paper.jpg) 0 0/512px 512px;font-family:Archivo,-apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+.zh{font-family:"Noto Serif SC","Songti SC","STSong","PingFang SC",serif;font-weight:600}
+h1{font-family:"Noto Serif SC","Songti SC",Archivo,serif;font-weight:900;color:var(--acc);letter-spacing:.02em}
+h2{font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:6px}
+h3{color:var(--acc);letter-spacing:.06em}
+:focus-visible{outline-color:var(--ink)}
+.btn{border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-weight:700}
+.btn.pri{color:var(--paper);border-color:var(--acc)}
+.btn.ghost{border-color:transparent}
+input[type=text],input[type=password],input[type=search],select,textarea{border-radius:0;border:1.5px solid var(--acc);background:var(--card)}
+.fake{border-radius:0;border:1.5px solid var(--acc);background:var(--card)}
+.news{border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}
+.news .dot{background:var(--acc)}
+.card,.panel,.trc,.ttile,.deck,.unit,.step,.wcard,.bub,.hsklv,.switch,details.tips,.prev,.gcard,.seg{border-radius:0!important;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.seg button{border-radius:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--paper);box-shadow:none}
+.deck[aria-pressed=true]{background:var(--accbg);box-shadow:inset 0 0 0 2.5px var(--acc)}
+.bub.b{background:var(--accbg)}
+.sw{border-radius:0;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.sw .top{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900}
+.wotd,.band,.sit{border-radius:0}
+.wotd .big,.band .big,.sit .sc,.card .q,.wcard .wz,.unit .un,.ttile .tchar,.step .sc{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900}
+.unit .un{border-radius:0}
+.ttile .tchar,.step .sc{border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.step.done .sc{background:var(--acc);color:var(--paper)}
+.ttile small,.lvl,.unit em,.hskrow .more,.back{color:var(--acc)}
+.ttile.hero{color:var(--paper);--fill:var(--ink)}.ttile.hero .ttext>span,.ttile.hero small{color:var(--paper)}
+.ttile.hero .tchar{box-shadow:inset 0 0 0 2px var(--paper);color:var(--paper)}
+.ttile.lv{color:var(--paper);--fill:var(--acc)}.ttile.lv .ttext>span,.ttile.lv small{color:var(--paper)}
+.ttile.lv .tchar{box-shadow:inset 0 0 0 2px var(--paper);color:var(--paper)}
+.gcard{background:var(--card);color:var(--ink)}
+.revcard{color:var(--paper);--fill:var(--acc);border-radius:0}
+.revcard .go{background:var(--paper);color:var(--acc);border-radius:999px}
+.revcard.done{color:var(--acc);--fill:var(--accbg)}
+.opt{border-radius:0;background:var(--card);border:1.5px solid var(--acc);box-shadow:none}
+.opt.right{background:#E2EDD8;border-color:var(--t3);color:#264D20}
+.opt.wrong{background:#F8D9CF;border-color:var(--t1);color:#8A1F12}
+.tile{border-radius:0;background:var(--paper);border:1.5px solid var(--acc);box-shadow:0 2px 0 var(--acc)}
+.tile.on{background:var(--accbg)}
+.slot{border-radius:0;border-color:var(--acc)}
+.play,.mic,.bigmic{color:var(--paper);--fill:var(--acc)}
+.mic.on,.bigmic.on,.btn.recording{--fill:var(--ink);background:transparent;border-color:var(--ink);color:var(--paper)}
+.micbtn{border-radius:0;background:transparent;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.micbtn.on{background:var(--ink);color:var(--paper)}
+.bigmic{border-radius:999px}
+.grades .g0{background:transparent;border-color:var(--acc);color:var(--acc)}
+.grades .g2{color:var(--paper);border-color:var(--ink);--fill:var(--ink)}
+.grades .g3{color:var(--paper);border-color:var(--acc);--fill:var(--acc)}
+.bar{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px var(--acc)}.bar i{background:var(--acc);border-radius:0}
+.hskmeter{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.hskmeter i{border-radius:0}.hskmeter .m{background:#E2B7AC}.hskmeter .l{background:var(--acc)}
+.hsklv.on{box-shadow:inset 0 0 0 3px var(--acc)}
+.toast{border-radius:0;background:var(--ink);color:var(--paper)}
+.sheet{background:#F7EAD9 url(paper.jpg) 0 0/512px 512px;border-radius:0;border-top:3px solid var(--acc)}
+.grab{background:var(--acc);border-radius:0}
+.chip{border-radius:0}
+.switch input{accent-color:var(--acc)}
+/* filled blocks: solid ink with paper flecks */
+.btn.pri,.revcard,.ttile.hero,.ttile.lv,.play,.mic,.bigmic,.grades .g2,.grades .g3,.btn.recording,nav{background:url(flecks.png) 0 0/220px 220px,var(--fill)!important}
+/* big printed characters */
+h1,.card .q,.wotd .big,.band .big,.sw .top,.sit .sc,.unit .un,.ttile .tchar,.step .sc,.wcard .wz,.repzh{-webkit-mask:var(--spk);mask:var(--spk)}
+/* menu: solid red printed band */
+nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;--fill:var(--acc)}
+nav button{color:var(--paper);border-radius:0;gap:1px}
+nav button .nc{font-size:25px;line-height:1.15;font-weight:900;padding-bottom:2px;border-bottom:2px solid transparent}
+nav button b{font-size:11px;font-weight:700;letter-spacing:.04em}
+nav button[aria-current=page]{color:var(--paper);font-weight:700}
+nav button[aria-current=page] .nc{border-bottom-color:var(--paper)}
+/* opening page */
+#splash{position:fixed;inset:0;z-index:100;background:#F7EAD9 url(paper.jpg) 0 0/512px 512px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));transition:opacity .35s}
+#splash[hidden]{display:none}
+#splash.out{opacity:0}
+#splash img{display:block;width:100%;max-width:520px;max-height:calc(100% - 92px);object-fit:contain}
+#splash button{min-width:220px;min-height:54px;border-radius:999px;border:2.5px solid var(--acc);background:transparent;color:var(--acc);font-weight:900;font-size:17px;letter-spacing:.22em;display:flex;align-items:center;justify-content:center;gap:10px}
+#splash button .zh{font-size:21px;letter-spacing:.08em;font-weight:900}
+</style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js" async id="pylib"></script>
@@ -326,6 +414,7 @@ const SW = {
   '色': ['#E3CCF3', '#4B2370'], '地': ['#D6E9B5', '#3A5410'], '天': ['#A9D8F5', '#0D4468'], '问': ['#F5D6A3', '#5E3A06'],
   '法': ['#C8EBE3', '#11504A'], '量': ['#E6E0D2', '#4A4232'], '文': ['#F2C9EE', '#61205A']
 };
+{ const P = [['#FBF3E8', '#A33A36'], ['#A33A36', '#FBF3E8'], ['#FBF3E8', '#A33A36'], ['#2A2826', '#FBF3E8']]; Object.keys(SW).forEach((k, i) => { SW[k] = P[i % 4]; }); }
 const CATS = META.cats;
 const CAT = Object.fromEntries(CATS.map(c => [c.c, c]));
 const qs = new URLSearchParams(location.search);
@@ -1077,7 +1166,7 @@ function viewHsk() {
   return `<button class="back" data-go="home">${ICON.back} Home</button>
   <h1>HSK progress</h1><p class="mut sm">How your words compare with the official HSK 3.0 lists. <b>Met</b>: the word appears in your lessons. <b>Learned</b>: you've reviewed it successfully a few days apart.</p>
   <div class="hsklevels">${s.levels.map(l => { const pm = Math.round((l.met / l.total) * 100), pl = Math.round((l.lrn / l.total) * 100); return `<button class="hsklv${l.lv === sel ? ' on' : ''}" data-hsk="${l.lv}"><span class="n">HSK ${l.lv}</span><span class="hskmeter"><i class="m" style="width:${pm}%"></i><i class="l" style="width:${pl}%"></i></span><span class="c">${l.met} / ${l.total}</span></button>`; }).join('')}</div>
-  <div class="legend" style="margin:6px 0 16px"><span style="color:#9fd3d8">Met</span><span style="color:var(--acc)">Learned</span></div>
+  <div class="legend" style="margin:6px 0 16px"><span style="color:#E2B7AC">Met</span><span style="color:var(--acc)">Learned</span></div>
   <h2>HSK ${sel}: ${L.missing.length} words you haven't met yet</h2>
   ${L.missing.length ? `<button class="btn pri wide" data-hskprac="${sel}" style="margin-bottom:10px">Practise 10 of these</button>
   <div class="list">${L.missing.slice(0, 200).map(([z, p, m]) => `<div class="row" style="cursor:default"><span class="w zh">${zhHTML({ zh: z, py: p, t: '' })}</span><span class="side"><button class="btn ghost" data-hsksay="${esc(z)}" aria-label="Listen" style="min-height:40px;padding:0 10px">${ICON.sound}</button></span><span class="py">${esc(p)}</span><span class="en">${esc(m)}</span></div>`).join('')}</div>
