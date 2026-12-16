@@ -1,8 +1,8 @@
 // Offline support for the Mandarin swatch book.
 // App files: try the network first (so updates arrive straight away), fall back to the saved copy offline.
 // Audio clips never change, so they are served from the saved copy once played.
-const C = 'msb-v33';
-const FILES = ['./', 'index.html', 'config.js', 'icon.png', 'manifest.json', 'hsk.json', 'course.json', 'audio/index.json','opening.jpg','paper.jpg','speckle.png','flecks.png','cover-title.jpg','fret.svg','corner.svg'];
+const C = 'msb-v34';
+const FILES = ['./', 'index.html', 'config.js', 'icon.png', 'manifest.json', 'hsk.json', 'course.json', 'audio/index.json','opening.jpg','paper.jpg','speckle.png','flecks.png','cover-title.png','fret.svg','corner.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
