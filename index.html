@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V52</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V53</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -826,16 +826,17 @@ function viewNotes() {
     <div class="seg" style="margin:0 0 12px">${NOTE_TYPES.map(([k, e, z]) => `<button data-ntype="${k}" aria-pressed="${NOTE.type === k}">${e} ${z}</button>`).join('')}</div>
     <label class="sm mut" for="ntext">Note · 笔记</label>
     <textarea id="ntext" rows="7" placeholder="Write here · 在这里写…" style="width:100%;padding:12px;font-size:17px;margin-top:4px;resize:vertical"></textarea>
+    ${PASS ? '' : `<label class="sm mut" for="npass" style="display:block;margin-top:12px">Teacher passcode · 老师密码</label><input id="npass" type="password" autocomplete="current-password" style="width:100%;min-height:48px;padding:0 12px;font-size:17px;margin-top:4px">`}
     <button class="btn pri wide" data-act="sendnote" style="margin-top:12px">Send · 发送</button>
     ${q.length ? `<p class="mut sm" style="margin:10px 0 0">${q.length} note${q.length === 1 ? '' : 's'} waiting to send. <button class="btn" data-act="retrynotes">Try again</button></p>` : ''}
   </div>
   ${sent.length ? `<h3 style="margin-top:20px">Sent · 已发送</h3><div class="prog">${sent.map(n => `<div class="pr"><span class="tk ok">✓</span><span class="pn" style="grid-column:2/6">${esc(n.text.length > 90 ? n.text.slice(0, 90) + '…' : n.text)}</span></div>`).join('')}</div>` : ''}`;
 }
 async function flushNotes() {
-  const q = noteQueue(); if (!q.length || !CFG.scriptUrl || /PASTE/.test(CFG.scriptUrl)) return 0;
-  const left = []; let ok = 0;
-  for (const n of q) { try { await api({ action: 'note', note: n }); ok++; const h = lsGet('notessent', []); h.push(n); lsSet('notessent', h.slice(-20)); } catch (e) { left.push(n); } }
-  lsSet('notesq', left); return ok;
+  const q = noteQueue(); if (!q.length || !PASS || !CFG.scriptUrl || /PASTE/.test(CFG.scriptUrl)) return { ok: 0, bad: 0 };
+  const left = []; let ok = 0, bad = 0;
+  for (const n of q) { try { await api({ action: 'note', pass: PASS, note: n }); ok++; const h = lsGet('notessent', []); h.push(n); lsSet('notessent', h.slice(-20)); } catch (e) { if (e.message === 'Wrong passcode') bad++; else left.push(n); } }
+  lsSet('notesq', left); return { ok, bad };
 }
 function viewTranslate() {
   return `<h1>译 Translate</h1><p class="mut sm">Translate anything between English and Chinese. Type it, or tap the mic and say it.</p>
@@ -1064,8 +1065,11 @@ document.addEventListener('click', async e => {
   const p = state.prac;
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
-    case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; } lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V52' }); lsSet('notesq', q); flushNotes().then(n => { toast(noteQueue().length ? "Saved on this phone. It will send once the sheet is updated." : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
-    case 'retrynotes': flushNotes().then(n => { toast(n ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
+    case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; }
+      let tmp = false; if (!PASS) { const pw = (($('#npass') || {}).value || ''); if (!pw) { toast('Enter the teacher passcode'); break; } PASS = pw; tmp = true; }
+      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V53' }); lsSet('notesq', q);
+      flushNotes().then(r => { if (r.bad) { if (tmp) { PASS = ''; } toast("That passcode isn't right"); } else { if (tmp && r.ok) lsSet('pass', PASS); else if (tmp) PASS = ''; toast(noteQueue().length ? 'Saved on this phone. It will send once the sheet is updated.' : 'Sent. Thank you!'); } if (state.view === 'notes') render(); }); break; }
+    case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : r.bad ? "That passcode isn't right" : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
     case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
