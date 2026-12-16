@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V51</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V52</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -60,7 +60,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.6}
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40}
-nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
+nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:600px}
 nav button{font-size:11px!important;padding:0 2px}
 nav b{white-space:nowrap;letter-spacing:-.01em}
 nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mut);border-radius:12px}
@@ -76,6 +76,7 @@ nav button[hidden]{display:none}
 <button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Practise</b></button>
 <button data-go="test"><span class="nc zh" aria-hidden="true">考</span><b>Test</b></button>
 <button data-go="translate"><span class="nc zh" aria-hidden="true">译</span><b>Translate</b></button>
+<button data-go="notes"><span class="nc zh" aria-hidden="true">笔</span><b>Notes</b></button>
 </div>
 </nav>
 
@@ -812,6 +813,30 @@ function viewSearch() {
   <input type="search" id="q" placeholder="water, 水 or shui" value="${esc(state.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search your words">
   ${legend}<div id="res">${results()}</div>`;
 }
+const NOTE_TYPES = [['idea', 'Idea', '想法'], ['problem', 'Problem', '问题'], ['words', 'Words', '单词'], ['other', 'Other', '其他']];
+let NOTE = { type: 'idea', busy: false };
+function noteQueue() { return lsGet('notesq', []); }
+function viewNotes() {
+  const q = noteQueue(), sent = lsGet('notessent', []).slice(-4).reverse(), nm = lsGet('notename', '');
+  return `<h1>笔记 Notes</h1>
+  <p class="mut">For Mandy: write anything about the app, in English or 中文. 写下你对这个应用的想法，英文或中文都可以。</p>
+  <div class="panel" style="padding:14px">
+    <label class="sm mut" for="nname">Your name · 名字</label>
+    <input id="nname" type="text" value="${esc(nm)}" placeholder="Mandy" autocomplete="off" style="width:100%;min-height:48px;padding:0 12px;font-size:17px;margin:4px 0 12px">
+    <div class="seg" style="margin:0 0 12px">${NOTE_TYPES.map(([k, e, z]) => `<button data-ntype="${k}" aria-pressed="${NOTE.type === k}">${e} ${z}</button>`).join('')}</div>
+    <label class="sm mut" for="ntext">Note · 笔记</label>
+    <textarea id="ntext" rows="7" placeholder="Write here · 在这里写…" style="width:100%;padding:12px;font-size:17px;margin-top:4px;resize:vertical"></textarea>
+    <button class="btn pri wide" data-act="sendnote" style="margin-top:12px">Send · 发送</button>
+    ${q.length ? `<p class="mut sm" style="margin:10px 0 0">${q.length} note${q.length === 1 ? '' : 's'} waiting to send. <button class="btn" data-act="retrynotes">Try again</button></p>` : ''}
+  </div>
+  ${sent.length ? `<h3 style="margin-top:20px">Sent · 已发送</h3><div class="prog">${sent.map(n => `<div class="pr"><span class="tk ok">✓</span><span class="pn" style="grid-column:2/6">${esc(n.text.length > 90 ? n.text.slice(0, 90) + '…' : n.text)}</span></div>`).join('')}</div>` : ''}`;
+}
+async function flushNotes() {
+  const q = noteQueue(); if (!q.length || !CFG.scriptUrl || /PASTE/.test(CFG.scriptUrl)) return 0;
+  const left = []; let ok = 0;
+  for (const n of q) { try { await api({ action: 'note', note: n }); ok++; const h = lsGet('notessent', []); h.push(n); lsSet('notessent', h.slice(-20)); } catch (e) { left.push(n); } }
+  lsSet('notesq', left); return ok;
+}
 function viewTranslate() {
   return `<h1>译 Translate</h1><p class="mut sm">Translate anything between English and Chinese. Type it, or tap the mic and say it.</p>
   <form id="xform" class="qrow"><input type="text" id="xq" placeholder="I'd like a coffee, please" value="${esc(state.xq || '')}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Text to translate" enterkeyhint="go"><button type="button" class="micbtn${X.listening ? ' on' : ''}" data-xact="mic" aria-label="Speak">${MIC}</button></form>
@@ -954,7 +979,7 @@ function viewAdd() {
 function render() {
   const v = state.view;
   document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search') && b.dataset.go === 'home') || (v === 'hsk' && b.dataset.go === 'course') ? 'page' : 'false'));
-  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
+  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'notes' ? viewNotes() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
 }
 function go(v, opts) {
   Object.assign(state, { view: v }, opts || {});
@@ -1039,6 +1064,8 @@ document.addEventListener('click', async e => {
   const p = state.prac;
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
+    case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; } lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V52' }); lsSet('notesq', q); flushNotes().then(n => { toast(noteQueue().length ? "Saved on this phone. It will send once the sheet is updated." : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
+    case 'retrynotes': flushNotes().then(n => { toast(n ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
     case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
@@ -1835,7 +1862,7 @@ ${progPanel()}    <div style="margin-top:22px"></div><details class="tips topts"
   ${T.checked ? after.replace('I was right', 'I said it right') : `${T.typeIt ? `<form id="tans" class="tform"><input type="text" id="tin" class="zh" placeholder="pinyin, no tone marks needed: ni hao" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Chinese"><button class="btn pri">Check</button></form>` : ''}
   <div class="two" style="margin-top:6px"><button class="btn ghost" data-tact="typeit">${T.typeIt ? 'Use the mic' : 'Type it instead'}</button><button class="btn ghost" data-tact="dunno">Show answer</button></div>`}`;
 }
-document.addEventListener('click', e => { const lb = e.target.closest('[data-ladder]'); if (lb) { startLadder(lb.dataset.ladder); return; }
+document.addEventListener('click', e => { const nt = e.target.closest('[data-ntype]'); if (nt) { NOTE.type = nt.dataset.ntype; const tx = ($('#ntext') || {}).value || '', nm = ($('#nname') || {}).value || ''; render(); if ($('#ntext')) { $('#ntext').value = tx; $('#nname').value = nm; } return; } const lb = e.target.closest('[data-ladder]'); if (lb) { startLadder(lb.dataset.ladder); return; }
   const b = e.target.closest('[data-tmode],[data-tdeck],[data-tsize],[data-tact],[data-tstart]');
   if (!b) return;
   const d = b.dataset;
@@ -2375,6 +2402,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 render();
 sync();
 }
+setTimeout(() => { try { flushNotes(); } catch (e) {} }, 3000);
 </script>
 </body>
 </html>
