@@ -28,7 +28,7 @@ button{cursor:pointer}
 <body>
 <div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.jpg" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
-(function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}
+(function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
 function go(){try{sessionStorage.setItem(k,'1')}catch(e){}s.classList.add('out');setTimeout(function(){s.hidden=true},360)}
 s.addEventListener('click',go);})();
