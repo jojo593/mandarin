@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V41</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V42</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -502,6 +502,15 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background
 .score .zh{font-weight:900;font-size:26px;-webkit-mask:var(--spk);mask:var(--spk)}
 .score .sb{display:grid;gap:2px}.score b{font-weight:800;font-size:14px;letter-spacing:.06em}.score small{font-size:12px;color:var(--mut)}
 .score .sp{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;-webkit-mask:var(--spk);mask:var(--spk)}
+.pbar{display:block;height:8px;border:1.5px solid var(--acc);margin:6px 0 2px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.prog{border:2px solid var(--acc);padding:12px 14px}
+.ph{display:flex;align-items:baseline;gap:12px}.ph b{font-size:34px;font-weight:900;color:var(--acc)}.ph span{font-size:14px;font-weight:700}
+.pr{display:grid;grid-template-columns:22px 28px minmax(0,1fr) 70px 46px;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.pr .tk{width:20px;height:20px;border:2px solid var(--acc);display:grid;place-items:center;font-size:14px;font-weight:900;line-height:1}
+.pr.done .tk{background:var(--acc);color:var(--paper)}
+.pr .pc{font-weight:900;font-size:20px;color:var(--acc)}.pr .pn{font-size:13px;font-weight:700;line-height:1.15}
+.pr .pbar{margin:0}.pr .pv{font-size:12px;text-align:right;color:var(--mut)}
+.sit .pbar{margin-top:8px}.sit .pdone{font-weight:800}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -855,7 +864,7 @@ function viewPractice() {
     <div style="margin-top:12px">${reviewCard()}</div>
     <button class="ttile hero" data-sit="recent" style="width:100%;margin:12px 0"><span class="tchar zh">新</span><span class="ttext"><b>Recent words</b><span>${rec.length ? 'The newest words from your lessons' : 'New lesson words will show up here after Thursday'}</span><small>${rec.length ? rec.length + (rec.length === 1 ? ' word' : ' words') : learn.length ? 'For now: ' + learn.length + ' still learning' : ''}</small></span></button>
     <h3>Situations</h3>
-    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words · ${sentencePool(live()).filter(s => x.f(s.w)).length} sentences</small></button>`; }).join('')}</div>
+    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words · ${sentencePool(live()).filter(s => x.f(s.w)).length} sentences</small>${(() => { const pg = prog(ws.filter(x.f)); return progBar(pg) + `<small class="pdone">${pg.pct === 100 ? '✓ ' : ''}${pg.pct}% done</small>`; })()}</button>`; }).join('')}</div>
     <button class="ttile" data-sit="drill" style="width:100%;margin-top:12px"><span class="tchar zh">钟</span><span class="ttext"><b>Date &amp; time drill</b><span>Random dates and clock times to say in Chinese, as many as you like</span></span></button>
     <details class="tips popts"><summary>More sets and options</summary>
       <h3 style="margin-top:4px">Cards show</h3><div class="seg"><button data-dir="all" aria-pressed="${state.dir === 'all'}">中文 + pinyin</button><button data-dir="zh" aria-pressed="${state.dir === 'zh'}">中文 first</button><button data-dir="en" aria-pressed="${state.dir === 'en'}">English first</button></div>
@@ -1025,6 +1034,7 @@ document.addEventListener('click', async e => {
   if (d.mark) { const id = $('#sheet').dataset.id; mark(id, MARKS[id] === d.mark ? '' : d.mark); return openWord(id); }
   const p = state.prac;
   switch (d.act) {
+    case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
     case 'saywotd': speak(d.say); break;
     case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
@@ -1184,6 +1194,24 @@ function scoreBox() {
   const o = rscToday(), y = RSC[dayKey(Date.now() - DAY)];
   if (!o) return `<button class="score" data-rev="start"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>Take today's review to get scored</small></span><span class="sp">–</span></button>`;
   return `<div class="score"><span class="zh">得分</span><span class="sb"><b>Today's score</b><small>${o.right || 0} of ${rscN(o)} correct${y && rscN(y) ? ` · yesterday ${rscPct(y)}%` : ''}</small></span><span class="sp">${rscPct(o)}%</span></div>`;
+}
+function isKnown(w) { const c = SRS && SRS[w.id]; return MARKS[w.id] === 'k' || !!(c && c.reps >= 1); }
+function prog(ws) { const n = ws.length, k = ws.filter(isKnown).length; return { n, k, pct: n ? Math.round(k / n * 100) : 0 }; }
+function progWords() { return live().filter(w => w.en && w.kind !== 'pattern' && w.kind !== 'sentence' && w.cat !== '音'); }
+function progBar(pg) { return `<span class="pbar"><i style="width:${pg.pct}%"></i></span>`; }
+function progPanel() {
+  const ws = progWords(); if (srsInit) srsInit();
+  const all = prog(ws);
+  const rows = CATS.map(c => ({ c, pg: prog(ws.filter(w => w.cat === c.c)) })).filter(x => x.pg.n);
+  return `<h3 style="margin-top:22px">进度 Progress</h3>
+  <div class="prog"><div class="ph"><b class="zh">${all.pct}%</b><span>${all.k} of ${all.n} words ticked off</span></div>${progBar(all)}
+  ${rows.map(x => `<div class="pr${x.pg.pct === 100 ? ' done' : ''}"><span class="tk">${x.pg.pct === 100 ? '✓' : ''}</span><span class="zh pc">${x.c.c}</span><span class="pn">${esc(x.c.name)}</span>${progBar(x.pg)}<span class="pv">${x.pg.k}/${x.pg.n}</span></div>`).join('')}
+  <p class="mut sm" style="margin:8px 0 0">A word is ticked off once you answer it correctly in a test or review.</p>
+  <button class="btn wide" data-act="copyprog" style="margin-top:10px">Copy summary for Mandy</button></div>`;
+}
+function progText() {
+  const ws = progWords(), all = prog(ws);
+  return `JoJo's Chinese progress (${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })})\nOverall: ${all.k} of ${all.n} words (${all.pct}%)\n` + CATS.map(c => ({ c, pg: prog(ws.filter(w => w.cat === c.c)) })).filter(x => x.pg.n).map(x => `${x.pg.pct === 100 ? '[x]' : '[ ]'} ${x.c.c} ${x.c.name}: ${x.pg.k}/${x.pg.n} (${x.pg.pct}%)`).join('\n');
 }
 function todayCount() { const k = dayKey(Date.now()); return LOG.filter(l => dayKey(l[0]) === k).length; }
 function reviewCard() {
@@ -1677,7 +1705,7 @@ function viewTest() {
     <details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
       <h3 style="margin-top:4px">Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
       <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
-    </details>`;
+    </details>${progPanel()}`;
   }
   if (r.i >= r.qs.length && r.unit) {
     const pct = Math.round((r.right / r.qs.length) * 100), pass = pct >= 70;
