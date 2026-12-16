@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V37</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V38</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -749,8 +749,6 @@ function viewHome() {
   <div class="mast"><h1 class="zh">学中文</h1><span class="mlat">XUE ZHONG WEN</span>
   <p class="sm mut">${ws.length} words and phrases${known ? ` · ${known} you know` : ''} <button class="btn ghost ico" data-act="sync" aria-label="Check for new words" title="Check for new words">${ICON.sync}</button></p></div>
   ${note}
-  ${due ? `<button class="oval" data-rev="start"><span class="zh">今日复习</span><b>${due}</b><span class="ol">${due === 1 ? 'word' : 'words'} due ›</span></button>`
-    : `<div class="oval done"><span class="zh">今日复习</span><span class="ol">${done ? `All done today · ${done} answers` : 'Nothing due right now'} ✓</span></div>`}
   <div class="pair">
     ${nu ? `<button class="box" data-cunit="${nu.id}"><span class="zh">继续 第${CNUM(nu.id)}课</span><span class="bl">Continue Unit ${nu.id} ›</span></button>` : `<button class="box" data-go="course"><span class="zh">学 HSK</span><span class="bl">Open the course ›</span></button>`}
     ${nw ? `<button class="box" data-act="${nw.act}"><span class="zh">新词 ${nw.n}</span><span class="bl">${nw.t}</span></button>` : `<button class="box" data-go="practice"><span class="zh">练习</span><span class="bl">Practise ›</span></button>`}
@@ -760,6 +758,7 @@ function viewHome() {
     <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 120 : wl === 2 ? 96 : wl === 3 ? 72 : wl <= 5 ? 48 : 34}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
     <span class="pill"><b>${esc(w.py)}</b> ${esc(w.en)}</span>
     <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></div><span class="side zh">一<br>词</span></section>` : ''}
+  <div style="margin:0 0 12px">${reviewCard()}</div>
   ${scoreBox()}
   <button class="fake" data-go="search">${ICON.search} Search ${ws.length} words</button>
   <div class="cats">${CATS.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0}</small></span></button>`).join('')}</div>
