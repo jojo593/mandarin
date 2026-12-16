@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V44</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V48</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -512,6 +512,10 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background
 .pr .pbar{margin:0}.pr .pv{font-size:12px;text-align:right;color:var(--mut)}
 .sit .pbar{margin-top:8px}.sit .pdone{font-weight:800}
 .pr .tk.ok{background:var(--acc);color:var(--paper)}.pr.done2{grid-template-columns:22px 28px minmax(0,1fr) 70px 46px}
+.lr-list{border-top:1px solid var(--line);max-height:340px;overflow:auto}
+.lr{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr) 44px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.lr .lz{font-weight:900;font-size:22px;color:var(--acc);line-height:1.15}.lr .lt{display:grid;font-size:14px;font-weight:600;line-height:1.25}.lr .lt small{color:var(--mut);font-weight:500}
+.lessonp{margin-bottom:6px}.ph b{flex:none;white-space:nowrap}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -1608,13 +1612,39 @@ function makeOpts(q, n, dir) {
   q.opts = shuffle(opts);
   return q;
 }
-const LAD = { easy: { name: 'Easy', zh: '易', n: 15, pass: 70, d: 'Hear a word, pick the English' }, mod: { name: 'Moderate', zh: '中', n: 20, pass: 75, d: 'Pick the English, then type it' }, hard: { name: 'Hard', zh: '难', n: 20, pass: 80, d: 'Type it, and build sentences' } };
+const LAD = { easy: { name: 'Easy', zh: '易', n: 15, pass: 70, d: 'Hear a word, pick the English' }, mod: { name: 'Moderate', zh: '中', n: 20, pass: 75, d: 'Pick the English, then type it' }, hard: { name: 'Hard', zh: '难', n: 20, pass: 80, d: 'Type it, and build sentences' }, refresh: { name: 'Lesson refresh', zh: '复', n: 12, pass: 0, d: 'A gentle check on last lesson' } };
+function lessonWords() {
+  const all = live().filter(w => w.added && w.en && w.cat !== '音' && w.kind !== 'pattern');
+  if (!all.length) return null;
+  const mx = Math.max(...all.map(w => Date.parse(w.added) || 0)), cut = mx - 36 * 3600e3;
+  const ws = all.filter(w => (Date.parse(w.added) || 0) >= cut);
+  return { d: mx, ws };
+}
+function lessonPanel() {
+  const L = lessonWords();
+  if (!L) return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Lesson refresh</span></div><p class="mut sm">Once Mandy's next lesson words are added, they'll show up here to refresh.</p></div>`;
+  const ds = new Date(L.d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+  const best = bestOf('refresh'), n = L.ws.length;
+  return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Lesson refresh · ${esc(ds)} · ${n} word${n === 1 ? '' : 's'}</span></div>
+  <p class="mut sm" style="margin:6px 0 8px">Read and listen through last lesson's words, then take the soft test. It's gentle: nothing to pass.${best >= 0 ? ' Last score ' + best + '%.' : ''}</p>
+  <div class="lr-list">${L.ws.map(w => `<div class="lr"><span class="lz zh">${esc(w.zh)}</span><span class="lt"><small>${esc(w.py)}</small>${esc(w.en)}</span><button class="btn ico" data-act="saywotd" data-say="${esc(w.zh)}" aria-label="Listen">${ICON.sound}</button></div>`).join('')}</div>
+  <button class="btn pri wide" data-ladder="refresh" style="margin-top:12px">Take the soft test</button></div>`;
+}
 function learntPool() { const seen = new Set(); return live().concat(courseLearnt()).filter(w => w.en && w.kind !== 'pattern' && w.kind !== 'sentence' && !/[。？！?!]\s*$/.test(w.zh) && [...cjk(w.zh)].length <= 8 && w.cat !== '音' && !seen.has(w.id) && seen.add(w.id)); }
 function tests() { return lsGet('tests', []); }
 function bestOf(k) { return tests().filter(t => t.k === k).reduce((m, t) => Math.max(m, t.pct), -1); }
 function passedLad(k) { return tests().some(t => t.k === k && t.pass); }
 function startLadder(k) {
   const L = LAD[k]; if (srsInit) srsInit();
+  if (k === 'refresh') {
+    const L = lessonWords(); if (!L) { toast('No recent lesson words yet'); return; }
+    let ws = L.ws.filter(w => w.kind !== 'sentence' && !/[。？！?!]\s*$/.test(w.zh) && [...cjk(w.zh)].length <= 8);
+    if (ws.length < 4) ws = L.ws;
+    ws = shuffle(ws).slice(0, 12);
+    const qs = ws.map((w, i) => i % 3 === 2 ? { w, type: 'listen' } : makeOpts({ w }, 3, 'hear'));
+    T.mode = 'levels'; T.run = { kind: 'levels', ladder: 'refresh', qs, i: 0, right: 0, missed: [] };
+    newQ(); T.said = null; go('test'); playQ(); return;
+  }
   const pool = learntPool();
   if (pool.length < 12) { toast('Learn a few more words first'); return; }
   const fam = w => (isKnown(w) ? 2 : 0) + ((SRS && SRS[w.id] && SRS[w.id].lapses) ? -1 : 0) + (MARKS[w.id] === 'a' ? -1 : 0);
@@ -1735,7 +1765,8 @@ function viewTest() {
     const dk = decks.find(d => d.k === T.deck) || decks[0];
     const nSent = sentencePool(live()).length;
     return `<h1>考 Test</h1><p class="mut sm">Pick a test to start. Anything you miss goes into "Still learning".</p>
-    <h3 style="margin-top:6px">Graded tests · only words you've learnt</h3>${ladderPanel()}
+    ${lessonPanel()}
+    <h3 style="margin-top:22px">Graded tests · only words you've learnt</h3>${ladderPanel()}
     <h3 style="margin-top:22px">More practice tests</h3>
     <div class="tests">
       <button class="ttile" data-tstart="sent"><span class="tchar zh">句</span><span class="ttext"><b>Sentences</b><span>Hear a sentence and pick its meaning, build it in English, then build it in Chinese with pinyin tiles</span><small>${nSent} sentences</small></span></button>
@@ -1743,10 +1774,10 @@ function viewTest() {
       <button class="ttile" data-tstart="choice"><span class="tchar zh">选</span><span class="ttext"><b>Multiple choice</b><span>Tap the right answer from two or four buttons</span></span></button>
       <button class="ttile" data-tstart="speak"><span class="tchar zh">说</span><span class="ttext"><b>Speaking</b><span>See the English, say it in Chinese</span></span></button>
     </div>
-    <details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
+${progPanel()}    <div style="margin-top:22px"></div><details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
       <h3 style="margin-top:4px">Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
       <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
-    </details>${progPanel()}`;
+    </details>`;
   }
   if (r.i >= r.qs.length && r.unit) {
     const pct = Math.round((r.right / r.qs.length) * 100), pass = pct >= 70;
@@ -1759,8 +1790,8 @@ function viewTest() {
   if (r.i >= r.qs.length) {
     const pct = Math.round((r.right / r.qs.length) * 100); saveTestResult(r);
     const LD = r.ladder ? LAD[r.ladder] : null, okp = LD && pct >= LD.pass;
-    return `<h1>${LD ? (okp ? '太棒了！' : '加油！') : pct >= 80 ? '太棒了！' : pct >= 50 ? '不错！' : '加油！'}</h1>
-    <div class="card" style="min-height:200px"><div class="q en">${r.right} / ${r.qs.length}</div><p class="mut">${pct}% correct${LD ? (okp ? ` · ${LD.name} test passed ✓` : ` · pass mark is ${LD.pass}%`) : ''}</p></div>
+    return `<h1>${LD ? (r.ladder === 'refresh' ? '不错！' : okp ? '太棒了！' : '加油！') : pct >= 80 ? '太棒了！' : pct >= 50 ? '不错！' : '加油！'}</h1>
+    <div class="card" style="min-height:200px"><div class="q en">${r.right} / ${r.qs.length}</div><p class="mut">${pct}% correct${LD ? (r.ladder === 'refresh' ? ' · lesson refreshed ✓' : okp ? ` · ${LD.name} test passed ✓` : ` · pass mark is ${LD.pass}%`) : ''}</p></div>
     ${r.missed.length ? `<h3>To review</h3><div class="list">${r.missed.map(row).join('')}</div>
     <button class="btn pri wide" data-tact="retest" style="margin-top:14px">Retest the ${r.missed.length} I missed</button>` : ''}
     <button class="btn wide" data-tact="new" style="margin-top:10px">New test</button>`;
