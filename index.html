@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V57</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V58</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -60,7 +60,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.6}
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40}
-nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:600px}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:600px}
 nav button{font-size:11px!important;padding:0 2px}
 nav b{white-space:nowrap;letter-spacing:-.01em}
 nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mut);border-radius:12px}
@@ -72,11 +72,9 @@ nav button[hidden]{display:none}
 <nav aria-label="Main">
 <div id="navrow">
 <button data-go="home" aria-current="page"><span class="nc zh" aria-hidden="true">首</span><b>Home</b></button>
-<button data-go="course"><span class="nc zh" aria-hidden="true">学</span><b>HSK</b></button>
-<button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Practise</b></button>
+<button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Study</b></button>
 <button data-go="test"><span class="nc zh" aria-hidden="true">考</span><b>Test</b></button>
-<button data-go="translate"><span class="nc zh" aria-hidden="true">译</span><b>Translate</b></button>
-<button data-go="notes"><span class="nc zh" aria-hidden="true">笔</span><b>Notes</b></button>
+<button data-go="more"><span class="nc zh" aria-hidden="true">更多</span><b>More</b></button>
 </div>
 </nav>
 
@@ -518,6 +516,26 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background
 .lr .lz{font-weight:900;font-size:22px;color:var(--acc);line-height:1.15}.lr .lt{display:grid;font-size:14px;font-weight:600;line-height:1.25}.lr .lt small{color:var(--mut);font-weight:500}
 .lessonp{margin-bottom:6px}.ph b{flex:none;white-space:nowrap}
 .pair.one{grid-template-columns:1fr}.box.big{min-height:96px;padding:16px 18px;gap:6px}.box.big .zh{font-size:30px;letter-spacing:.04em}.box.big .bl{font-size:14px}
+
+/* D: medium minimal home */
+.hh2{display:flex;justify-content:space-between;align-items:center;padding:0 2px 10px}
+.hh2>.zh{font-weight:900;font-size:26px;color:var(--acc);-webkit-mask:var(--spk);mask:var(--spk)}
+.hr2{display:flex;align-items:center;gap:6px}
+.ico2{background:none;border:0;color:var(--acc);min-width:44px;min-height:44px;display:grid;place-items:center}
+.ico2 svg{width:22px;height:22px}
+.dn{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
+.wd2{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;text-align:center}
+.wd2 .wdz{padding:0 6px}
+.wd2 .wl{font-size:16px;color:var(--mut)}.wd2 .wl b{color:var(--acc)}
+.lrow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;background:none;border:0;border-bottom:1.5px solid var(--acc);color:var(--acc);font-size:14px;font-weight:700;padding:0;margin:0 0 6px}
+.scl{margin:6px 0 0;font-size:13px;color:var(--mut)}.scl b{color:var(--acc)}
+.rowh{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px}
+.rowh b{font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.lnk{background:none;border:0;color:var(--acc);font-size:13px;font-weight:700;min-height:44px;padding:0 2px}
+.cats.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mlist{display:flex;flex-direction:column;gap:10px}
+.mrow{min-height:68px;padding:8px 14px;width:100%}
+.mrow>.zh{font-size:32px}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -746,38 +764,46 @@ function wotd(words) {
 const CNUM = n => { const d = '零一二三四五六七八九'; return n <= 10 ? (n === 10 ? '十' : d[n]) : n < 20 ? '十' + d[n - 10] : d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : ''); };
 function viewHome() {
   const ws = live();
-  const news = SEEN == null ? [] : ws.filter(isNew);
-  const fresh = ws.filter(recent);
   const w = wotd(ws);
   const counts = {};
   ws.forEach(x => (counts[x.cat] = (counts[x.cat] || 0) + 1));
-  const known = ws.filter(x => MARKS[x.id] === 'k').length;
-  const st = streak(), q = reviewQueue(), due = q.due.length + q.news.length, done = todayCount();
-  const nu = COURSE ? (unitById(CUR_UNIT) && !unitDone(CUR_UNIT) ? unitById(CUR_UNIT) : COURSE.units.find(u => !u.soon && !unitDone(u.id))) : null;
-  const nw = news.length ? { n: news.length, act: 'seenews', t: 'From your teacher ›' } : fresh.length ? { n: fresh.length, act: 'fresh', t: 'From your lessons ›' } : null;
-  const hs = hskStats(), L = hs && hs.cur;
+  const st = streak();
   let note = '';
   if (state.err === 'setup') note = `<div class="panel"><strong>Almost there</strong><p class="sm mut">Add your Google Sheet web app link to config.js to load your words.</p></div>`;
   else if (state.err === 'nofetch') note = `<div class="panel"><strong>Couldn't load the words</strong><p class="sm mut">Check your internet connection (or VPN), then try again.</p><button class="btn" data-act="sync">${ICON.sync} Try again</button></div>`;
   const wl = w ? [...w.zh].length : 0;
+  const LL = lessonWords(), o = rscToday(), y = RSC[dayKey(Date.now() - DAY)];
+  const scoreLine = o ? `<p class="scl"><b>Today's score ${rscPct(o)}%</b> · ${o.right || 0} of ${rscN(o)} correct${y && rscN(y) ? ` · yesterday ${rscPct(y)}%` : ''}</p>` : '';
+  const top = ['你', '食', '数', '时'].map(c => CATS.find(x => x.c === c)).filter(Boolean);
   return `
-  <header class="hhead"><span class="zh">每日</span><span class="emb" aria-label="${st}-day streak"><b>${st}</b><small>DAY<br>STREAK</small></span><span class="zh">中文</span></header>
-  <div class="mast"><h1 class="zh">学中文</h1><span class="mlat">XUE ZHONG WEN</span>
-  <p class="sm mut">${ws.length} words and phrases${known ? ` · ${known} you know` : ''} <button class="btn ghost ico" data-act="sync" aria-label="Check for new words" title="Check for new words">${ICON.sync}</button></p></div>
+  <header class="hh2"><span class="zh">中文课</span><span class="hr2"><button class="ico2" data-go="search" aria-label="Search ${ws.length} words">${ICON.search}</button><span class="dn" aria-label="${st}-day streak">DAY ${st}</span></span></header>
   ${note}
-  <div class="pair one">
-    ${(() => { const LL = lessonWords(); return `<button class="box big" data-go="test"><span class="zh">复习 Lesson refresh</span><span class="bl">${LL ? 'Last lesson · ' + LL.ws.length + (LL.ws.length === 1 ? ' word' : ' words') + ' · read, listen, soft test ›' : 'Last lesson · read, listen, soft test ›'}</span></button>`; })()}
-  </div>
-  ${L ? `<button class="hline" data-go="hsk"><b>HSK ${L.lv}</b><span class="hskmeter"><i class="m" style="width:${Math.round(L.met / L.total * 100)}%"></i><i class="l" style="width:${Math.round(L.lrn / L.total * 100)}%"></i></span><span>${L.met} / ${L.total}</span></button>` : ''}
-  ${w ? `<section class="wd"><span class="side zh">今<br>日</span><div class="wdm">
-    <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 120 : wl === 2 ? 96 : wl === 3 ? 72 : wl <= 5 ? 48 : 34}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
-    <span class="pill"><b>${esc(w.py)}</b> ${esc(w.en)}</span>
-    <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></div><span class="side zh">一<br>词</span></section>` : ''}
-  <div style="margin:0 0 12px">${reviewCard()}</div>
-  ${scoreBox()}
-  <button class="fake" data-go="search">${ICON.search} Search ${ws.length} words</button>
-  <div class="cats">${CATS.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0}</small></span></button>`).join('')}</div>
-  <p class="sm mut" style="margin-top:18px">${LASTSYNC ? 'Updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''}</p>`;
+  ${w ? `<section class="wd2">
+    <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 104 : wl === 2 ? 88 : wl === 3 ? 68 : wl <= 5 ? 46 : 32}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
+    <span class="wl"><b>${esc(w.py)}</b> · ${esc(w.en)}</span>
+    <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></section>` : ''}
+  <div style="margin:0">${reviewCard()}</div>
+  <button class="lrow" data-go="test"><span>Last lesson refresh</span><span>${LL ? LL.ws.length + (LL.ws.length === 1 ? ' word' : ' words') + ' ›' : '›'}</span></button>
+  ${scoreLine}
+  <div class="rowh"><b>TOPICS</b><button class="lnk" data-go="topics">See all ${CATS.filter(c => counts[c.c]).length} ›</button></div>
+  <div class="cats c2">${top.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b></span></button>`).join('')}</div>
+  <p class="sm mut" style="margin-top:18px">${ws.length} words${LASTSYNC ? ' · updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''} <button class="btn ghost ico" data-act="sync" aria-label="Check for new words" title="Check for new words">${ICON.sync}</button></p>`;
+}
+function viewTopics() {
+  const counts = {};
+  live().forEach(x => (counts[x.cat] = (counts[x.cat] || 0) + 1));
+  return `<button class="back" data-go="home">${ICON.back} Home</button><h1>Topics</h1>
+  <div class="cats">${CATS.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0}</small></span></button>`).join('')}</div>`;
+}
+function viewMore() {
+  const hs = hskStats(), L = hs && hs.cur;
+  const row = (go, z, t, sub) => `<button class="cb mrow" data-go="${go}"><span class="zh">${z}</span><span class="cn"><b>${t}</b><small>${sub}</small></span></button>`;
+  return `<h1>More</h1>
+  <div class="mlist">
+  ${row('course', '学', 'HSK 1 course', L ? `${L.met} of ${L.total} words met` : '15 short units')}
+  ${row('translate', '译', 'Translate', 'English and Chinese')}
+  ${row('notes', '笔', 'Notes for Mandy', 'Send an idea or a problem')}
+  </div>`;
 }
 
 function viewCat() {
@@ -978,8 +1004,8 @@ function viewAdd() {
 
 function render() {
   const v = state.view;
-  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search') && b.dataset.go === 'home') || (v === 'hsk' && b.dataset.go === 'course') ? 'page' : 'false'));
-  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'notes' ? viewNotes() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
+  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search' || v === 'topics') && b.dataset.go === 'home') || (['hsk', 'course', 'translate', 'notes'].includes(v) && b.dataset.go === 'more') ? 'page' : 'false'));
+  V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'notes' ? viewNotes() : v === 'more' ? viewMore() : v === 'topics' ? viewTopics() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
 }
 function go(v, opts) {
   Object.assign(state, { view: v }, opts || {});
@@ -1065,7 +1091,7 @@ document.addEventListener('click', async e => {
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
     case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; }
-      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V57' }); lsSet('notesq', q);
+      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V58' }); lsSet('notesq', q);
       flushNotes().then(r => { toast(noteQueue().length ? 'Saved on this phone. It will send when you are back online.' : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
     case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
