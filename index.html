@@ -26,7 +26,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V59</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V60</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -788,6 +788,7 @@ function viewHome() {
     <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></section>` : ''}
   <div style="margin:0">${reviewCard()}</div>
   <button class="lrow" data-go="test"><span>Last lesson refresh</span><span>${LL ? LL.ws.length + (LL.ws.length === 1 ? ' word' : ' words') + ' ›' : '›'}</span></button>
+  <button class="lrow" data-go="translate"><span>Translate</span><span>English ⇄ 中文 ›</span></button>
   ${scoreLine}
   <div class="rowh"><b>TOPICS</b><button class="lnk" data-go="topics">See all ${CATS.filter(c => counts[c.c]).length} ›</button></div>
   <div class="cats c2">${top.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b></span></button>`).join('')}</div>
@@ -805,7 +806,6 @@ function viewMore() {
   return `<h1>More</h1>
   <div class="mlist">
   ${row('course', '学', 'HSK 1 course', L ? `${L.met} of ${L.total} words met` : '15 short units')}
-  ${row('translate', '译', 'Translate', 'English and Chinese')}
   ${row('notes', '笔', 'Notes for Mandy', 'Send an idea or a problem')}
   </div>`;
 }
@@ -1008,7 +1008,7 @@ function viewAdd() {
 
 function render() {
   const v = state.view;
-  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search' || v === 'topics') && b.dataset.go === 'home') || (['hsk', 'course', 'translate', 'notes'].includes(v) && b.dataset.go === 'more') ? 'page' : 'false'));
+  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search' || v === 'topics' || v === 'translate') && b.dataset.go === 'home') || (['hsk', 'course', 'notes'].includes(v) && b.dataset.go === 'more') ? 'page' : 'false'));
   V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'notes' ? viewNotes() : v === 'more' ? viewMore() : v === 'topics' ? viewTopics() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
 }
 function go(v, opts) {
@@ -1095,7 +1095,7 @@ document.addEventListener('click', async e => {
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
     case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; }
-      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V59' }); lsSet('notesq', q);
+      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V60' }); lsSet('notesq', q);
       flushNotes().then(r => { toast(noteQueue().length ? 'Saved on this phone. It will send when you are back online.' : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
     case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
