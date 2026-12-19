@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem("msb-look")!=="print")document.documentElement.classList.add("fun")}catch(e){document.documentElement.classList.add("fun")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mandarin lessons</title>
 <meta name="description" content="A pocket Mandarin word book: swatch categories, tone colours, search, flashcards and new words from your teacher.">
@@ -9,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="中文">
 <meta name="theme-color" content="#F7EAD9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
@@ -26,7 +27,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V61</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V62</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -541,6 +542,114 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background
 *,*::before,*::after{-webkit-mask:none!important;mask:none!important}
 #splash .band::before{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;mask-composite:exclude!important}
 .btn.pri,.revcard,.ttile.hero,.ttile.lv,.play,.mic,.bigmic,.grades .g2,.grades .g3,.btn.recording,nav{background:var(--fill)!important}
+
+/* ===== FUN LOOK (html.fun): frosted glass, five candy colours ===== */
+html.fun{--bg:#FFF8F0;--ink:#2E2B3F;--mut:#625E75;--line:rgba(46,43,63,.12);--card:rgba(255,255,255,.5);--acc:#2E2B3F;--accbg:rgba(185,166,242,.35);--paper:#2E2B3F;--t1:#2E2B3F;--t2:#2E2B3F;--t3:#2E2B3F;--t4:#2E2B3F;--t5:#625E75;--peach:255,159,138;--mint:127,214,181;--lilac:185,166,242;--butter:255,217,138;--sky:140,200,245;--deep:#5B3FA6;--glass:rgba(255,255,255,.5);--gb:1px solid rgba(255,255,255,.9);--gs:0 6px 20px rgba(91,63,166,.08)}
+html.fun{background:#FFF8F0!important}html.fun body{background:transparent!important;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+html.fun body::before{content:"";position:fixed;inset:0;z-index:-1;border:0;pointer-events:none;background:radial-gradient(circle at 8% 6%,rgba(255,196,181,.7) 0,rgba(255,196,181,0) 42%),radial-gradient(circle at 98% 20%,rgba(203,187,248,.7) 0,rgba(203,187,248,0) 46%),radial-gradient(circle at 92% 68%,rgba(166,232,206,.7) 0,rgba(166,232,206,0) 46%),radial-gradient(circle at 4% 86%,rgba(255,227,160,.7) 0,rgba(255,227,160,0) 46%),radial-gradient(circle at 50% 40%,rgba(191,224,248,.7) 0,rgba(191,224,248,0) 34%),#FFF8F0}
+html.fun body::after{display:none}
+html.fun .zh,html.fun .wdz,html.fun .card .q,html.fun .wotd .big,html.fun .band .big,html.fun .sw .top,html.fun .sit .sc,html.fun .unit .un,html.fun .ttile .tchar,html.fun .step .sc,html.fun .wcard .wz,html.fun .repzh,html.fun .lr .lz,html.fun .box .zh,html.fun .cb>.zh,html.fun .oval .zh,html.fun .score .zh,html.fun .score .sp,html.fun .card .chip,html.fun .emb b{font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",ui-rounded,sans-serif!important;font-weight:500!important;color:var(--ink)}
+html.fun h1{font-family:ui-rounded,"SF Pro Rounded",Nunito,-apple-system,sans-serif;font-weight:600;color:var(--ink);letter-spacing:-.01em;font-size:28px}
+html.fun h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:0;padding-bottom:2px}
+html.fun h3{color:var(--mut);letter-spacing:.04em;font-weight:600}
+html.fun main{padding-left:20px;padding-right:20px;padding-top:calc(max(16px,env(safe-area-inset-top)) + 12px)}
+html.fun :focus-visible{outline-color:var(--deep)}
+/* glass surfaces */
+html.fun .card,html.fun .panel,html.fun .trc,html.fun .ttile,html.fun .deck,html.fun .unit,html.fun .step,html.fun .wcard,html.fun .bub,html.fun .hsklv,html.fun .switch,html.fun details.tips,html.fun .prev,html.fun .gcard,html.fun .row,html.fun .score,html.fun .prog,html.fun .sw,html.fun .sit,html.fun .band,html.fun .news{background-color:var(--glass)!important;border:var(--gb)!important;border-radius:20px!important;box-shadow:var(--gs)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)!important}
+html.fun .ttile .tchar,html.fun .step .sc,html.fun .unit .un{box-shadow:none!important;border:var(--gb);border-radius:14px!important;background:rgba(var(--lilac),.5)!important;color:var(--ink)!important}
+html.fun .ttile.lv .tchar,html.fun .ttile.hero .tchar{box-shadow:none!important;color:var(--ink)!important}
+html.fun .step.done .sc{background:rgba(var(--mint),.65)!important}
+html.fun .mlist{margin-top:14px}
+html.fun .sit *,html.fun .band *,html.fun .sw *{color:var(--ink)!important}
+html.fun .deck[aria-pressed=true],html.fun .hsklv.on{background-color:rgba(var(--lilac),.45)!important;box-shadow:var(--gs),inset 0 0 0 2px rgba(91,63,166,.45)!important}
+html.fun .bub.b{background-color:rgba(var(--sky),.4)!important}
+html.fun .seg{border-radius:17px!important;background-color:rgba(46,43,63,.07)!important;box-shadow:none!important;padding:3px}
+html.fun .seg button{border-radius:14px;color:var(--mut);font-weight:600}
+html.fun .seg button[aria-pressed=true]{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 4px rgba(46,43,63,.1)}
+/* buttons: frosted */
+html.fun .btn{border-radius:18px;border:var(--gb);background:rgba(255,255,255,.55);color:var(--ink);font-weight:600;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.fun .btn.pri{background:rgba(var(--peach),.55)!important;border:var(--gb);color:var(--ink)}
+html.fun .btn.ghost,html.fun .btn.ico,html.fun .btn.lis{background:transparent!important;border:0;box-shadow:none;color:var(--deep)}
+html.fun .btn.recording,html.fun .mic.on,html.fun .bigmic.on{background:rgba(var(--peach),.5)!important;border:2px dashed rgba(46,43,63,.5);color:var(--ink)}
+html.fun .play,html.fun .mic,html.fun .bigmic{background:rgba(var(--lilac),.55)!important;color:var(--ink);border:var(--gb)}
+html.fun .micbtn{border-radius:14px;background:var(--glass);box-shadow:var(--gs);color:var(--ink)}
+html.fun .micbtn.on{background:rgba(var(--peach),.6);color:var(--ink)}
+html.fun input[type=text],html.fun input[type=password],html.fun input[type=search],html.fun select,html.fun textarea,html.fun .fake{border-radius:16px;border:var(--gb);background:rgba(255,255,255,.6)!important;color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.fun input[type=checkbox]{border:2px solid rgba(46,43,63,.4);border-radius:8px}
+html.fun input[type=checkbox]:checked::after{background:var(--deep);border-radius:3px}
+html.fun .back,html.fun .lnk,html.fun .hskrow .more,html.fun .ttile small,html.fun .lvl,html.fun .unit em{color:var(--deep)}
+html.fun .toast{border-radius:16px;background:rgba(46,43,63,.92);color:#fff}
+html.fun .sheet{background:rgba(255,248,240,.92)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:26px 26px 0 0;border-top:var(--gb)}
+html.fun .grab{background:rgba(46,43,63,.25);border-radius:3px}
+html.fun .chip,html.fun .card .chip{border-radius:12px;background:rgba(255,255,255,.65)!important;box-shadow:none;color:var(--ink)!important}
+/* progress */
+html.fun .bar,html.fun .hskmeter,html.fun .pbar{border-radius:6px;background:rgba(46,43,63,.1);box-shadow:none;border:0;height:8px}
+html.fun .bar i,html.fun .hskmeter i,html.fun .pbar i{border-radius:6px}
+html.fun .bar i,html.fun .hskmeter .l,html.fun .pbar i{background:rgb(var(--mint))}
+html.fun .hskmeter .m{background:rgba(var(--mint),.45)}
+html.fun .pr .tk{border:2px solid rgba(46,43,63,.35);border-radius:7px}html.fun .pr.done .tk,html.fun .pr .tk.ok{background:rgb(var(--mint));color:var(--ink)}
+html.fun .prog{padding:12px 14px}
+/* answers */
+html.fun .opt{border-radius:16px;background:var(--glass)!important;border:var(--gb);box-shadow:var(--gs);color:var(--ink)}
+html.fun .opt.right{background:rgba(var(--mint),.55)!important;border:2px solid rgba(40,120,90,.55);color:var(--ink)}
+html.fun .opt.wrong{background:rgba(var(--peach),.45)!important;border:2px solid rgba(190,80,60,.4);color:var(--ink);text-decoration:none;opacity:1}
+html.fun .tile{border-radius:14px;background:rgba(255,255,255,.7)!important;border:var(--gb);box-shadow:0 2px 6px rgba(91,63,166,.1);color:var(--ink)}
+html.fun .tile.on{background-color:rgba(var(--lilac),.5)!important}
+html.fun .slot{border-radius:14px;border-color:rgba(46,43,63,.3)}
+/* review grades: peach / butter / mint */
+html.fun .grades .btn{border-radius:18px;border:var(--gb);color:var(--ink)}
+html.fun .grades .g0{background:rgba(var(--peach),.55)!important}
+html.fun .grades .g1{background:rgba(var(--butter),.6)!important}
+html.fun .grades .g2{background:rgba(var(--butter),.6)!important}
+html.fun .grades .g3{background:rgba(var(--mint),.6)!important}
+html.fun .orb{box-shadow:var(--gs);border:var(--gb);background:rgba(var(--lilac),.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .card[data-act=flip],html.fun .card[data-rev=flip]{background-color:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.fun .orb .q{color:var(--ink)}
+html.fun .card .py.big{border:var(--gb);background:rgba(255,255,255,.6);color:var(--ink);font-weight:600}
+html.fun .card .an.big,html.fun .oval .ol{color:var(--ink);font-weight:600}
+/* home */
+html.fun .hh2>.zh{font-size:28px;color:var(--ink)}
+html.fun .dn{color:var(--mut);letter-spacing:.08em;font-weight:600}
+html.fun .ico2{background:var(--glass);border:var(--gb);border-radius:50%;color:var(--ink);min-width:44px}
+html.fun .revcard,html.fun .revcard.done{background:rgba(var(--peach),.45)!important;border:var(--gb);border-radius:24px!important;box-shadow:var(--gs);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .revcard.done{background:rgba(var(--mint),.45)!important}
+html.fun .revcard *{color:var(--ink)}
+html.fun .revcard .go{background:rgba(255,255,255,.7);color:var(--ink);border-radius:16px;font-weight:600;border:var(--gb)}
+html.fun .wd2{background:rgba(var(--mint),.42);border:var(--gb);border-radius:24px;box-shadow:var(--gs);padding:14px 12px 8px;margin:12px 0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .wd2 .wl{color:var(--mut)}html.fun .wd2 .wl b{color:var(--ink)}
+html.fun .lrow{border:var(--gb);border-radius:20px;box-shadow:var(--gs);color:var(--ink);padding:0 18px;font-weight:600;font-size:15px;margin:0 0 10px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .lrow[data-go=test]{background:rgba(var(--butter),.5)}
+html.fun .lrow[data-go=translate]{background:rgba(var(--sky),.5)}
+html.fun .scl{color:var(--mut)}html.fun .scl b{color:var(--ink)}
+html.fun .rowh b{color:var(--mut);font-weight:600;letter-spacing:.08em}
+html.fun .cb{border:var(--gb);border-radius:20px;background:rgba(255,255,255,.5);box-shadow:var(--gs);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .cb:nth-child(5n+1){background:rgba(var(--peach),.45)}
+html.fun .cb:nth-child(5n+2){background:rgba(var(--butter),.5)}
+html.fun .cb:nth-child(5n+3){background:rgba(var(--sky),.5)}
+html.fun .cb:nth-child(5n+4){background:rgba(var(--lilac),.5)}
+html.fun .cb:nth-child(5n){background:rgba(var(--mint),.5)}
+html.fun .cb>.zh{font-size:32px}
+html.fun .cn b{font-weight:600;font-size:14px}
+html.fun .mlist .cb{background:rgba(255,255,255,.55)}
+html.fun .pill{border:var(--gb);background:rgba(255,255,255,.6)}html.fun .pill b{color:var(--ink)}
+/* menu */
+html.fun nav{left:0!important;right:0!important;bottom:0!important;padding:6px 8px calc(8px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.55)!important;box-shadow:0 -6px 24px rgba(91,63,166,.08)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border-top:var(--gb)!important;border-radius:26px 26px 0 0}
+html.fun nav button{color:var(--mut);border-radius:20px;border:1px solid transparent;margin:0 3px;gap:0}
+html.fun nav button .nc{font-family:"Noto Sans SC","PingFang SC",sans-serif!important;font-weight:500!important;font-size:22px;border-bottom:0!important;padding-bottom:0}
+html.fun nav button b{font-size:12px;font-weight:600;letter-spacing:0}
+html.fun nav button[aria-current=page]{color:var(--ink);border:var(--gb)}
+html.fun nav button[data-go=home][aria-current=page]{background:rgba(var(--peach),.55)}
+html.fun nav button[data-go=practice][aria-current=page]{background:rgba(var(--mint),.55)}
+html.fun nav button[data-go=test][aria-current=page]{background:rgba(var(--butter),.65)}
+html.fun nav button[data-go=more][aria-current=page]{background:rgba(var(--lilac),.55)}
+html.fun .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+/* opening page */
+html.fun #splash{background:radial-gradient(circle at 8% 6%,rgba(255,196,181,.7) 0,rgba(255,196,181,0) 42%),radial-gradient(circle at 98% 20%,rgba(203,187,248,.7) 0,rgba(203,187,248,0) 46%),radial-gradient(circle at 92% 68%,rgba(166,232,206,.7) 0,rgba(166,232,206,0) 46%),radial-gradient(circle at 4% 86%,rgba(255,227,160,.7) 0,rgba(255,227,160,0) 46%),#FFF8F0}
+html.fun #splash .orn{display:none}
+html.fun #splash .cap{color:var(--ink);font-weight:600}
+html.fun #splash small{color:var(--mut)!important}
+html.fun #splash button{border:var(--gb);background:rgba(var(--peach),.55)!important;color:var(--ink);border-radius:20px;font-weight:600;letter-spacing:.12em;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.fun #splash button .zh{color:var(--ink)}
 </style>
 <script id="meta" type="application/json">{"cats": [{"c": "音", "py": "yīn", "name": "Sounds & tones", "full": "Sounds & tones"}, {"c": "你", "py": "nǐ", "name": "Greetings", "full": "Greetings & polite phrases"}, {"c": "我", "py": "wǒ", "name": "About me", "full": "Introducing yourself"}, {"c": "人", "py": "rén", "name": "People & pets", "full": "People, family & pets"}, {"c": "工", "py": "gōng", "name": "Work & places", "full": "Work, school & places"}, {"c": "数", "py": "shù", "name": "Numbers & money", "full": "Numbers & money"}, {"c": "时", "py": "shí", "name": "Time & dates", "full": "Time, dates & age"}, {"c": "食", "py": "shí", "name": "Food & drink", "full": "Food & drink"}, {"c": "色", "py": "sè", "name": "Colours & things", "full": "Colours, clothes & everyday things"}, {"c": "地", "py": "dì", "name": "Where things are", "full": "Where things are"}, {"c": "天", "py": "tiān", "name": "Weather & travel", "full": "Weather, travel & hobbies"}, {"c": "问", "py": "wèn", "name": "Questions", "full": "Question words"}, {"c": "法", "py": "fǎ", "name": "Grammar", "full": "Grammar patterns"}, {"c": "量", "py": "liàng", "name": "Measure words", "full": "Measure words"}, {"c": "文", "py": "wén", "name": "Class & culture", "full": "Classroom phrases & culture notes"}], "notes": {"音": ["Mandarin has four tones plus a light neutral tone, and the tone changes the meaning.", "第几声？(dì jǐ shēng?) = Which tone?", "一 yī becomes yí before a 4th tone (一个 yí ge, 一件 yí jiàn) and yì before other tones (一百 yìbǎi, 一点 yìdiǎn, 一本 yì běn). It stays yī when counting or at the end of a word (第一 dì yī, 十一 shíyī).", "不 bù becomes bú before a 4th tone: 不是 bú shì, 不谢 bú xiè, 不客气 bú kèqi.", "Two 3rd tones in a row: the first one is said as a 2nd tone. 你好 nǐ hǎo sounds like ní hǎo.", "z vs zh: 昨天 is zuótiān (z), not zhuó."], "你": ["The everyday openers, thank-yous and goodbyes, plus which greeting fits which time of day. 打招呼 dǎ zhāohu = to say hello, greet someone.", "早上好 vs 早安: 早上好, 中午好 and 晚上好 cover a whole period of the day. They're neutral and polite, so they suit anyone at school, work or meeting people. 早安, 午安 and 晚安 mark one moment (waking, napping, going to sleep). They sound warm and personal, so use them with family, partners and close friends, often by message."], "我": ["Your name, where you're from and what languages you speak. Add 人 to a country for its people, 语 for its language and 菜 for its food.", "我会说一点（点）中文。 wǒ huì shuō yìdiǎn(diǎn) Zhōngwén — I can speak a little (bit of) Chinese.", "ABC = American-born Chinese."], "人": ["Pronouns, family members, animals, the zodiac and a few body words.", "Add 的 de for \"my, your\": 我的 my, 你的 your, 他的 his, 她的 her, 我们的 our, 他们的 their. With close family you can drop it: 我妈妈 = 我的妈妈."], "工": ["Jobs, where people work or study, and how to ask about someone's job."], "数": ["Build every number from 0–10 plus five place words, then use 多少钱 to ask a price.", "Chinese groups big numbers in blocks of 万 (10,000), not thousands. Read from the biggest place down: 亿 → 万 → 千 → 百 → 十 → 个.", "Spoken shortcut: 一万五 = 15,000 (the 千 is understood).", "Counting things with a measure word, use 两 liǎng: 两个书包, 两本书, 两只狗, 两个小时.", "At the front of 百 / 千 / 万, 两 is usual: 两百 (200), 两千 (2,000), 222 = 两百二十二, 2,222 = 两千两百二十二.", "In 12, 20, 22 and when reading digits, use 二 èr: 十二, 二十, 二十二, 二零二六年.", "Money: ¥2 = 两块 / 两元.", "Phone numbers are read digit by digit, and 1 becomes yāo so it can't be mixed up with 7 (qī): 137 = yāo sān qī.", "¥18.4 = 十八块四; ¥13.35 = 十三块三毛五 (毛 máo = 10 cents).", "三块钱 = 三块 = 三元 = ¥3."], "时": ["Times and dates go from biggest to smallest: year → month → day → weekday → part of day → hour → minute.", "饭 fàn is everyday; 餐 cān is a little more formal. 吃早饭 = eat breakfast.", "Years are read digit by digit: 2026 = 二零二六年; 2000 = 二零零零年 or 两千年.", "The day is 号 hào when speaking (日 rì in writing).", "岁 suì = years old. 了 at the end adds \"now\": 我妹妹六岁了 — my little sister is six now.", "你多少岁？ also works, because 多少 asks about bigger numbers."], "食": ["吃 chī = eat, 喝 hē = drink. Animal + 肉 gives its meat, + 蛋 its egg, + 奶 its milk.", "Steak: 几分熟？ jǐ fēn shú? = how would you like it cooked? 一分熟 rare · 三分熟 medium rare · 五分熟 medium · 七分熟 medium well · 全熟 quán shú well done."], "色": ["Colour + 色 is the colour word. Put 的 after it before a noun, or drop 色的 for short: 红色的苹果 = 红苹果.", "黑色的笔 = 黑笔 black pen · 红笔 red pen · 蓝笔 blue pen.", "这是谁的笔？这是 Jojo 的笔。 — Whose pen is this? It's Jojo's.", "这是瓶子 = this is a bottle · 这个瓶子 = this bottle."], "地": ["在 zài says where something is. 去 qù says where you're going.", "向前看 xiàng qián kàn — look ahead. It's a pun on 向钱看, \"look to money\", which sounds the same."], "天": ["Temperatures are in °C and use 度 dù: 二十三度 = 23°C."], "问": ["The question word sits exactly where the answer goes, so the word order doesn't change: 你叫什么？→ 我叫 Jojo。"], "法": ["Every pattern from your lessons, grouped by what it lets you say. Chinese words don't change form, so word order does most of the work."], "量": ["To count anything, put a measure word (量词 liàngcí) between the number and the noun: 一本书, 两只狗. When unsure, 个 is the safe default.", "只 (animals) and 支 (pens) are both said zhī but written differently."], "文": ["What Mandy says in class, plus the sayings, puns and bits of China life that came up along the way."]}}</script>
 <script src="config.js"></script>
@@ -808,6 +917,7 @@ function viewMore() {
   <div class="mlist">
   ${row('course', '学', 'HSK 1 course', L ? `${L.met} of ${L.total} words met` : '15 short units')}
   ${row('notes', '笔', 'Notes for Mandy', 'Send an idea or a problem')}
+  <button class="cb mrow" data-act="look"><span class="zh">样</span><span class="cn"><b>Look</b><small>${document.documentElement.classList.contains('fun') ? 'Fun. Tap for the printed look' : 'Printed. Tap for the fun look'}</small></span></button>
   </div>`;
 }
 
@@ -1095,8 +1205,9 @@ document.addEventListener('click', async e => {
   const p = state.prac;
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
+    case 'look': { const f = document.documentElement.classList.toggle('fun'); try { localStorage.setItem('msb-look', f ? 'fun' : 'print'); } catch (e) {} const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = f ? '#FFF8F0' : '#F7EAD9'; render(); break; }
     case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; }
-      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V61' }); lsSet('notesq', q);
+      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V62' }); lsSet('notesq', q);
       flushNotes().then(r => { toast(noteQueue().length ? 'Saved on this phone. It will send when you are back online.' : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
     case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
