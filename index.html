@@ -27,7 +27,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V65</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V66</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -794,14 +794,24 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 
 let lastUtter = null;
 let AUDIO_IX = {};
-fetch('audio/index.json').then(r => r.json()).then(j => { AUDIO_IX = j || {}; }).catch(() => {});
+// In the iPhone app the files are built in, so clips recorded after the build are played from the live site.
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const LIVE = 'https://jojo593.github.io/mandarin/';
+let LOCAL_CLIPS = null;
+fetch('audio/index.json').then(r => r.json()).then(j => {
+  AUDIO_IX = j || {};
+  if (NATIVE) {
+    LOCAL_CLIPS = new Set(Object.values(AUDIO_IX).flat());
+    fetch(LIVE + 'audio/index.json', { cache: 'no-store' }).then(r => r.json()).then(k => { if (k) AUDIO_IX = Object.assign({}, AUDIO_IX, k); }).catch(() => {});
+  }
+}).catch(() => {});
 const player = new Audio();
 player.preload = 'auto';
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
 const spoken = zh => String(zh).replace(/\s*\/\s*/g, '，').replace(/[a-zA-Z…]+/g, '').trim();
 let queue = [];
 function playClip(file) {
-  player.src = 'audio/' + file + '.mp3';
+  player.src = (NATIVE && LOCAL_CLIPS && !LOCAL_CLIPS.has(file) ? LIVE : '') + 'audio/' + file + '.mp3';
   return player.play();
 }
 player.addEventListener('ended', () => { const n = queue.shift(); if (n) playClip(n).catch(() => (queue = [])); });
@@ -918,6 +928,8 @@ function viewMore() {
   <div class="mlist">
   ${row('course', '学', 'HSK 1 course', L ? `${L.met} of ${L.total} words met` : '15 short units')}
   ${row('notes', '笔', 'Notes for Mandy', 'Send an idea or a problem')}
+  <button class="cb mrow" data-act="moveout"><span class="zh">搬</span><span class="cn"><b>Copy my progress</b><small>To move reviews and course progress to another app or phone</small></span></button>
+  <button class="cb mrow" data-act="movein"><span class="zh">入</span><span class="cn"><b>Paste progress</b><small>Bring in progress copied from your other app</small></span></button>
   <button class="cb mrow" data-act="look"><span class="zh">样</span><span class="cn"><b>Look</b><small>${document.documentElement.classList.contains('fun') ? 'Fun. Tap for the printed look' : 'Printed. Tap for the fun look'}</small></span></button>
   </div>`;
 }
@@ -1206,9 +1218,27 @@ document.addEventListener('click', async e => {
   const p = state.prac;
   switch (d.act) {
     case 'copyprog': { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied. Paste it to Mandy.'), () => toast('Could not copy on this browser')); break; }
+    case 'moveout': {
+      const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('msb')) o[k] = localStorage.getItem(k); }
+      const code = 'MSB1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => toast('Progress copied. In the other app: More, then Paste progress.'), () => { prompt('Copy all of this text:', code); });
+      break;
+    }
+    case 'movein': {
+      const use = txt => {
+        txt = String(txt || '').trim();
+        let o = null; try { if (txt.startsWith('MSB1:')) o = JSON.parse(decodeURIComponent(escape(atob(txt.slice(5))))); } catch (e) {}
+        if (!o || typeof o !== 'object') { toast('That isn\u2019t a progress code. Copy it again in the other app.'); return; }
+        if (!confirm('Replace the progress in this app with the copied progress?')) return;
+        Object.keys(o).forEach(k => { if (k.startsWith('msb')) try { localStorage.setItem(k, o[k]); } catch (e) {} });
+        location.reload();
+      };
+      (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject()).then(use, () => { const t = prompt('Paste the progress code here:'); if (t) use(t); });
+      break;
+    }
     case 'look': { const f = document.documentElement.classList.toggle('fun'); try { localStorage.setItem('msb-look', f ? 'fun' : 'print'); } catch (e) {} const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = f ? '#FFF8F0' : '#F7EAD9'; render(); break; }
     case 'sendnote': { const tx = ($('#ntext') || {}).value || '', nm = (($('#nname') || {}).value || '').trim(); if (!tx.trim()) { toast('Write a note first'); break; }
-      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V65' }); lsSet('notesq', q);
+      lsSet('notename', nm); const q = noteQueue(); q.push({ name: nm, type: NOTE.type, text: tx.trim().slice(0, 4000), at: new Date().toISOString(), v: 'V66' }); lsSet('notesq', q);
       flushNotes().then(r => { toast(noteQueue().length ? 'Saved on this phone. It will send when you are back online.' : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
     case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;

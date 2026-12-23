@@ -1,0 +1,124 @@
+name: Build iPhone app
+
+# Builds an unsigned iPhone app (Mandarin.ipa) on GitHub's Mac servers and publishes it as a Release.
+# SideStore signs it with a free Apple ID when it's installed. See ios-app/README.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ios-app]
+    paths:
+      - 'index.html'
+      - 'config.js'
+      - 'course.json'
+      - 'hsk.json'
+      - 'manifest.json'
+      - '*.jpg'
+      - '*.png'
+      - '*.svg'
+      - 'ios-app/**'
+      - '.github/workflows/iphone.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iphone
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Collect the app files
+        run: |
+          mkdir -p ios-app/www
+          cp index.html config.js manifest.json hsk.json course.json *.jpg *.png *.svg ios-app/www/
+          cp -R audio ios-app/www/audio
+
+      - name: Make the Xcode project
+        working-directory: ios-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Name, icon, version and permissions
+        run: |
+          N=${{ github.run_number }}
+          P=ios-app/ios/App/App/Info.plist
+          B=/usr/libexec/PlistBuddy
+          $B -c "Set :CFBundleDisplayName 中文" "$P" || $B -c "Add :CFBundleDisplayName string 中文" "$P"
+          $B -c "Set :CFBundleShortVersionString 1.$N" "$P"
+          $B -c "Set :CFBundleVersion $N" "$P"
+          $B -c "Add :NSMicrophoneUsageDescription string 'The app listens when you practise speaking and when you use the mic in Translate.'" "$P"
+          $B -c "Add :NSSpeechRecognitionUsageDescription string 'Your speech is turned into text to check your Mandarin.'" "$P"
+          ICONS=ios-app/ios/App/App/Assets.xcassets/AppIcon.appiconset
+          ls "$ICONS"
+          for f in "$ICONS"/*.png; do cp ios-app/icon-1024.png "$f"; done
+
+      - name: Build
+        working-directory: ios-app/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then SRC="-workspace App.xcworkspace"; else SRC="-project App.xcodeproj"; fi
+          xcodebuild $SRC -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+          test -d build/Build/Products/Release-iphoneos/App.app
+
+      - name: Package Mandarin.ipa and the SideStore source
+        run: |
+          N=${{ github.run_number }}
+          mkdir -p out/Payload
+          cp -R ios-app/ios/App/build/Build/Products/Release-iphoneos/App.app out/Payload/
+          (cd out && zip -qry Mandarin.ipa Payload)
+          cp ios-app/icon-1024.png out/icon.png
+          SIZE=$(stat -f%z out/Mandarin.ipa)
+          DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          URL="https://github.com/${{ github.repository }}/releases/download/iphone-$N/Mandarin.ipa"
+          cat > out/source.json <<EOF
+          {
+            "name": "Jojo's apps",
+            "identifier": "io.github.jojo593.source",
+            "apps": [{
+              "name": "中文 Mandarin",
+              "bundleIdentifier": "io.github.jojo593.mandarin",
+              "developerName": "Jojo",
+              "subtitle": "Mandarin lessons",
+              "localizedDescription": "Jojo's Mandarin word book, practice and HSK course.",
+              "iconURL": "https://github.com/${{ github.repository }}/releases/download/iphone-$N/icon.png",
+              "tintColor": "A33A36",
+              "version": "1.$N",
+              "versionDate": "$DATE",
+              "downloadURL": "$URL",
+              "size": $SIZE,
+              "versions": [{
+                "version": "1.$N",
+                "buildVersion": "$N",
+                "date": "$DATE",
+                "downloadURL": "$URL",
+                "size": $SIZE,
+                "minOSVersion": "14.0"
+              }]
+            }],
+            "news": []
+          }
+          EOF
+          python3 -m json.tool out/source.json > /dev/null
+          ls -la out
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=${{ github.run_number }}
+          gh release create "iphone-$N" out/Mandarin.ipa out/source.json out/icon.png \
+            --target "${{ github.sha }}" --title "iPhone app 1.$N" \
+            --notes "Built from ${{ github.ref_name }} at ${GITHUB_SHA::7}. Install or update it in SideStore."

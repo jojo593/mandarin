@@ -1,0 +1,10 @@
+{
+  "name": "mandarin-iphone",
+  "private": true,
+  "description": "iPhone shell for the Mandarin lessons app. Built on GitHub's Mac servers by .github/workflows/iphone.yml.",
+  "dependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

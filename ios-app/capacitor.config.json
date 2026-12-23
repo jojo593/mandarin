@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.jojo593.mandarin",
+  "appName": "Mandarin",
+  "webDir": "www",
+  "backgroundColor": "#F7EAD9",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F7EAD9"
+  }
+}
