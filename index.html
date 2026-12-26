@@ -27,7 +27,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V65</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
+<div id="splash" hidden><div class="orn" aria-hidden="true"><i class="band"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div><div class="cov"><img src="cover-title.png" alt="JoJo's 中文课, 来自曼迪老师: JoJo's Chinese lessons, from teacher Mandy"><p class="cap"><span>JoJo&#39;s Chinese lessons</span><b class="dot"> · </b><span>taught by Mandy</span></p><small style="opacity:.55;font-size:10px;letter-spacing:.2em;color:var(--acc)">V67</small><button type="button" id="splgo"><span class="zh">开始</span>BEGIN ›</button></div></div>
 <script>
 (function(){var s=document.getElementById('splash');var k='msb:splash';var seen=false;seen=false;
 if(seen)return;s.hidden=false;
@@ -73,9 +73,9 @@ nav button[hidden]{display:none}
 <nav aria-label="Main">
 <div id="navrow">
 <button data-go="home" aria-current="page"><span class="nc zh" aria-hidden="true">首</span><b>Home</b></button>
-<button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Study</b></button>
+<button data-go="practice"><span class="nc zh" aria-hidden="true">练</span><b>Practise</b></button>
 <button data-go="test"><span class="nc zh" aria-hidden="true">考</span><b>Test</b></button>
-<button data-go="more"><span class="nc zh" aria-hidden="true">更多</span><b>More</b></button>
+<button data-go="course"><span class="nc zh" aria-hidden="true">学</span><b>Course</b></button>
 </div>
 </nav>
 
@@ -646,6 +646,61 @@ html.fun .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 /* opening page */
 html.fun #splash{background:radial-gradient(circle at 8% 6%,rgba(255,196,181,.56) 0,rgba(255,196,181,0) 42%),radial-gradient(circle at 98% 20%,rgba(203,187,248,.56) 0,rgba(203,187,248,0) 46%),radial-gradient(circle at 92% 68%,rgba(166,232,206,.56) 0,rgba(166,232,206,0) 46%),radial-gradient(circle at 4% 86%,rgba(255,227,160,.56) 0,rgba(255,227,160,0) 46%),#FFF8F0}
 html.fun #splash .orn{display:none}
+/* ===== V67: audit fixes (both looks unless html.fun) ===== */
+.p1{color:#C8231A}.p2{color:#9A5208}.p3{color:#2F7A3A}.p4{color:#2C5A9B}.p5{color:#6F6A80}
+body.sess nav{display:none!important}
+.rwrap{position:relative}.rwrap .row{padding-right:60px}
+.rsay{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:0;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
+.rsay svg,.say48 svg{width:20px;height:20px}
+.revcard.r2{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:20px}
+.revcard.r2 .rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.revcard.r2 .rtop .zh{font-size:15px;opacity:1}
+.revcard.r2 b{font-size:26px;line-height:1.15}
+.revcard.r2>span{font-size:16px}
+.revcard .stk{font-size:14px;font-weight:700;border-radius:999px;padding:6px 12px;background:var(--paper);color:var(--acc);white-space:nowrap;opacity:1}
+.revcard .rgo{margin-top:10px;min-height:54px;border:0;border-radius:18px;font:inherit;font-size:18px;font-weight:800;background:var(--paper);color:var(--acc)}
+.hcard,.wd3{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:20px;padding:14px 16px;margin:0 0 10px;background:var(--card);color:var(--ink);font:inherit}
+.hcard .hi{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hcard .ht{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hcard b{font-size:16px;font-weight:800}
+.hcard .ht span,.hcard .ht2 span{font-size:15px;color:var(--mut)}
+.hcard .ha{font-size:20px;font-weight:800}
+.hskc{flex-direction:column;align-items:stretch;gap:10px}
+.hskc .ht2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.wd3 .wt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.wd3 small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.wd3 .wdz{font-size:26px;text-align:left;background:none;border:0;padding:0;color:inherit;line-height:1.3}
+.wd3 .wp{font-size:16px;font-weight:700}
+.wd3 .we{font-size:15px;color:var(--mut)}
+.say48{width:48px;height:48px;border-radius:24px;border:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accbg);color:var(--acc);padding:0}
+.hr2{display:flex;gap:8px;align-items:center}
+.ico2.zh{font-size:19px}
+.sgo{color:var(--deep,var(--acc))}
+.seeprog{display:block;width:100%;min-height:48px;margin-top:8px;font-size:16px;font-weight:800;text-align:center}
+.tests.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tests.g2 .ttile{flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:14px}
+.tests.g2 .ttext span{font-size:13px}
+.orb .q{word-break:keep-all}
+.row .py{font-size:16px;font-weight:600}
+.row .en{font-size:16px}
+.btn.ico{min-width:44px;min-height:44px}
+html.fun .revcard .stk{background:rgba(255,255,255,.7);color:var(--ink)}
+html.fun .revcard .rgo{background:#2E2B3F;color:#FFF8F0!important}
+html.fun .revcard.r2{background:rgba(var(--peach),.55)!important}
+html.fun .revcard.r2.done{background:rgba(var(--mint),.5)!important}
+html.fun .hcard,html.fun .wd3{border:var(--gb);box-shadow:var(--gs);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.fun .llr{background:rgba(var(--butter),.55)}
+html.fun .rsay,html.fun .say48{background:rgba(var(--lilac),.5);color:var(--deep)}
+html.fun .orb,html.fun .orb.wide{width:100%;aspect-ratio:auto;min-height:170px;border-radius:28px;background:rgba(255,255,255,.66);padding:28px 18px;box-sizing:border-box}
+html.fun .orb .q{line-height:1.2;text-align:center}
+html.fun .orb .q.s1{font-size:88px}html.fun .orb .q.s2{font-size:64px}html.fun .orb .q.s3{font-size:40px}html.fun .orb .q.s4{font-size:32px}
+html.fun .cn b{font-size:15px}html.fun .cn small{font-size:13px;color:var(--mut)}
+html.fun .rowh b{font-size:18px;letter-spacing:0;color:var(--ink);font-weight:700}
+html.fun h2{font-size:13px}
+html.fun nav button b{font-size:13px}
+html.fun nav button[data-go=course][aria-current=page]{background:rgba(var(--lilac),.55)}
+html.fun .tests.g2 .ttile .tchar{width:44px;height:44px;font-size:24px}
+@media (min-width:720px){html.fun nav{left:calc(50% - 330px)!important;right:calc(50% - 330px)!important;border-radius:24px 24px 0 0}}
 html.fun #splash img{filter:brightness(0)}
 html.fun #splash .cap{color:var(--ink);font-weight:600}
 html.fun #splash small{color:var(--mut)!important}
@@ -720,6 +775,24 @@ function toneStr(zh, py) {
   if (!s) return chars.map(() => '0').join('');
   const it = s[Symbol.iterator]();
   return chars.map(c => (isCJK(c) ? String(it.next().value) : '0')).join('');
+}
+const PYL = /([a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙÜ]+)/;
+function pyHTML(py) {
+  return String(py || '').split(PYL).map((tok, i) => {
+    if (!(i % 2)) return esc(tok);
+    const orig = [...tok], lo = orig.map(c => c.toLowerCase()), b = lo.map(base).join('');
+    if (b.length !== orig.length) return esc(tok);
+    let p = 0, out = '';
+    while (p < b.length) {
+      const m = SYL.exec(b.slice(p));
+      if (!m || !m[0]) return out + esc(orig.slice(p).join(''));
+      let t = 5;
+      for (const c of lo.slice(p, p + m[0].length)) if (TM[c]) t = TM[c];
+      out += `<span class="p${t}">${esc(orig.slice(p, p + m[0].length).join(''))}</span>`;
+      p += m[0].length;
+    }
+    return out;
+  }).join('');
 }
 function zhHTML(w) {
   const chars = [...w.zh];
@@ -859,15 +932,16 @@ const ICON = {
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
   back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   sync: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg>'
 };
 
 function row(w) {
   const m = MARKS[w.id];
   const long = [...w.zh].length > 7 ? ' long' : '';
-  return `<button class="row" data-word="${esc(w.id)}"><span class="w zh${long}">${zhHTML(w)}</span><span class="side"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(w.code)}</span>${m ? `<span class="mk ${m === 'k' ? 'k' : 'a'}" title="${m === 'k' ? 'You know this' : 'Still learning'}"></span>` : ''}</span><span class="py">${esc(w.py)}</span><span class="en">${esc(w.en)}</span></button>`;
+  return `<div class="rwrap"><button class="row" data-word="${esc(w.id)}"><span class="w zh${long}">${zhHTML(w)}</span><span class="side">${m ? `<span class="mk ${m === 'k' ? 'k' : 'a'}" title="${m === 'k' ? 'You know this' : 'Still learning'}"></span>` : ''}</span><span class="py">${pyHTML(w.py)}</span><span class="en">${esc(w.en)}</span></button><button class="rsay" data-act="saywotd" data-say="${esc(w.zh)}" aria-label="Listen to ${esc(w.zh)}">${ICON.sound}</button></div>`;
 }
-const legend = `<div class="legend" aria-label="Tone colours"><span class="t1">1st tone</span><span class="t2">2nd</span><span class="t3">3rd</span><span class="t4">4th</span><span class="t5">light</span></div>`;
+const legend = `<div class="legend" aria-label="Tone colours"><span class="p1">1st tone</span><span class="p2">2nd</span><span class="p3">3rd</span><span class="p4">4th</span><span class="p5">light</span></div>`;
 
 function wotd(words) {
   const pool = words.filter(w => w.kind !== 'pattern' && w.kind !== 'sentence' && [...w.zh].length <= 6);
@@ -890,19 +964,18 @@ function viewHome() {
   const LL = lessonWords(), o = rscToday(), y = RSC[dayKey(Date.now() - DAY)];
   const scoreLine = o ? `<p class="scl"><b>Today's score ${rscPct(o)}%</b> · ${o.right || 0} of ${rscN(o)} correct${y && rscN(y) ? ` · yesterday ${rscPct(y)}%` : ''}</p>` : '';
   const top = ['你', '食', '数', '时'].map(c => CATS.find(x => x.c === c)).filter(Boolean);
+  const hs = hskStats(), HL = hs && hs.cur;
+  const lld = LL ? new Date(LL.d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
   return `
-  <header class="hh2"><span class="zh">中文课</span><span class="hr2"><button class="ico2" data-go="search" aria-label="Search ${ws.length} words">${ICON.search}</button><span class="dn" aria-label="${st}-day streak">DAY ${st}</span></span></header>
+  <header class="hh2"><span class="zh">中文课</span><span class="hr2"><button class="ico2" data-go="search" aria-label="Search ${ws.length} words">${ICON.search}</button><button class="ico2 zh" data-go="translate" aria-label="Translate English and Chinese">译</button><button class="ico2" data-go="more" aria-label="More: notes for Mandy and the look">${ICON.more}</button></span></header>
   ${note}
-  ${w ? `<section class="wd2">
-    <button class="wdz zh" data-word="${esc(w.id)}" style="font-size:${wl <= 1 ? 104 : wl === 2 ? 88 : wl === 3 ? 68 : wl <= 5 ? 46 : 32}px" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button>
-    <span class="wl"><b>${esc(w.py)}</b> · ${esc(w.en)}</span>
-    <button class="btn ghost lis" data-act="saywotd" data-say="${esc(w.zh)}">${ICON.sound} LISTEN</button></section>` : ''}
-  <div style="margin:0">${reviewCard()}</div>
-  <button class="lrow" data-go="test"><span>Last lesson refresh</span><span>${LL ? LL.ws.length + (LL.ws.length === 1 ? ' word' : ' words') + ' ›' : '›'}</span></button>
-  <button class="lrow" data-go="translate"><span>Translate</span><span>English ⇄ 中文 ›</span></button>
+  ${reviewCard()}
+  <button class="hcard llr" data-go="test"><span class="hi zh" aria-hidden="true">新</span><span class="ht"><b>Last lesson refresh</b><span>${LL ? esc(lld) + ' · ' + LL.ws.length + (LL.ws.length === 1 ? ' word' : ' words') : 'New lesson words show up here'}</span></span><span class="ha" aria-hidden="true">›</span></button>
+  ${HL ? `<button class="hcard hskc" data-go="course"><span class="ht2"><b>HSK ${HL.lv} progress</b><span>${HL.met} of ${HL.total} words met ›</span></span>${progBar({ pct: Math.round(HL.met / HL.total * 100) })}</button>` : ''}
   ${scoreLine}
-  <div class="rowh"><b>TOPICS</b><button class="lnk" data-go="topics">See all ${CATS.filter(c => counts[c.c]).length} ›</button></div>
-  <div class="cats c2">${top.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b></span></button>`).join('')}</div>
+  ${w ? `<section class="wd3"><div class="wt"><small>Word of the day</small><button class="wdz zh" data-word="${esc(w.id)}" aria-label="Word of the day: ${esc(w.zh)}, open it">${esc(w.zh)}</button><span class="wp">${pyHTML(w.py)}</span><span class="we">${esc(w.en)}</span></div><button class="say48" data-act="saywotd" data-say="${esc(w.zh)}" aria-label="Listen to the word of the day">${ICON.sound}</button></section>` : ''}
+  <div class="rowh"><b>Topics</b><button class="lnk" data-go="topics">See all ${CATS.filter(c => counts[c.c]).length} ›</button></div>
+  <div class="cats c2">${top.map(c => `<button class="cb" data-cat="${c.c}"><span class="zh">${c.c}</span><span class="cn"><b>${esc(c.name)}</b><small>${counts[c.c] || 0} words</small></span></button>`).join('')}</div>
   <p class="sm mut" style="margin-top:18px">${ws.length} words${LASTSYNC ? ' · updated ' + new Date(LASTSYNC).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''}${state.err === 'offline' ? ' · offline, showing saved words' : ''} <button class="btn ghost ico" data-act="sync" aria-label="Check for new words" title="Check for new words">${ICON.sync}</button></p>`;
 }
 function viewTopics() {
@@ -914,9 +987,8 @@ function viewTopics() {
 function viewMore() {
   const hs = hskStats(), L = hs && hs.cur;
   const row = (go, z, t, sub) => `<button class="cb mrow" data-go="${go}"><span class="zh">${z}</span><span class="cn"><b>${t}</b><small>${sub}</small></span></button>`;
-  return `<h1>More</h1>
+  return `<button class="back" data-go="home">${ICON.back} Home</button><h1>More</h1>
   <div class="mlist">
-  ${row('course', '学', 'HSK 1 course', L ? `${L.met} of ${L.total} words met` : '15 short units')}
   ${row('notes', '笔', 'Notes for Mandy', 'Send an idea or a problem')}
   <button class="cb mrow" data-act="look"><span class="zh">样</span><span class="cn"><b>Look</b><small>${document.documentElement.classList.contains('fun') ? 'Fun. Tap for the printed look' : 'Printed. Tap for the fun look'}</small></span></button>
   </div>`;
@@ -1023,6 +1095,10 @@ function recentWords() {
   const dated = ws.filter(w => w.added).sort((a, b) => (a.added < b.added ? 1 : -1));
   return dated.slice(0, Math.max(30, dated.filter(w => recent(w) || isNew(w)).length));
 }
+function orbHTML(w) {
+  const n = [...w.zh].length, long = n > 6 ? ' long' : '', sz = n <= 2 ? ' s1' : n <= 5 ? ' s2' : n <= 9 ? ' s3' : ' s4';
+  return `<span class="orb${n > 2 ? ' wide' : ''}"><div class="q zh${long}${sz}">${zhHTML(w)}</div></span><div class="py big">${pyHTML(w.py)}</div>`;
+}
 function viewPractice() {
   const p = state.prac;
   if (!p && REP.on && REP.view === 'run' && REP.run) return viewRepeat();
@@ -1035,7 +1111,7 @@ function viewPractice() {
     return `<h1>练 Practise</h1><p class="mut sm">Pick a situation. ${state.dir === 'all' ? 'Cards show the characters and pinyin and play the sound. Tap to see the English.' : 'Cards show ' + (state.dir === 'zh' ? 'Chinese' : 'English') + ' first: tap to check yourself.'}</p>
     <button class="ttile hero" data-sit="recent" style="width:100%;margin:12px 0"><span class="tchar zh">新</span><span class="ttext"><b>Recent words</b><span>${rec.length ? 'The newest words from your lessons' : 'New lesson words will show up here after Thursday'}</span><small>${rec.length ? rec.length + (rec.length === 1 ? ' word' : ' words') : learn.length ? 'For now: ' + learn.length + ' still learning' : ''}</small></span></button>
     <h3>Situations</h3>
-    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span><small>${n} words · ${sentencePool(live()).filter(s => x.f(s.w)).length} sentences</small>${(() => { const pg = prog(ws.filter(x.f)); return progBar(pg) + `<small class="pdone">${pg.pct === 100 ? '✓ ' : ''}${pg.pct}% done</small>`; })()}</button>`; }).join('')}</div>
+    <div class="sits">${SITS.map(x => { const n = ws.filter(x.f).length; return `<button class="sit" data-sit="${x.k}" style="${swv(x.sw || (x.c === '买' ? '数' : x.c === '吃' ? '食' : x.c === '走' ? '地' : x.c === '家' ? '人' : x.c))}"><span class="sc zh">${x.c}</span><b>${esc(x.b)}</b><span>${esc(x.s)}</span>${(() => { const pg = prog(ws.filter(x.f)); return pg.k ? `<small class="pdone">${pg.pct === 100 ? '✓ All done' : pg.pct + '% done · keep going'}</small>` + progBar(pg) : `<small>${n} words · <b class="sgo">Start</b></small>`; })()}</button>`; }).join('')}</div>
     <button class="ttile" data-sit="drill" style="width:100%;margin-top:12px"><span class="tchar zh">钟</span><span class="ttext"><b>Date &amp; time drill</b><span>Random dates and clock times to say in Chinese, as many as you like</span></span></button>
     <details class="tips popts"><summary>More sets and options</summary>
       <h3 style="margin-top:4px">Cards show</h3><div class="seg"><button data-dir="all" aria-pressed="${state.dir === 'all'}">中文 + pinyin</button><button data-dir="zh" aria-pressed="${state.dir === 'zh'}">中文 first</button><button data-dir="en" aria-pressed="${state.dir === 'en'}">English first</button></div>
@@ -1051,12 +1127,12 @@ function viewPractice() {
   }
   const w = p.list[p.i];
   const long = [...w.zh].length > 6 ? ' long' : '';
-  const front = state.dir === 'all' ? `<span class="orb${[...w.zh].length > 2 ? ' wide' : ''}"><div class="q zh${long}">${zhHTML(w)}</div></span><div class="py big">${esc(w.py)}</div>` : state.dir === 'en' ? `<div class="q en">${esc(w.en)}</div>` : state.dir === 'py' ? `<div class="q en">${esc(w.py)}</div>` : `<div class="q zh${long}">${zhHTML(w)}</div>`;
+  const front = state.dir === 'all' ? `${orbHTML(w)}` : state.dir === 'en' ? `<div class="q en">${esc(w.en)}</div>` : state.dir === 'py' ? `<div class="q en">${esc(w.py)}</div>` : `<div class="q zh${long}">${zhHTML(w)}</div>`;
   const ansZh = state.dir !== 'zh' ? `<div class="q zh${long}">${zhHTML(w)}</div>` : '';
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-act="decks">${ICON.back} Sets</button><span class="sm mut">${p.i + 1} / ${p.list.length}</span></div>
   <div class="bar"><i style="width:${(p.i / p.list.length) * 100}%"></i></div>
   <button class="card" data-act="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(subj(w))}${esc(w.code)}</span>${front}
-  ${p.shown ? `${state.dir === 'all' ? `<div class="an big">${esc(w.en)}</div>` : `${ansZh}${state.dir !== 'py' ? `<div class="py">${esc(w.py)}</div>` : ''}${state.dir !== 'en' ? `<div class="an">${esc(w.en)}</div>` : ''}`}${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Tap to show the answer</span>`}</button>
+  ${p.shown ? `${state.dir === 'all' ? `<div class="an big">${esc(w.en)}</div>` : `${ansZh}${state.dir !== 'py' ? `<div class="py">${pyHTML(w.py)}</div>` : ''}${state.dir !== 'en' ? `<div class="an">${esc(w.en)}</div>` : ''}`}${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Tap to show the answer</span>`}</button>
   ${p.shown ? `<div class="two"><button class="btn" data-act="again">Again</button><button class="btn pri" data-act="got">Got it</button></div><button class="btn ghost wide" data-act="say" style="margin-top:8px">${ICON.sound} Listen</button>` : `<div class="two"><button class="btn" data-act="say">${ICON.sound} Listen</button><button class="btn pri" data-act="flip">Show answer</button></div>`}`;
 }
 
@@ -1120,7 +1196,8 @@ function viewAdd() {
 
 function render() {
   const v = state.view;
-  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search' || v === 'topics' || v === 'translate') && b.dataset.go === 'home') || (['hsk', 'course', 'notes'].includes(v) && b.dataset.go === 'more') ? 'page' : 'false'));
+  document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === v || ((v === 'cat' || v === 'review' || v === 'search' || v === 'topics' || v === 'translate' || v === 'more' || v === 'notes') && b.dataset.go === 'home') || (['hsk', 'course'].includes(v) && b.dataset.go === 'course') ? 'page' : 'false'));
+  document.body.classList.toggle('sess', !!((v === 'review' && RV && RV.i < RV.list.length) || (v === 'practice' && state.prac) || (v === 'test' && T.run)));
   V.innerHTML = v === 'cat' ? viewCat() : v === 'search' ? viewSearch() : v === 'practice' ? viewPractice() : v === 'add' ? viewAdd() : v === 'test' ? viewTest() : v === 'translate' ? viewTranslate() : v === 'notes' ? viewNotes() : v === 'more' ? viewMore() : v === 'topics' ? viewTopics() : v === 'review' ? viewReview() : v === 'hsk' ? viewHsk() : v === 'course' ? ((REP.on && String(REP.on).startsWith('u') && REP.view === 'run' && REP.run) ? viewRepeat() : viewCourse()) : viewHome();
 }
 function go(v, opts) {
@@ -1212,6 +1289,7 @@ document.addEventListener('click', async e => {
       flushNotes().then(r => { toast(noteQueue().length ? 'Saved on this phone. It will send when you are back online.' : 'Sent. Thank you!'); if (state.view === 'notes') render(); }); break; }
     case 'retrynotes': flushNotes().then(r => { toast(r.ok ? 'Sent' : "Couldn't send yet"); if (state.view === 'notes') render(); }); break;
     case 'saywotd': speak(d.say); break;
+    case 'llall': state.llAll = !state.llAll; render(); break;
     case 'sync': toast('Checking for new words…'); await sync(); toast(state.err ? "Couldn't reach the word book" : 'Up to date'); break;
     case 'seenews': { const ws = live().filter(isNew); SEEN = ws.concat(live()).reduce((m, w) => (w.added > m ? w.added : m), SEEN || ''); lsSet('seen', SEEN); state.size = 0; state.deck = 'fresh'; startPractice(ws); break; }
     case 'fresh': state.size = 0; state.deck = 'fresh'; startPractice(live().filter(recent)); break;
@@ -1393,8 +1471,10 @@ function todayCount() { const k = dayKey(Date.now()); return LOG.filter(l => day
 function reviewCard() {
   const q = reviewQueue();
   const n = q.due.length + q.news.length, st = streak(), done = todayCount();
-  if (!n) return `<div class="revcard done"><div><b>Today's review</b><span>${done ? `All done for today. ${done} answers` : 'Nothing due right now'}${st ? ` · ${st}-day streak` : ''}</span></div><span class="tick">✓</span></div>`;
-  return `<button class="revcard" data-rev="start"><div><b>Today's review</b><span>${q.due.length ? q.due.length + ' to review' : ''}${q.due.length && q.news.length ? ' · ' : ''}${q.news.length ? q.news.length + ' new' : ''} · about ${Math.max(1, Math.round(n * 0.25))} min${st ? ` · ${st}-day streak` : ''}</span></div><span class="go">Start</span></button>`;
+  const top = `<div class="rtop"><span class="zh">今天 · Today</span><span class="stk">${st ? st + (st === 1 ? ' day' : ' days') + ' in a row' : 'Start a streak today'}</span></div>`;
+  if (!n) return `<div class="revcard r2 done">${top}<b>Today's review</b><span>${done ? `All done for today · ${done} answers ✓` : 'Nothing due right now ✓'}</span></div>`;
+  const parts = [q.due.length ? q.due.length + ' to review' : '', q.news.length ? q.news.length + (q.news.length === 1 ? ' new word' : ' new words') : ''].filter(Boolean).join(' · ');
+  return `<div class="revcard r2">${top}<b>Today's review</b><span>${parts} · about ${Math.max(1, Math.round(n * 0.25))} min</span><button class="rgo" data-rev="start">Start review</button></div>`;
 }
 let RV = null;
 function startReview() {
@@ -1479,7 +1559,7 @@ function viewReview() {
   return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-go="home">${ICON.back} Stop</button><span class="sm mut">${r.list.length - r.i} left${it.isNew ? ' · <b class="lvl">new word</b>' : ''}</span></div>
   <div class="bar"><i style="width:${(r.done / (r.done + r.list.length - r.i)) * 100}%"></i></div>
   <button class="card" data-rev="flip" aria-label="Show answer"><span class="chip" style="${swv(w.cat)};background:var(--sw);color:var(--swi)">${esc(subj(w))}${esc(w.code)}</span>
-    <span class="orb${[...w.zh].length > 2 ? ' wide' : ''}"><div class="q zh${long}">${zhHTML(w)}</div></span><div class="py big">${esc(w.py)}</div>
+    ${orbHTML(w)}
     ${r.shown ? `<div class="an big">${esc(w.en)}</div>${w.ex ? `<div class="ex zh">${esc(w.ex)}${w.exen ? `<br>${esc(w.exen)}` : ''}</div>` : ''}` : `<span class="mut sm">Say it, then tap to see the English</span>`}
   </button>
   ${r.shown ? `<div class="grades">
@@ -1624,7 +1704,8 @@ function viewCourse() {
     <span class="un">${u.id}</span><span class="ut"><b class="zh">${esc(u.zh)}</b><span>${esc(u.title)}${u.id === CUR_UNIT ? ' · <em>your lesson</em>' : ''}</span></span>
     ${u.soon ? '<span class="sm mut">Coming soon</span>' : ring(unitCount(u.id), 5, 36)}</button>`).join('')}</div>
   <p class="sm mut" style="margin-top:14px">${done} of 15 units complete.${COURSE.units.some(u => u.soon) ? " More units are on their way." : " Finish all 15 and you have covered HSK 1."}</p>
-  ${TEXTBOOK_URL ? `<a class="btn wide" href="${esc(TEXTBOOK_URL)}" target="_blank" rel="noopener" style="margin-top:6px;text-decoration:none;color:inherit">课本 Open your textbook and audio (private, in your Drive)</a>` : ''}`;
+  ${TEXTBOOK_URL ? `<a class="btn wide" href="${esc(TEXTBOOK_URL)}" target="_blank" rel="noopener" style="margin-top:6px;text-decoration:none;color:inherit">课本 Open your textbook and audio (private, in your Drive)</a>` : ''}
+  ${progPanel()}`;
 }
 function viewUnit(u) {
   if (!u) { state.unit = null; return viewCourse(); }
@@ -1638,7 +1719,7 @@ function viewUnit(u) {
   const doneBtn = k => `<button class="btn pri wide" data-cdone="${k}" style="margin-top:14px">${stepDone(u.id, k) ? 'Done ✓ Back to unit' : 'Done, next step'}</button>`;
   if (st === 'w') {
     return `${head}<h1>词 Words</h1><p class="mut sm">Tap a word to hear it. Say each one out loud. When you're done, they go into Today's review.</p>
-    <div class="wgrid">${u.words.map(w => `<button class="wcard" data-csay="${esc(w.zh)}"><span class="zh wz">${zhHTML({ zh: w.zh, py: w.py, t: '' })}</span><span class="wp">${esc(w.py)}</span><span class="we">${esc(w.en)}</span></button>`).join('')}</div>
+    <div class="wgrid">${u.words.map(w => `<button class="wcard" data-csay="${esc(w.zh)}"><span class="zh wz">${zhHTML({ zh: w.zh, py: w.py, t: '' })}</span><span class="wp">${pyHTML(w.py)}</span><span class="we">${esc(w.en)}</span></button>`).join('')}</div>
     <button class="btn wide" data-cprac="1" style="margin-top:12px">Practise these as flashcards</button>
     ${doneBtn('w')}`;
   }
@@ -1794,13 +1875,14 @@ function lessonWords() {
 }
 function lessonPanel() {
   const L = lessonWords();
-  if (!L) return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Lesson refresh</span></div><p class="mut sm">Once Mandy's next lesson words are added, they'll show up here to refresh.</p></div>`;
+  if (!L) return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Last lesson refresh</span></div><p class="mut sm">Once Mandy's next lesson words are added, they'll show up here to refresh.</p></div>`;
   const ds = new Date(L.d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
   const best = bestOf('refresh'), n = L.ws.length;
-  return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Lesson refresh · ${esc(ds)} · ${n} word${n === 1 ? '' : 's'}</span></div>
+  const shown = state.llAll ? L.ws : L.ws.slice(0, 3);
+  return `<div class="prog lessonp"><div class="ph"><b class="zh">复习</b><span>Last lesson refresh · ${esc(ds)} · ${n} word${n === 1 ? '' : 's'}</span></div>
   <p class="mut sm" style="margin:6px 0 8px">Read and listen through last lesson's words, then take the soft test. It's gentle: nothing to pass.${best >= 0 ? ' Last score ' + best + '%.' : ''}</p>
-  <div class="lr-list">${L.ws.map(w => `<div class="lr"><span class="lz zh">${esc(w.zh)}</span><span class="lt"><small>${esc(w.py)}</small>${esc(w.en)}</span><button class="btn ico" data-act="saywotd" data-say="${esc(w.zh)}" aria-label="Listen">${ICON.sound}</button></div>`).join('')}</div>
-  <button class="btn pri wide" data-ladder="refresh" style="margin-top:12px">Take the soft test</button></div>`;
+  <div class="lr-list">${shown.map(w => `<div class="lr"><span class="lz zh">${esc(w.zh)}</span><span class="lt"><small>${pyHTML(w.py)}</small>${esc(w.en)}</span><button class="btn ico" data-act="saywotd" data-say="${esc(w.zh)}" aria-label="Listen">${ICON.sound}</button></div>`).join('')}</div>
+  <div class="two" style="margin-top:12px">${n > 3 ? `<button class="btn" data-act="llall">${state.llAll ? 'Show fewer' : 'See all ' + n}</button>` : ''}<button class="btn pri"${n > 3 ? '' : ' style="grid-column:1/-1"'} data-ladder="refresh">Soft test</button></div></div>`;
 }
 function learntPool() { const seen = new Set(); return live().concat(courseLearnt()).filter(w => w.en && w.kind !== 'pattern' && w.kind !== 'sentence' && !/[。？！?!]\s*$/.test(w.zh) && [...cjk(w.zh)].length <= 8 && w.cat !== '音' && !seen.has(w.id) && seen.add(w.id)); }
 function tests() { return lsGet('tests', []); }
@@ -1940,13 +2022,14 @@ function viewTest() {
     ${lessonPanel()}
     <h3 style="margin-top:22px">Graded tests · only words you've learnt</h3>${ladderPanel()}
     <h3 style="margin-top:22px">More practice tests</h3>
-    <div class="tests">
-      <button class="ttile" data-tstart="sent"><span class="tchar zh">句</span><span class="ttext"><b>Sentences</b><span>Hear a sentence and pick its meaning, build it in English, then build it in Chinese with pinyin tiles</span><small>${nSent} sentences</small></span></button>
+    <div class="tests g2">
+      <button class="ttile" data-tstart="sent"><span class="tchar zh">句</span><span class="ttext"><b>Sentences</b><span>Hear it, then pick or build the meaning</span><small>${nSent} sentences</small></span></button>
       <button class="ttile" data-tstart="listen"><span class="tchar zh">听</span><span class="ttext"><b>Listening</b><span>Hear a word, type the English</span></span></button>
-      <button class="ttile" data-tstart="choice"><span class="tchar zh">选</span><span class="ttext"><b>Multiple choice</b><span>Tap the right answer from two or four buttons</span></span></button>
+      <button class="ttile" data-tstart="choice"><span class="tchar zh">选</span><span class="ttext"><b>Multiple choice</b><span>Tap the right answer</span></span></button>
       <button class="ttile" data-tstart="speak"><span class="tchar zh">说</span><span class="ttext"><b>Speaking</b><span>See the English, say it in Chinese</span></span></button>
     </div>
-${progPanel()}    <div style="margin-top:22px"></div><details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
+    <button class="lnk seeprog" data-go="course">See your progress ›</button>
+    <div style="margin-top:14px"></div><details class="tips topts"><summary>${esc(dk.b)} · ${T.size} questions <span class="mut sm" style="margin-left:auto">Change</span></summary>
       <h3 style="margin-top:4px">Words</h3><div class="decks">${decks.map(d => `<button class="deck" data-tdeck="${esc(d.k)}" aria-pressed="${T.deck === d.k}"><b class="zh">${esc(d.b)}</b><span>${esc(d.s)}</span></button>`).join('')}</div>
       <h3>How many</h3><div class="seg">${[10, 25, 50].map(n => `<button data-tsize="${n}" aria-pressed="${T.size === n}">${n}</button>`).join('')}</div>
     </details>`;
@@ -1972,7 +2055,7 @@ ${progPanel()}    <div style="margin-top:22px"></div><details class="tips topts"
   if (q.type === 'sent') return viewSent();
   const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="back" data-tact="quit">${ICON.back} End test</button><span class="sm mut">${q.lvl ? '<b class="lvl">' + LVL[q.lvl] + '</b> · ' : ''}${r.i + 1} / ${r.qs.length} · ${r.right} right</span></div>
   <div class="bar"><i style="width:${(r.i / r.qs.length) * 100}%"></i></div>`;
-  const answer = `<div class="zh" style="font-size:${[...w.zh].length > 6 ? 34 : 52}px;line-height:1.15;overflow-wrap:anywhere">${zhHTML(w)}</div><div class="py">${esc(w.py)}</div><div class="an">${esc(w.en)}</div>`;
+  const answer = `<div class="zh" style="font-size:${[...w.zh].length > 6 ? 34 : 52}px;line-height:1.15;overflow-wrap:anywhere">${zhHTML(w)}</div><div class="py">${pyHTML(w.py)}</div><div class="an">${esc(w.en)}</div>`;
   const verdict = T.checked ? `<div class="verdict ${T.ok ? 'yes' : 'no'}">${T.ok ? '✓ Correct' : '✗ Not quite'}</div>` : '';
   const after = T.checked ? `<div class="two" style="margin-top:12px">${T.ok ? `<button class="btn" data-tact="replay">${ICON.sound} Listen</button>` : `<button class="btn" data-tact="override">I was right</button>`}<button class="btn pri" data-tact="next">${r.i + 1 < r.qs.length ? 'Next' : 'See results'}</button></div>` : '';
   if (q.type === 'choice') {
